@@ -22,6 +22,7 @@
     "src/views/wevo-watch-bridge.js",
     "src/views/wevo-panel-sections.js",
     "src/views/wevo-panel-nocreds.js",
+    "src/views/wevo-panel-idle.js",
     "src/views/wevo-live-panel.js",
     "src/views/wevo-sync-view.js",
     "src/views/wevo-history-view.js",
