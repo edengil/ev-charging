@@ -1033,30 +1033,13 @@ function WevoLivePanel({
       lineHeight: 1.4
     }
   }, isOffPeakIntent ? "אישור מראש פעיל — ממשיך לנסות בלי פרימיום; הטעינה תתחיל כשהרגיל נכנס." : isFullIntent ? "מאשר עכשיו כולל פרימיום — ממשיך לנסות עד שהטעינה רצה." : isFirstAuthIntent ? "מאשר חיבור אוטומטית (אישור ראשון, בלי פרימיום). לאישור מראש (עם אופציה לפרימיום) — הכפתור למטה." : isSelfSelected ? "עדן — אשר טעינה רק כשיש רכב בעמדה." : cid && !isSelfSelected ? (vehicleNow ? "רכב בעמדה — אישור ראשון אוטומטי. לאישור מראש (עם אופציה לפרימיום) — הכפתור למטה." : "הלקוח נבחר. אישור ראשון יקרה רק כשיהיה רכב בעמדה.") : "בחר לקוח. רכב בעמדה יופיע למעלה לפני אישור.")),
-  scheduleBlockedFullIntent && /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: "#fffbeb",
-      border: "1.5px solid #f59e0b",
-      borderRadius: 12,
-      padding: "10px 12px",
-      marginBottom: 10,
-      fontSize: 13,
-      color: "#92400e",
-      lineHeight: 1.6
-    },
-    "data-testid": "wevo-schedule-blocked"
-  }, "⏸ המטען בתזמון Wevo — הטעינה תתחיל ב־", offPeakWindowLabel(st) || "חלון הרגיל", ". פקודת האישור לא עוקפת תזמון, לכן הניסיונות האוטומטיים מושהים. ", /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: {
-      ...S.btnS,
-      padding: "6px 10px",
-      marginInlineStart: 6
-    },
-    onClick: () => {
+  // באנר מטען בתזמון Wevo — ScheduleBlockedBanner (src/views/wevo-panel-schedule.js)
+  scheduleBlockedFullIntent && /*#__PURE__*/React.createElement(ScheduleBlockedBanner, {
+    st: st,
+    onTryOverride: () => {
       if (tryAuthKickRef.current) tryAuthKickRef.current();
-    },
-    "data-testid": "wevo-boost-try"
-  }, "נסה עקיפת פרימיום"), " — או הפעל “התחל טעינת פרימיום כעת” באפליקציית Wevo."),
+    }
+  }),
   // באנר שומר שרת
   /*#__PURE__*/React.createElement(WatchBanner, {
     watchInfo: watchInfo,
