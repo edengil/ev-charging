@@ -6,3 +6,8 @@ pages_build_output_dir = "dist"
 binding = "EV_BACKUP"
 id = "9d65b872eedd4b39a374ffe7aad81501"
 preview_id = "f229a27876904fff8814f9602b9978fe"
+
+[[d1_databases]]
+binding = "EV_WATCH_DB"
+database_name = "ev-watch"
+database_id = "4d6d95c1-56e6-43e5-ab99-35f8c3c154d5"
