@@ -11,18 +11,22 @@ const root = join(fileURLToPath(new URL(".", import.meta.url)), "../..");
 const dir = mkdtempSync(join(tmpdir(), "ev-watch-"));
 mkdirSync(join(dir, "_shared"), { recursive: true });
 mkdirSync(join(dir, "api"), { recursive: true });
+mkdirSync(join(dir, "lib"), { recursive: true });
 const copyAs = (from, to) => {
   const src = readFileSync(join(root, from), "utf8")
     .replaceAll("../_shared/wevo.js", "../_shared/wevo.mjs")
     .replaceAll("../_shared/push.js", "../_shared/push.mjs")
     .replaceAll("../_shared/watch-store.js", "../_shared/watch-store.mjs")
     .replaceAll("./wevo.js", "./wevo.mjs")
-    .replaceAll("./push.js", "./push.mjs");
+    .replaceAll("./push.js", "./push.mjs")
+    .replaceAll("../../lib/ev-sentry.mjs", "../lib/ev-sentry.mjs");
   writeFileSync(join(dir, to), src);
 };
 copyAs("functions/_shared/wevo.js", "_shared/wevo.mjs");
 copyAs("functions/_shared/push.js", "_shared/push.mjs");
 copyAs("functions/_shared/watch-store.js", "_shared/watch-store.mjs");
+copyAs("lib/ev-sentry.mjs", "lib/ev-sentry.mjs");
+copyAs("lib/ev-scrub.mjs", "lib/ev-scrub.mjs");
 copyAs("functions/api/wevo-watch.js", "api/wevo-watch.mjs");
 copyAs("watcher/worker.js", "worker.mjs");
 const watch = await import(pathToFileURL(join(dir, "api/wevo-watch.mjs")).href);
@@ -737,5 +741,74 @@ describe("M36: טיק עם ביצוע authorize חיובי מקצה לקצה", (
     // ופעולת האישור נרשמה ביומן השומר
     const log = JSON.parse(env.EV_BACKUP._map.get("watch:log"));
     assert.ok(log.some(e => e.kind === "authorize-first"));
+  });
+});
+
+describe("watcher worker — דיווח Sentry על כשלי טריגר (גל 1)", () => {
+  const FAKE_DSN = "https://0123456789abcdef0123456789abcdef@o123.ingest.sentry.io/4567890";
+
+  it("scheduled: tick שהחזיר 500 מדווח ל־Sentry עם מטען מנוקה", async () => {
+    const ingest = [];
+    globalThis.fetch = async (url, opts) => {
+      const u = String(url);
+      if (u.includes("ingest.sentry.io")) {
+        ingest.push({ url: u, body: opts.body });
+        return new Response("{}", { status: 200 });
+      }
+      return new Response('{"error":"boom password=hunter2"}', { status: 500 });
+    };
+    let pending = null;
+    const ctx = { waitUntil(p) { pending = p; } };
+    await workerMod.default.scheduled({}, { TICK_SECRET: "abc-123", SENTRY_DSN: FAKE_DSN }, ctx);
+    await pending;
+    assert.equal(ingest.length, 1);
+    assert.ok(ingest[0].url.includes("/api/4567890/envelope/"));
+    const payload = JSON.parse(ingest[0].body.split("\n")[2]);
+    assert.equal(payload.transaction, "ev-watch-tick");
+    assert.equal(payload.extra.status, 500);
+    assert.ok(!ingest[0].body.includes("hunter2"), "סיסמת הקנרית דלפה ל־Sentry");
+  });
+
+  it("scheduled: בלי SENTRY_DSN — אפס דיווח גם על tick כושל", async () => {
+    let calls = 0;
+    globalThis.fetch = async () => { calls++; return new Response("{}", { status: 500 }); };
+    let pending = null;
+    const ctx = { waitUntil(p) { pending = p; } };
+    await workerMod.default.scheduled({}, { TICK_SECRET: "abc-123" }, ctx);
+    await pending;
+    assert.equal(calls, 1); // רק קריאת ה־tick עצמה
+  });
+
+  it("fetch עם ?sentry-test=1: אירוע בדיקה נקי מקצה־לקצה", async () => {
+    globalThis.fetch = async (url) => {
+      if (String(url).includes("ingest.sentry.io")) return new Response("{}", { status: 200 });
+      throw new Error("הבדיקה לא אמורה לקרוא ל־tick");
+    };
+    const res = await workerMod.default.fetch(
+      new Request("https://worker.example/?sentry-test=1"),
+      { TICK_SECRET: "abc-123", SENTRY_DSN: FAKE_DSN },
+      { waitUntil() {} }
+    );
+    const body = JSON.parse(await res.text());
+    assert.equal(body.ok, true);
+    assert.equal(body.ingestStatus, 200);
+    assert.equal(body.clean, true);
+    const s = JSON.stringify(body.payload);
+    for (const canary of ["hunter2", "faketoken123456", "FAKE-RFID-1", "FAKE-PRIVATE-D", "test@example.com", "050-1234567", "0501234567"]) {
+      assert.ok(!s.includes(canary), "דלף: " + canary);
+    }
+    assert.equal(body.payload.tags.test, "1");
+  });
+
+  it("fetch עם ?sentry-test=1 בלי DSN: ‏503 מסודר, בלי קריאת רשת", async () => {
+    let calls = 0;
+    globalThis.fetch = async () => { calls++; return new Response("{}", { status: 200 }); };
+    const res = await workerMod.default.fetch(
+      new Request("https://worker.example/?sentry-test=1"),
+      { TICK_SECRET: "abc-123" },
+      { waitUntil() {} }
+    );
+    assert.equal(res.status, 503);
+    assert.equal(calls, 0);
   });
 });

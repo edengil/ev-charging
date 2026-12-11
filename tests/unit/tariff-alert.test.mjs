@@ -10,12 +10,16 @@ const root = join(fileURLToPath(new URL(".", import.meta.url)), "../..");
 const dir = mkdtempSync(join(tmpdir(), "ev-tariffalert-"));
 mkdirSync(join(dir, "_shared"), { recursive: true });
 mkdirSync(join(dir, "api"), { recursive: true });
+mkdirSync(join(dir, "lib"), { recursive: true });
 const copyAs = (from, to) => {
   const src = readFileSync(join(root, from), "utf8")
-    .replaceAll("../_shared/wevo.js", "../_shared/wevo.mjs");
+    .replaceAll("../_shared/wevo.js", "../_shared/wevo.mjs")
+    .replaceAll("../../lib/ev-sentry.mjs", "../lib/ev-sentry.mjs");
   writeFileSync(join(dir, to), src);
 };
 copyAs("functions/_shared/wevo.js", "_shared/wevo.mjs");
+copyAs("lib/ev-sentry.mjs", "lib/ev-sentry.mjs");
+copyAs("lib/ev-scrub.mjs", "lib/ev-scrub.mjs");
 copyAs("functions/api/tariff-alert.js", "api/tariff-alert.mjs");
 const ta = await import(pathToFileURL(join(dir, "api/tariff-alert.mjs")).href);
 rmSync(dir, { recursive: true, force: true });

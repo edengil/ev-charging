@@ -1,5 +1,6 @@
 import { json, optionsResponse, cognitoLogin, requestOrigin, verifyCreds } from "../_shared/wevo.js";
 import { loadVapidJwk, vapidPublicKey, PUSH_SUBS_KEY } from "../_shared/push.js";
+import { reportError } from "../../lib/ev-sentry.mjs";
 
 // מנויי Web Push — התראות כשהאפליקציה סגורה.
 // GET: מחזיר את מפתח ה־VAPID הציבורי (נגזר מהפרטי ב־env). בלי מפתח מוגדר → 503.
@@ -9,11 +10,17 @@ import { loadVapidJwk, vapidPublicKey, PUSH_SUBS_KEY } from "../_shared/push.js"
 const SUBS_KEY = PUSH_SUBS_KEY;
 
 export async function onRequestGet(context) {
-  const jwk = loadVapidJwk(context.env);
-  if (!jwk) {
-    return json(503, { ok: false, error: "התראות שרת לא מוגדרות (חסר VAPID_PRIVATE_JWK)" }, requestOrigin(context));
+  try {
+    const jwk = loadVapidJwk(context.env);
+    if (!jwk) {
+      return json(503, { ok: false, error: "התראות שרת לא מוגדרות (חסר VAPID_PRIVATE_JWK)" }, requestOrigin(context));
+    }
+    return json(200, { ok: true, publicKey: vapidPublicKey(jwk) }, requestOrigin(context));
+  } catch (e) {
+    // גל 1: ה־GET היה בלי catch — מדווחים ל־Sentry וזורקים הלאה (אותה התנהגות)
+    reportError(context, e, { endpoint: "push" });
+    throw e;
   }
-  return json(200, { ok: true, publicKey: vapidPublicKey(jwk) }, requestOrigin(context));
 }
 
 export function onRequestOptions(context) {
@@ -83,6 +90,8 @@ export async function onRequestPost(context) {
     return json(200, result, requestOrigin(context));
   } catch (e) {
     const status = e.status || 500;
+    // גל 1: דיווח שגיאות לא־צפויות ל־Sentry (מנוקה ב־ev-scrub; בלי DSN — no-op)
+    reportError(context, e, { endpoint: "push" });
     return json(status, { error: e.message || "שגיאה לא צפויה", ok: false }, requestOrigin(context));
   }
 }

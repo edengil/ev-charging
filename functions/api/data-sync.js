@@ -1,4 +1,5 @@
 import { corsHeaders, json, optionsResponse, requestOrigin } from "../_shared/wevo.js";
+import { reportError } from "../../lib/ev-sentry.mjs";
 
 async function hashPin(pin) {
   const data = new TextEncoder().encode(String(pin) + "|eden-ev-charge-v1");
@@ -302,6 +303,8 @@ export async function onRequestPost(context) {
     const result = await handleDataSync(context.env, body);
     return json(200, result, requestOrigin(context));
   } catch (e) {
+    // גל 1: דיווח שגיאות לא־צפויות ל־Sentry (מנוקה ב־ev-scrub; בלי DSN — no-op)
+    reportError(context, e, { endpoint: "data-sync" });
     return json(e.status || 500, { error: e.message || "שגיאה לא צפויה", ok: false }, requestOrigin(context));
   }
 }

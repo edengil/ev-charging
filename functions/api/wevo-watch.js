@@ -1,4 +1,5 @@
 import { json, optionsResponse, handleWevoRequest, cognitoLogin, requestOrigin, verifyCreds } from "../_shared/wevo.js";
+import { reportError } from "../../lib/ev-sentry.mjs";
 import { pushToAllSubscribers } from "../_shared/push.js";
 import { storeGetJson, storePutJson, storeDelete } from "../_shared/watch-store.js";
 
@@ -763,6 +764,8 @@ export async function onRequestPost(context) {
     return json(200, result, requestOrigin(context));
   } catch (e) {
     const status = e.status || 500;
+    // גל 1: דיווח שגיאות לא־צפויות ל־Sentry (מנוקה ב־ev-scrub; בלי DSN — no-op)
+    reportError(context, e, { endpoint: "wevo-watch" });
     return json(status, { error: e.message || "שגיאה לא צפויה", ok: false }, requestOrigin(context));
   }
 }
