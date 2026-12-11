@@ -258,10 +258,14 @@ function bundleTariffLib() {
 var __EV_TARIFF__ = (function () {
 ${body}
   return {
-    normalizeWevoTariff: normalizeWevoTariff
+    normalizeWevoTariff: normalizeWevoTariff,
+    detectOwnerTariffChange: detectOwnerTariffChange,
+    resolveTariffAlert: resolveTariffAlert
   };
 })();
 var normalizeWevoTariff = __EV_TARIFF__.normalizeWevoTariff;
+var detectOwnerTariffChange = __EV_TARIFF__.detectOwnerTariffChange;
+var resolveTariffAlert = __EV_TARIFF__.resolveTariffAlert;
 /* === end lib/ev-tariff === */
 `;
 }

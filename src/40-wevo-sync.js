@@ -65,6 +65,38 @@ async function wevoApi(action, extra = {}) {
   return data;
 }
 
+/**
+ * שולח רשומת התראת־שינוי־תעריף לשרת (תור ההתראות ב־/api/tariff-alert).
+ * fire-and-forget מוחלט: הגוף כולו עטוף ב־try, והפונקציה לעולם לא זורקת
+ * ולא מחזירה Promise נדחה — כשל בנתיב ההתראה לא מעכב ולא שובר סנכרון.
+ * מסירת הרשומה מנקה את דגל הממתינה בתצורה (ownerTariffAlertPending):
+ * תשובת 200 (התקבלה/כבר בתור) או 400 (פסולה לצמיתות) מנקות; כל כשל אחר
+ * (רשת/5xx) משאיר את הדגל, והסנכרון הבא ישלח שוב (resolveTariffAlert).
+ */
+async function queueTariffChangeAlert(alert) {
+  try {
+    const creds = getWevoCreds();
+    if (!alert || !creds.email || !creds.password) return;
+    const res = await fetch("/api/tariff-alert", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: creds.email,
+        password: creds.password,
+        alert: { ...alert, detectedAt: Date.now() }
+      })
+    });
+    if (res && (res.ok || res.status === 400)) {
+      try {
+        const pending = getConfig().ownerTariffAlertPending;
+        if (pending && pending.id === alert.id) {
+          persistConfig({ ownerTariffAlertPending: null });
+        }
+      } catch {}
+    }
+  } catch {}
+}
+
 let _ownerTariffBusy = false;
 let _ownerTariffLastMs = 0;
 /** דקות־מיום → "HH:MM" (סוף חוצה חצות מוצג כשעת היעד למחרת). */
@@ -102,8 +134,14 @@ async function refreshOwnerCostsFromWevo(force = false) {
       winOk &&
       (Number(cfg.ownerPeakStartMin) !== norm.ownerPeakStartMin ||
         Number(cfg.ownerPeakEndMin) !== norm.ownerPeakEndMin);
+    // התראת אימייל על שינוי תעריף: הזיהוי מול התצורה השמורה, בפונקציות
+    // הטהורות של ה־lib. בסנכרון הראשון של המנגנון (ownerTariffSeen חסר)
+    // נקבע רק קו־בסיס — בלי התראה, גם אם הערכים השתנו מברירות המחדל.
+    // התראה שלא נמסרה (דגל ממתינה בתצורה) נשלחת שוב כאן עד לאישור קבלה.
+    const tariffAlert = resolveTariffAlert(cfg, norm);
     if (peakChanged || offChanged || winChanged) {
-      const patch = { ownerPeak: norm.ownerPeak, ownerOff: norm.ownerOff };
+      const patch = { ownerPeak: norm.ownerPeak, ownerOff: norm.ownerOff, ownerTariffSeen: true };
+      if (tariffAlert) patch.ownerTariffAlertPending = tariffAlert;
       if (winOk) {
         patch.ownerPeakStartMin = norm.ownerPeakStartMin;
         patch.ownerPeakEndMin = norm.ownerPeakEndMin;
@@ -115,6 +153,16 @@ async function refreshOwnerCostsFromWevo(force = false) {
         pushWevoLog("tariff", msg, true);
       } catch {}
       appAlert(`⚡ ${msg}`, "ok", 5000);
+    } else if (cfg.ownerTariffSeen !== true) {
+      // סנכרון ראשון בלי שינוי ערכים — קובעים את קו־הבסיס בשקט
+      persistConfig({ ownerTariffSeen: true });
+    }
+    // התראה אחת לכל שינוי — נשלח (או נשלח שוב, אם מסירה קודמת נכשלה)
+    // לתור השרת בלי לחכות ובלי לסכן את הסנכרון
+    if (tariffAlert) {
+      try {
+        void queueTariffChangeAlert(tariffAlert);
+      } catch {}
     }
     return { ok: true, norm };
   } catch (e) {
