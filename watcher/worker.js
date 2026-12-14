@@ -60,9 +60,9 @@ async function sendTriggerReport(env, error, opts = {}) {
     const parsed = parseDsn(dsnRaw);
     if (!parsed) return null;
     const event = buildTriggerEvent(error, opts);
-    const url =
-      `${parsed.origin}${parsed.prefix}/api/${parsed.projectId}/envelope/` +
-      `?sentry_key=${parsed.publicKey}&sentry_version=7&sentry_client=ev-watch-tick/1.0`;
+    // בלי פרמטרי sentry_key ב־URL — ראו ההערה ב־lib/ev-sentry.mjs
+    // (401 "multiple authorization payloads detected" כשנשלח גם ב־query).
+    const url = `${parsed.origin}${parsed.prefix}/api/${parsed.projectId}/envelope/`;
     const header = JSON.stringify({
       event_id: event.event_id,
       dsn: dsnRaw,

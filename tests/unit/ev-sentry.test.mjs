@@ -91,7 +91,9 @@ test("sendToSentry: שולח מעטפת לכתובת ה־ingest הנכונה ו�
   assert.equal(out.ok, true);
   assert.equal(out.status, 200);
   assert.ok(seen.url.startsWith("https://o123.ingest.sentry.io/api/4567890/envelope/"));
-  assert.ok(seen.url.includes("sentry_key=0123456789abcdef0123456789abcdef"));
+  // רגרסיה 14.12.2026: sentry_key ב־query בנוסף לכותרת ולמעטפה נדחה ב־401
+  assert.ok(!seen.url.includes("?"), "envelope URL must not carry a query string");
+  assert.ok(seen.init.headers["X-Sentry-Auth"].includes("sentry_key=0123456789abcdef0123456789abcdef"));
   assert.equal(seen.init.method, "POST");
   assert.equal(containsSensitive(out.event), false);
   assert.equal(out.event.tags.test, "1");
