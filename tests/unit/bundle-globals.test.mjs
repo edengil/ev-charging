@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -65,6 +66,62 @@ test("כל export של lib שנקרא מ־src חשוף כגלובל בבאנדל
     const usedGlobal = new RegExp(`globalThis\\.${name}\\b`).test(srcAll);
     const usedBare = new RegExp(`(?<![\\w$.])${name}\\s*\\(`).test(srcAll);
     if (!usedGlobal && !usedBare) continue;
+    if (!returned.has(name)) missing.push(`${name} (${file}): חסר באובייקט ההחזרה של inject`);
+    else if (!globalized.has(name)) missing.push(`${name} (${file}): חסר ברשימת ה־var הגלובלית של inject`);
+  }
+  assert.deepEqual(missing, []);
+});
+
+test("קבועי ALL_CAPS של ספריות הבאנדל שנקראים כערך מ־src חשופים כגלובלים", () => {
+  // M26 (המשך, תקלת ייצור 15.12): SAME_CHARGE_WINDOW_MS נשבר בדיוק בפער שהבדיקה
+  // למעלה לא רואה — הוא קבוע־ערך (לא פונקציה), הוגדר ב־lib/ev-money-core בלי
+  // export, ולא נכנס לרשימת ההחזרה/ה־var של inject; src קרא לו חשוף בתוך
+  // mergeWevoTransactions וכל לחיצה על "התחבר וסנכרן" קרסה ב־ReferenceError.
+  // כאן סורקים קריאות־ערך של קבועי ALL_CAPS מכל קבצי ה־lib שהבאנדל מזריק
+  // (חלקי ה־money נקראים מ־MONEY_PARTS של inject עצמו + idle + tariff),
+  // כולל קבועים בלי export — בתוך ה־IIFE הם קיימים; השאלה היא רק החשיפה החוצה.
+  // ההערות מוסרות מהמקור ב־esbuild (אותו כלי של הבנייה) כדי שהזכור בהערה
+  // (למשל TIMELINE_LABELS ב־30-utils) לא ייחשב קריאה.
+  const inject = read("scripts/inject-app.mjs");
+
+  const returned = new Set();
+  for (const m of inject.matchAll(/return \{([\s\S]*?)\n  \};/g)) {
+    for (const line of m[1].split("\n")) {
+      const t = line.trim().replace(/,$/, "");
+      if (!t || t.startsWith("//")) continue;
+      const name = t.split(":")[0].trim();
+      if (/^[A-Za-z_$][\w$]*$/.test(name)) returned.add(name);
+    }
+  }
+  const globalized = new Set(
+    [...inject.matchAll(/var (\w+) = __\w+__\./g)].map(m => m[1])
+  );
+
+  const partsBlock = inject.match(/const MONEY_PARTS = \[([\s\S]*?)\];/);
+  assert.ok(partsBlock, "MONEY_PARTS לא נמצא ב־scripts/inject-app.mjs");
+  const bundleLibs = [...partsBlock[1].matchAll(/"([^"]+)"/g)].map(m => m[1]);
+  bundleLibs.push("lib/ev-idle.mjs", "lib/ev-tariff.mjs");
+
+  const declared = new Map();
+  for (const f of bundleLibs) {
+    for (const m of read(f).matchAll(/^(?:export\s+)?(?:const|let|var)\s+([A-Z][A-Z0-9_]+)\s*=/gm)) {
+      declared.set(m[1], f);
+    }
+  }
+
+  const { transformSync } = createRequire(import.meta.url)("esbuild");
+  const srcStripped = collectSrc("src")
+    .map(code => transformSync(code, { loader: "js", target: "es2018" }).code)
+    .join("\n");
+  const srcDefined = new Set(
+    [...srcStripped.matchAll(/(?:const|let|var|function)\s+([A-Z][A-Z0-9_]+)/g)].map(m => m[1])
+  );
+
+  const missing = [];
+  for (const [name, file] of declared) {
+    if (srcDefined.has(name)) continue;
+    const usedBare = new RegExp(`(?<![\\w$.])${name}(?![\\w$])`).test(srcStripped);
+    if (!usedBare) continue;
     if (!returned.has(name)) missing.push(`${name} (${file}): חסר באובייקט ההחזרה של inject`);
     else if (!globalized.has(name)) missing.push(`${name} (${file}): חסר ברשימת ה־var הגלובלית של inject`);
   }
