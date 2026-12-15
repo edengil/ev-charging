@@ -717,9 +717,13 @@ function isClientInactive(c, lastActivityMs, nowMs = Date.now()) {
   return nowMs - lastActivityMs > ARCHIVE_INACTIVE_MS;
 }
 
-/** מוסתר מדשבורד: בארכיון ידני, או לא פעיל אוטומטית — אלא אם שוחזר ידנית (archived: false) */
-function hideClientFromDashboard(c, lastActivityMs) {
+/** מוסתר מדשבורד: בארכיון ידני, או לא פעיל אוטומטית — אלא אם שוחזר ידנית (archived: false).
+ *  חוב פתוח לעולם לא נכנס לארכיון (החלטת עדן, 15.12.2026): לקוח שחייב כסף תמיד גלוי —
+ *  גם בארכיון ידני וגם אחרי 30 ימי חוסר פעילות. ההסתרה נגזרת מהיתרה בכל רינדור,
+ *  לא נשמרת על הלקוח: כשהחוב נסגר, התנהגות הארכיון הקודמת חוזרת אוטומטית. */
+function hideClientFromDashboard(c, lastActivityMs, balance) {
   if (!c || isSelfClient(c)) return false;
+  if (hasDebt(balance)) return false; // חוב פתוח — לעולם לא מוסתר
   if (c.archived === true) return true;
   if (c.archived === false) return false; // שוחזר מהארכיון — נשאר גלוי
   return isClientInactive(c, lastActivityMs);

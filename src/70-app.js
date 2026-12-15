@@ -864,7 +864,7 @@ function App() {
         lastActivityMs,
         archived,
         inactive,
-        hidden: hideClientFromDashboard(c, lastActivityMs),
+        hidden: hideClientFromDashboard(c, lastActivityMs, balance),
         isSelf: isSelfClient(c)
       };
     });
