@@ -13,6 +13,7 @@
     "src/72-app-notify.js",
     "src/73-app-debts.js",
     "src/74-push-client.js",
+    "src/75-app-loading.js",
     "src/views/dashboard.js",
     "src/views/dashboard-cards.js",
     "src/views/stats.js",

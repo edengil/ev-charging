@@ -905,19 +905,7 @@ function App() {
     toast$("שוחזר מהארכיון");
   };
   if (!ready) {
-    return /*#__PURE__*/React.createElement("div", {
-      style: {
-        minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center",
-        justifyContent: "center", gap: 18, background: C.bg, fontFamily: "'Heebo', sans-serif"
-      }
-    }, /*#__PURE__*/React.createElement(BrandLogo, {
-      size: 56,
-      subtitle: "EV Charge"
-    }), /*#__PURE__*/React.createElement(Spinner, {
-      s: 26
-    }), /*#__PURE__*/React.createElement("div", {
-      style: { color: C.meta, fontWeight: 600, fontSize: 14 }
-    }, "טוען נתונים…"));
+    return /*#__PURE__*/React.createElement(AppLoadingScreen, null);
   }
   const subtitleClient = view === "client" || view === "report" ? (clients.find(c => String(c.id) === String(cid)) || {}).name : null;
   const pageSubtitle = (() => {
