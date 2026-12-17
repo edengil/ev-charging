@@ -55,6 +55,15 @@ test("buildScrubbedEvent: שגיאה עם פרטים רגישים יוצאת נ�
   assert.equal(ev.extra.status, 502);
 });
 
+test("buildScrubbedEvent: חותמת־הזמן הנוכחית (epoch float) לא נדגלת כרגישה", () => {
+  // רגרסיה 17.12.2026: דפוס הנייד בבדיקת הניקיון תפס את חותמת־הזמן של
+  // האירוע עצמו כ"טלפון" — containsSensitive חזר true לפי ספרות המילישנייה,
+  // והטסטים כאן ובאינטגרציה נכשלו לסירוגין בלי שום שינוי קוד.
+  const ev = buildScrubbedEvent(new Error("plain failure"), { endpoint: "data-sync" });
+  assert.equal(containsSensitive({ v: ev.timestamp }), false);
+  assert.equal(containsSensitive(ev), false);
+});
+
 test("buildScrubbedEvent: שדות חופשיים של השגיאה (detail) לא נכנסים לאירוע", () => {
   const err = new Error("upstream failed");
   err.detail = "raw wevo body with token SECRETDETAIL123";

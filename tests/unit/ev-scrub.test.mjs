@@ -408,3 +408,49 @@ test("הקשחה: תווית בולעת־תווית — sessionid בתוך ער�
   assert.ok(!JSON.stringify(out).includes("CANARY_COOKIE_4B"));
   assert.equal(containsSensitive(out), false);
 });
+
+// --- תיקון דיוק 17.12.2026: שני חיובי־שווא של שער containsSensitive ---
+// (1) <redacted> לא הוכר כסימון־הסתרה — רק [REDACTED] היה פטור, וערך
+//     מנוקה לגיטימי נדגל כדליפה. (2) דפוס הנייד תפס תת־מחרוזת בתוך רצף
+//     ספרות ארוך יותר — חותמת epoch כ־float נדגלה כ"טלפון", ואירועי
+//     Sentry אמיתיים נזרקו בשקט לפי ספרות המילישנייה של רגע היצירה.
+
+test("דיוק: <redacted> מוכר כסימון־הסתרה בכל צורות התווית וה־URL", () => {
+  const clean = [
+    "password=<redacted>",
+    "password: <redacted>",
+    "password <redacted>",
+    "token=<redacted>",
+    "Authorization: <redacted>",
+    "https://x.dev/cb?token=<redacted>",
+    "https://user:<redacted>@host.dev/x",
+    "GET /token/<redacted>/rest",
+  ];
+  for (const s of clean) assert.equal(containsSensitive({ v: s }), false, s);
+  // גם בקלט מחרוזת גולמית (בלי stringify) — כולל צורת JSON גולמית
+  assert.equal(containsSensitive("password=<redacted>"), false);
+  assert.equal(containsSensitive('{"password": "<redacted>"}'), false);
+});
+
+test("דיוק: סימון <redacted> לא מכסה סוד אמיתי שמופיע לצדו", () => {
+  assert.equal(containsSensitive({ v: "password=<redacted> token=abc123real" }), true);
+  assert.equal(containsSensitive({ v: "password=<redacted> tel 0535217589" }), true);
+  assert.equal(containsSensitive({ v: "password=realvalue123" }), true);
+});
+
+test("דיוק: חותמת־זמן epoch כ־float אינה טלפון (גבולות־ספרות לדפוס הנייד)", () => {
+  assert.equal(containsSensitive({ v: 1797532308.883 }), false);
+  assert.equal(containsSensitive({ v: "7532308.883" }), false);
+  assert.equal(containsSensitive({ v: 1797532492.012 }), false);
+  assert.equal(containsSensitive({ ts: Date.now() / 1000 }), false);
+  // וגם הניקוי עצמו לא משחית מחרוזת עם מספר עשרוני כזה
+  const out = scrubEvent({ v: "total 1797532308.883 kwh" });
+  assert.equal(out.v, "total 1797532308.883 kwh");
+});
+
+test("דיוק: טלפונים אמיתיים עדיין נדגלים — גם בתוך משפט וגם בניקוי", () => {
+  const forms = ["0535217589", "call 053-5217589 now", "03-7532308", "+972-53-521-7589", "972535217589", "053.521.7589"];
+  for (const s of forms) assert.equal(containsSensitive({ v: s }), true, s);
+  const out = scrubEvent({ v: "call 053-5217589 now" });
+  assert.ok(!out.v.includes("5217589"));
+});
