@@ -22,6 +22,14 @@ function Report({
   }).sort((a, b) => new Date(a.date) - new Date(b.date));
   const total = ss.reduce((a, s) => a + s.amountBilled, 0);
   const bal = clientBalance(c, sessions, payments);
+  const shiftEntry = monthlyShiftSavings(getConfig(), sessions, selfClientIds(clients), yr, mo).byClient.find(v => v.clientId === cid);
+  const summary = clientMonthlySummary(c, sessions, payments, yr, mo, {
+    shiftSaving: shiftEntry ? shiftEntry.saving : 0
+  });
+  const summaryText = () => waMonthlySummary(summary, {
+    name: c === null || c === void 0 ? void 0 : c.name,
+    monthLabel: `${MONTHS[mo]} ${yr}`
+  });
   const minYr = Math.min(now.getFullYear(), ...sessions.map(s => new Date(s.date).getFullYear()).filter(y => !isNaN(y)));
   const yrs = [];
   for (let y = minYr; y <= now.getFullYear(); y++) yrs.push(y);
@@ -81,7 +89,44 @@ function Report({
       fontSize: 20,
       color: bal > 0 ? C.err : C.ok
     }
-  }, ils(bal))), ss.length > 0 && /*#__PURE__*/React.createElement("div", {
+  }, ils(bal))), summary.hasActivity && /*#__PURE__*/React.createElement("div", {
+    "data-testid": "report-summary",
+    style: {
+      background: "#fff",
+      borderRadius: 12,
+      padding: 14,
+      marginTop: 12,
+      boxShadow: C.shadowCard
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: { fontWeight: 800, fontSize: 15, color: C.ink, marginBottom: 6 }
+  }, "סיכום חודשי"), /*#__PURE__*/React.createElement("div", {
+    style: { fontSize: 14, color: C.body, lineHeight: 1.7 }
+  }, summary.sessionsCount > 0 ? `מספר טעינות: ${summary.sessionsCount} · סה"כ ${summary.totalKwh} קוט"ש` : "לא היו טעינות החודש", /*#__PURE__*/React.createElement("br", null), summary.sessionsCount > 0 ? `סה"כ חיוב: ${ils(summary.billed)} · שולם החודש: ${ils(summary.paid)}` : `שולם החודש: ${ils(summary.paid)}`), summary.shiftSaving > 0 && /*#__PURE__*/React.createElement("div", {
+    "data-testid": "report-summary-shift",
+    style: { fontSize: 13, color: C.meta, marginTop: 6, lineHeight: 1.5 }
+  }, `חיסכון אפשרי בטעינה בשעות זולות: ${ils(summary.shiftSaving)}`), /*#__PURE__*/React.createElement("div", {
+    style: S.acts
+  }, /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...S.btnP,
+      background: C.wa,
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 6
+    },
+    "data-testid": "report-summary-draft",
+    onClick: () => openWaDraft({
+      phone: c === null || c === void 0 ? void 0 : c.phone,
+      name: c === null || c === void 0 ? void 0 : c.name,
+      text: summaryText()
+    })
+  }, /*#__PURE__*/React.createElement(Icon, { n: "send", s: 16 }), "טיוטת סיכום"), /*#__PURE__*/React.createElement("button", {
+    style: { ...S.btnS, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6 },
+    "data-testid": "report-summary-copy",
+    onClick: () => navigator.clipboard.writeText(summaryText())
+  }, /*#__PURE__*/React.createElement(Icon, { n: "edit", s: 16 }), "העתק סיכום"))), ss.length > 0 && /*#__PURE__*/React.createElement("div", {
     style: S.acts
   }, /*#__PURE__*/React.createElement("button", {
     style: {

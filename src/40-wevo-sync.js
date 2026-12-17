@@ -632,7 +632,7 @@ function applyKnownClientCars(clients) {
 // לדיבוג/בדיקות E2E
 try {
   if (typeof window !== "undefined") {
-    window.__EV_WA__ = { waChargeMessage, waDebtPing, waLink, openWaDraft, hasDebt, hasCredit };
+    window.__EV_WA__ = { waChargeMessage, waDebtPing, waMonthlySummary, clientMonthlySummary, waLink, openWaDraft, hasDebt, hasCredit };
     window.__EV_MONEY__ = typeof __EV_MONEY__ !== "undefined" ? __EV_MONEY__ : null;
   }
 } catch {}

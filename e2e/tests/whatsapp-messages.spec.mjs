@@ -82,4 +82,63 @@ test.describe("whatsapp-messages", () => {
     expect(text).toContain("יצא לך 55");
     expect(text).not.toContain("אנחנו על");
   });
+
+  test("סיכום חודשי: חישוב וטקסט דרך __EV_WA__", async ({ page }) => {
+    await openApp(page);
+    const out = await page.evaluate(() => {
+      const { clientMonthlySummary, waMonthlySummary } = window.__EV_WA__;
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+      const at = day => new Date(y, m, day, 12, 0).toISOString();
+      const client = { id: "x", name: "בדיקה חודשית" };
+      const sessions = [
+        { clientId: "x", date: at(5), kwhInflated: 10, amountBilled: 50 },
+        { clientId: "x", date: at(6), kwhInflated: 5, amountBilled: 25 }
+      ];
+      const payments = [{ clientId: "x", date: at(7), amount: 30, method: "cash" }];
+      const s = clientMonthlySummary(client, sessions, payments, y, m);
+      return { s, text: waMonthlySummary(s, { name: client.name, monthLabel: "החודש" }) };
+    });
+    expect(out.s.sessionsCount).toBe(2);
+    expect(out.s.totalKwh).toBe(15);
+    expect(out.s.billed).toBe(75);
+    expect(out.s.paid).toBe(30);
+    expect(out.s.balance).toBe(45);
+    expect(out.text).toContain("מספר טעינות: 2");
+    expect(out.text).toContain("סה\"כ חיוב: ₪75");
+    expect(out.text).toContain("שולם החודש: ₪30");
+    expect(out.text).toContain("יתרה נוכחית: ₪45");
+  });
+
+  test("מסך דוח: בלוק סיכום חודשי פותח טיוטת סיכום", async ({ page }) => {
+    const sessions = [
+      {
+        id: "s-sum-1",
+        clientId: CLIENT_A.id,
+        date: new Date().toISOString(),
+        kwhRaw: 10,
+        kwhInflated: 12.1,
+        amountBilled: 55,
+        costToOwner: 20,
+        profit: 35,
+        rateUsed: 1.2,
+        source: "manual",
+        notes: ""
+      }
+    ];
+    await openApp(page, {
+      clients: [CLIENT_A, CLIENT_SELF],
+      sessions,
+      payments: []
+    });
+    await page.getByTestId(`client-card-${CLIENT_A.id}`).click();
+    await page.getByTestId("client-report").click();
+    await expect(page.getByTestId("report-summary")).toBeVisible();
+    await page.getByTestId("report-summary-draft").click();
+    await expect(page.getByTestId("wa-draft")).toBeVisible();
+    const draft = await page.getByTestId("wa-draft-text").inputValue();
+    expect(draft).toContain("סיכום טעינות");
+    expect(draft).toContain("מספר טעינות: 1");
+    expect(draft).toContain("יתרה נוכחית: ₪55");
+  });
 });

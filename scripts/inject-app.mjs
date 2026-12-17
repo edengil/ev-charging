@@ -105,6 +105,7 @@ ${body}
     mergeWatchEvents: mergeWatchEvents,
     preferLiveStamps: preferLiveStamps,
     monthlyCollection: monthlyCollection,
+    clientMonthlySummary: clientMonthlySummary,
     resolveChargeTimeline: resolveChargeTimeline,
     isUsableStationSample: isUsableStationSample,
     holdLiveStation: holdLiveStation,
@@ -132,6 +133,7 @@ ${body}
     assignedChargeArchiveEntry: assignedChargeArchiveEntry,
     waChargeMessage: waChargeMessage,
     waDebtPing: waDebtPing,
+    waMonthlySummary: waMonthlySummary,
     fictionalBilledDisplay: fictionalBilledDisplay
   };
 })();
@@ -198,6 +200,7 @@ var pickLiveChargeEndMs = __EV_MONEY__.pickLiveChargeEndMs;
 var mergeWatchEvents = __EV_MONEY__.mergeWatchEvents;
 var preferLiveStamps = __EV_MONEY__.preferLiveStamps;
 var monthlyCollection = __EV_MONEY__.monthlyCollection;
+var clientMonthlySummary = __EV_MONEY__.clientMonthlySummary;
 var resolveChargeTimeline = __EV_MONEY__.resolveChargeTimeline;
 var isUsableStationSample = __EV_MONEY__.isUsableStationSample;
 var holdLiveStation = __EV_MONEY__.holdLiveStation;
@@ -225,6 +228,7 @@ var duplicateAssignDecision = __EV_MONEY__.duplicateAssignDecision;
 var assignedChargeArchiveEntry = __EV_MONEY__.assignedChargeArchiveEntry;
 var waChargeMessage = __EV_MONEY__.waChargeMessage;
 var waDebtPing = __EV_MONEY__.waDebtPing;
+var waMonthlySummary = __EV_MONEY__.waMonthlySummary;
 var fictionalBilledDisplay = __EV_MONEY__.fictionalBilledDisplay;
 /* === end lib/ev-money === */
 `;
