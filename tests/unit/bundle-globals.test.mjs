@@ -185,12 +185,14 @@ function parseInjectBundles() {
   const filesByTag = {
     __EV_MONEY__: moneyParts,
     __EV_IDLE__: ["lib/ev-idle.mjs"],
-    __EV_TARIFF__: ["lib/ev-tariff.mjs"]
+    __EV_TARIFF__: ["lib/ev-tariff.mjs"],
+    // צרור ה־HB (שלב 5): ev-hb + התלות שלו ev-scrub באותו IIFE
+    __EV_HB__: ["lib/ev-scrub.mjs", "lib/ev-hb.mjs"]
   };
   const sections = inject
     .split(/(?=function bundle\w+Lib\(\))/)
     .filter(s => /^function bundle\w+Lib\(\)/.test(s));
-  assert.equal(sections.length, 3, "צפויות 3 פונקציות bundle*Lib ב־inject");
+  assert.equal(sections.length, 4, "צפויות 4 פונקציות bundle*Lib ב־inject");
   const bundles = sections.map(sec => {
     const tag = sec.match(/var (__\w+__) = \(function \(\) \{/)[1];
     assert.ok(filesByTag[tag], `תג באנדל לא מוכר ב־inject: ${tag}`);
@@ -297,7 +299,8 @@ test("רשימות החשיפה של inject שלמות: כל שם מוחזר מ�
 test("גופי ה־IIFE של הבאנדל רצים נקי וכל החשיפות מוגדרות (הערכת־ריצה)", () => {
   const { bundles } = parseInjectBundles();
   // בניית הגוף בדיוק כמו inject: הסרת import בין־חלקים (עם אימות מול רשימת
-  // החלקים, רק ב־money — idle/tariff בלי import), הסרת export, הסרת בלוק export סוגר.
+  // החלקים — ב־money וב־hb, שמייבא את ev-scrub; idle/tariff בלי import),
+  // הסרת export, הסרת בלוק export סוגר.
   const buildBody = (files, validateImports) => {
     const partNames = new Set(files.map(f => path.basename(f)));
     return files
@@ -319,7 +322,7 @@ test("גופי ה־IIFE של הבאנדל רצים נקי וכל החשיפות 
       .join("\n");
   };
   for (const b of bundles) {
-    const body = buildBody(b.files, b.tag === "__EV_MONEY__");
+    const body = buildBody(b.files, b.tag === "__EV_MONEY__" || b.tag === "__EV_HB__");
     const ret = `{ ${b.returned.map(n => `${n}: ${n}`).join(", ")} }`;
     let out;
     try {

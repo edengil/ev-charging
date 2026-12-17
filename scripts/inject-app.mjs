@@ -272,6 +272,38 @@ var resolveTariffAlert = __EV_TARIFF__.resolveTariffAlert;
 `;
 }
 
+function bundleHbLib() {
+  // ev-hb (דיווח שגיאות דפדפן ל־Honeybadger) תלוי ב־ev-scrub (שער הניקוי) —
+  // שני החלקים נצררים לאותו IIFE, באותו דפוס כמו חלקי ה־money: שורת
+  // ה־import של ev-hb מוסרת רק אחרי אימות שהיא מצביעה על חלק מוכר בצרור,
+  // וה־export מוסרים משני החלקים. חשוף החוצה רק את נקודת החיווט שה־src
+  // קורא; שאר ה־API נבדק ביחידה מול המודול עצמו.
+  const partNames = new Set(["ev-scrub.mjs", "ev-hb.mjs"]);
+  const stripExports = raw => raw
+    .replace(/^export\s+/gm, "")
+    .replace(/\nexport\s*\{[\s\S]*?\};?\s*$/m, "\n");
+  const scrubBody = stripExports(fs.readFileSync(path.join(root, "lib/ev-scrub.mjs"), "utf8"));
+  const hbRaw = fs.readFileSync(path.join(root, "lib/ev-hb.mjs"), "utf8");
+  const hbNoImports = hbRaw.replace(/^import\s+[^\n]*$/gm, line => {
+    const m = line.match(/from\s+["']([^"']+)["']/);
+    if (!m || !partNames.has(path.basename(m[1]))) {
+      throw new Error(`bundleHbLib: import לא מוכר ב־lib/ev-hb.mjs: ${line.trim()}`);
+    }
+    return "";
+  });
+  const body = scrubBody + "\n" + stripExports(hbNoImports);
+  return `/* === lib/ev-hb (injected) === */
+var __EV_HB__ = (function () {
+${body}
+  return {
+    initClientErrorReporting: initClientErrorReporting
+  };
+})();
+var initClientErrorReporting = __EV_HB__.initClientErrorReporting;
+/* === end lib/ev-hb === */
+`;
+}
+
 /** Concatenate src/ modules in manifest order (single classic <script> bundle). */
 function bundleAppSources() {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "src/manifest.json"), "utf8"));
@@ -291,6 +323,7 @@ function bundleAppSources() {
 const money = bundleMoneyLib();
 const idle = bundleIdleLib();
 const tariff = bundleTariffLib();
+const hb = bundleHbLib();
 const app = bundleAppSources();
 
 // חתימת גרסה: קומיט + תאריך בנייה — מוצג במסך ההגדרות כדי לדעת מה פרוס בפועל.
@@ -303,7 +336,7 @@ function appVersionBanner() {
   const builtAt = new Date().toISOString();
   return `/* === app version (injected) === */\nwindow.__APP_VERSION__ = ${JSON.stringify({ commit, builtAt })};\n`;
 }
-const rawSrc = appVersionBanner() + money + "\n" + idle + "\n" + tariff + "\n" + app;
+const rawSrc = appVersionBanner() + money + "\n" + idle + "\n" + tariff + "\n" + hb + "\n" + app;
 
 // מיניפיקציה של הבאנדל (esbuild): שמות גלובליים נשמרים, רק לוקאליים מתקצרים.
 // target es2018 — לא מכניס תחביר חדש מהקלט (תאימות ספארי ישן).
@@ -344,6 +377,13 @@ const checkTariff = spawnSync(process.execPath, ["--check", path.join(root, "lib
 if (checkTariff.status !== 0) {
   console.error(checkTariff.stderr || checkTariff.stdout);
   process.exit(1);
+}
+for (const rel of ["lib/ev-scrub.mjs", "lib/ev-hb.mjs"]) {
+  const checkHb = spawnSync(process.execPath, ["--check", path.join(root, rel)], { encoding: "utf8" });
+  if (checkHb.status !== 0) {
+    console.error(checkHb.stderr || checkHb.stdout);
+    process.exit(1);
+  }
 }
 
 function inject(file) {

@@ -163,7 +163,10 @@ describe("watcher worker — טריגר הטיק", () => {
     const ctx = { waitUntil(p) { pending = p; } };
     await workerMod.default.scheduled({}, { TICK_SECRET: "abc-123" }, ctx);
     await pending;
-    assert.equal(calls.length, 1);
+    // מאז שלב 5 יוצאת גם פעימת־לב Honeybadger אחרי ה־tick — סופרים כאן
+    // את קריאות ה־tick בלבד; הפעימה עצמה נבדקת בבלוק ה־check-in למטה.
+    const tickCalls = calls.filter(c => c.url.includes("eden-ev-charge.pages.dev"));
+    assert.equal(tickCalls.length, 1);
     assert.equal(calls[0].url, "https://eden-ev-charge.pages.dev/api/wevo-watch");
     const body = JSON.parse(calls[0].opts.body);
     assert.equal(body.action, "tick");
@@ -770,13 +773,17 @@ describe("watcher worker — דיווח Sentry על כשלי טריגר (גל 1)
   });
 
   it("scheduled: בלי SENTRY_DSN — אפס דיווח גם על tick כושל", async () => {
-    let calls = 0;
-    globalThis.fetch = async () => { calls++; return new Response("{}", { status: 500 }); };
+    const urls = [];
+    globalThis.fetch = async (url) => { urls.push(String(url)); return new Response("{}", { status: 500 }); };
     let pending = null;
     const ctx = { waitUntil(p) { pending = p; } };
     await workerMod.default.scheduled({}, { TICK_SECRET: "abc-123" }, ctx);
     await pending;
-    assert.equal(calls, 1); // רק קריאת ה־tick עצמה
+    // אפס קריאות ל־Sentry; קריאת tick אחת + פעימת־לב Honeybadger אחת
+    // (הפעימה יוצאת גם על tick כושל — היא מעידה על חיות ה־Worker)
+    assert.equal(urls.filter(u => u.includes("ingest.sentry.io")).length, 0);
+    assert.equal(urls.filter(u => u.includes("eden-ev-charge.pages.dev")).length, 1);
+    assert.equal(urls.filter(u => u.includes("api.honeybadger.io/v1/check_in/")).length, 1);
   });
 
   it("fetch עם ?sentry-test=1: אירוע בדיקה נקי מקצה־לקצה", async () => {
@@ -810,5 +817,67 @@ describe("watcher worker — דיווח Sentry על כשלי טריגר (גל 1)
     );
     assert.equal(res.status, 503);
     assert.equal(calls, 0);
+  });
+});
+
+describe("watcher worker — פעימת־לב Honeybadger (check-in, שלב 5)", () => {
+  const HB_URL = "https://api.honeybadger.io/v1/check_in/RYIE6D";
+
+  it("scheduled: פעימת־לב יוצאת אחרי ה־tick, לכתובת ה־check-in המדויקת, ב־GET", async () => {
+    const calls = [];
+    globalThis.fetch = async (url, opts) => {
+      calls.push({ url: String(url), method: (opts && opts.method) || "GET" });
+      return new Response("{}", { status: 200 });
+    };
+    let pending = null;
+    const ctx = { waitUntil(p) { pending = p; } };
+    await workerMod.default.scheduled({}, { TICK_SECRET: "abc-123" }, ctx);
+    await pending;
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0].url, "https://eden-ev-charge.pages.dev/api/wevo-watch");
+    assert.equal(calls[1].url, HB_URL);
+    assert.equal(calls[1].method, "GET");
+  });
+
+  it("scheduled: כשל רשת בפעימת־הלב לא שובר את ה־tick ולא זורק", async () => {
+    const calls = [];
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      calls.push(u);
+      if (u.includes("api.honeybadger.io")) throw new Error("hb unreachable");
+      return new Response("{\"ok\":true}", { status: 200 });
+    };
+    let pending = null;
+    const ctx = { waitUntil(p) { pending = p; } };
+    await workerMod.default.scheduled({}, { TICK_SECRET: "abc-123" }, ctx);
+    await pending; // חייב להסתיים בלי rejection
+    assert.equal(calls.filter(u => u.includes("eden-ev-charge.pages.dev")).length, 1);
+    assert.equal(calls.filter(u => u.includes("api.honeybadger.io")).length, 1);
+  });
+
+  it("scheduled: פעימה יוצאת גם כשה־tick עצמו נכשל ברשת", async () => {
+    const calls = [];
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      calls.push(u);
+      if (u.includes("eden-ev-charge.pages.dev")) throw new Error("network down");
+      return new Response("{}", { status: 200 });
+    };
+    let pending = null;
+    const ctx = { waitUntil(p) { pending = p; } };
+    await workerMod.default.scheduled({}, { TICK_SECRET: "abc-123" }, ctx);
+    await pending;
+    assert.equal(calls.filter(u => u.includes("api.honeybadger.io/v1/check_in/")).length, 1);
+  });
+
+  it("fetch ידני: אין פעימת־לב (פעימה היא רק ב־scheduled)", async () => {
+    const calls = [];
+    globalThis.fetch = async (url) => {
+      calls.push(String(url));
+      return new Response("{\"ok\":true}", { status: 200 });
+    };
+    const res = await workerMod.default.fetch(new Request("https://worker.example/"), { TICK_SECRET: "abc-123" });
+    assert.equal(res.status, 200);
+    assert.equal(calls.filter(u => u.includes("api.honeybadger.io")).length, 0);
   });
 });

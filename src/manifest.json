@@ -43,6 +43,7 @@
     "src/views/edit-client.js",
     "src/views/report.js",
     "src/views/import-data.js",
+    "src/98-hb-client.js",
     "src/99-bootstrap.js"
   ]
 }

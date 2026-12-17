@@ -8,8 +8,9 @@
 // מוטמע למטה בעותק מילולי בין סמנים, וטסט במאגר (tests/unit/ev-sentry.test.mjs)
 // מאמת שהעותק זהה למקור lib/ev-scrub.mjs. הדיווח פעיל רק אם מוגדר הסוד
 // SENTRY_DSN ב־Worker; בלעדיו — no-op מוחלט וההתנהגות זהה לעבר.
-// חיות ה־tick עצמה מנוטרת ב־check-in של Honeybadger (לא כאן): כאן מדווחים
-// רק כשלי טריגר (רשת / סטטוס לא־2xx של נקודת ה־tick), כדי שלא תיווצר
+// חיות ה־tick עצמה מנוטרת ב־check-in של Honeybadger (הפעימה נשלחת
+// מ־pingHbCheckIn למטה, אחרי כל tick מתוזמן): כאן מדווחים ל־Sentry רק
+// כשלי טריגר (רשת / סטטוס לא־2xx של נקודת ה־tick), כדי שלא תיווצר
 // התראה כפולה על אותה תקלה.
 
 // ---------- מיני־מדווח Sentry (אותו פרוטוקול מעטפת כמו lib/ev-sentry.mjs) ----------
@@ -125,6 +126,23 @@ async function sentryTestResponse(env) {
   });
 }
 
+// ---------- פעימת־לב Honeybadger (check-in של השומר, שלב 5) ----------
+// ה־check-in "ev-watch-tick heartbeat" בפרויקט ev-charging של Honeybadger
+// מצפה לדיווח כל דקה; אם ה־Worker מפסיק לרוץ (קרון מת, פריסה שבורה),
+// Honeybadger מתריע — בלי תלות ב־Sentry. מזהה ה־check-in אינו סוד:
+// זו כתובת דיווח בלבד (אותו מודל כמו DSN ציבורי), ולכן היא בקוד.
+const HB_CHECK_IN_URL = "https://api.honeybadger.io/v1/check_in/RYIE6D";
+
+// פעימת־לב היא fire-and-forget טהור: כשל בה (רשת, סטטוס) לעולם לא זורק,
+// לא מחזיר שגיאה ולא מעכב את עבודת ה־tick.
+async function pingHbCheckIn() {
+  try {
+    await fetch(HB_CHECK_IN_URL, { method: "GET" });
+  } catch {
+    // שקט מכוון — ראו ההערה למעלה
+  }
+}
+
 function tickRequest(env) {
   return fetch("https://eden-ev-charge.pages.dev/api/wevo-watch", {
     method: "POST",
@@ -135,16 +153,18 @@ function tickRequest(env) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(
-      tickRequest(env).then(async (res) => {
-        const txt = await res.text().catch(() => "");
-        console.log("watch tick:", res.status, txt.slice(0, 200));
-        if (!res.ok) await reportTickFailure(env, null, res.status, txt);
-      }).catch((e) => {
-        console.log("watch tick failed:", e && e.message || String(e));
-        return sendTriggerReport(env, e, {}).catch(() => null);
-      })
-    );
+    const tickChain = tickRequest(env).then(async (res) => {
+      const txt = await res.text().catch(() => "");
+      console.log("watch tick:", res.status, txt.slice(0, 200));
+      if (!res.ok) await reportTickFailure(env, null, res.status, txt);
+    }).catch((e) => {
+      console.log("watch tick failed:", e && e.message || String(e));
+      return sendTriggerReport(env, e, {}).catch(() => null);
+    });
+    // פעימת־לב Honeybadger אחרי עבודת ה־tick, באותו waitUntil: שרשרת
+    // ה־tick כבר רצה (הפעימה לא מעכבת אותה), והפעימה יוצאת בכל תוצאה —
+    // הצלחה, סטטוס שגיאה או כשל רשת — כי מטרתה להעיד שה־Worker חי.
+    ctx.waitUntil(tickChain.then(() => pingHbCheckIn()));
   },
 
   // בדיקה ידנית מהדפדפן: פתיחת כתובת ה־Worker מריצה tick אחד ומחזירה את התשובה.
