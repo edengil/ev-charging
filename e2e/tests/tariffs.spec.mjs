@@ -72,4 +72,35 @@ test.describe("tariffs", () => {
     expect(s.rateLabel).toContain("מותאם");
     expect(Number(s.amountBilled)).toBeCloseTo(30, 2);
   });
+
+  test("כרטיס חלונות זולים בדשבורד + חיסכון הסטה בסטטיסטיקה", async ({ page }) => {
+    // תצורת ברירת המחדל של ה־e2e: פרימיום 1.6, רגיל 1.2 → הפרש 0.4.
+    // טעינה החודש: 100 קוט״ש מנופח, חצי בפרימיום → חיסכון משוער 100×0.5×0.4 = ₪20.
+    await openApp(page, {
+      clients: [CLIENT_A, CLIENT_SELF],
+      sessions: [{
+        id: "s-shift-1",
+        clientId: CLIENT_A.id,
+        date: new Date().toISOString(),
+        kwhRaw: 83,
+        kwhInflated: 100,
+        premiumRatio: 0.5,
+        isMixed: true,
+        rate: 1.4,
+        amountBilled: 140,
+        costToOwner: 60,
+        profit: 80,
+        rateLabel: "משולב (50% פרימיום)",
+        source: "manual",
+        notes: ""
+      }]
+    });
+    const card = page.getByTestId("cheap-window-card");
+    await expect(card).toBeVisible();
+    await expect(card).toContainText("16:00");
+    await expect(card).toContainText("23:00");
+    await expect(page.getByTestId("cheap-window-month-saving")).toContainText("₪20");
+    await page.getByTestId("bottomnav-report").click();
+    await expect(page.getByTestId("stats-shift-saving")).toContainText("₪20");
+  });
 });

@@ -161,6 +161,9 @@ function Dashboard({
     openCount: openCards.length,
     recordKwh: isRecordKwh ? moKwh : 0,
     go: go
+  }), /*#__PURE__*/React.createElement(CheapWindowCard, {
+    sessions: sessions,
+    clients: clients
   }), /*#__PURE__*/React.createElement("div", {
     style: S.sumRow
   }, /*#__PURE__*/React.createElement(SumCard, {

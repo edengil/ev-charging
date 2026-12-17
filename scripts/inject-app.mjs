@@ -68,6 +68,10 @@ ${body}
     ownerPeakOverlapMinutes: ownerPeakOverlapMinutes,
     ownerPeakWindowFor: ownerPeakWindowFor,
     calcSessionWithConfig: calcSessionWithConfig,
+    billingPremiumWindow: billingPremiumWindow,
+    billingWindowStatus: billingWindowStatus,
+    sessionShiftSaving: sessionShiftSaving,
+    monthlyShiftSavings: monthlyShiftSavings,
     timelinePoints: timelinePoints,
     pointAt: pointAt,
     pickMaxBillWindowWithConfig: pickMaxBillWindowWithConfig,
@@ -159,6 +163,10 @@ var peakOverlapMinutes = __EV_MONEY__.peakOverlapMinutes;
 var ownerPeakOverlapMinutes = __EV_MONEY__.ownerPeakOverlapMinutes;
 var ownerPeakWindowFor = __EV_MONEY__.ownerPeakWindowFor;
 var calcSessionWithConfig = __EV_MONEY__.calcSessionWithConfig;
+var billingPremiumWindow = __EV_MONEY__.billingPremiumWindow;
+var billingWindowStatus = __EV_MONEY__.billingWindowStatus;
+var sessionShiftSaving = __EV_MONEY__.sessionShiftSaving;
+var monthlyShiftSavings = __EV_MONEY__.monthlyShiftSavings;
 var timelinePoints = __EV_MONEY__.timelinePoints;
 var pointAt = __EV_MONEY__.pointAt;
 var pickMaxBillWindowWithConfig = __EV_MONEY__.pickMaxBillWindowWithConfig;

@@ -129,6 +129,54 @@ function InsightsStrip({ debtCount, uncatCount, openCount, recordKwh, go }) {
   }, /*#__PURE__*/React.createElement(Icon, { n: ch.icon, s: 15 }), ch.text)));
 }
 
+// ── כרטיס חלונות זולים (תובנת הסטה, סקירה שבועית 17.12 פריט 7) ──
+// חלון הפרימיום לגביית לקוחות (16:00–23:00, מקור אחד ב־lib) + חיסכון
+// ההסטה המשוער של החודש הנוכחי. קריאה בלבד — שום שינוי בחיוב.
+function CheapWindowCard({
+  sessions,
+  clients
+}) {
+  const cfg = getConfig();
+  const now = new Date();
+  const st = billingWindowStatus(now);
+  const selfIds = selfClientIds(clients);
+  const month = monthlyShiftSavings(cfg, sessions, selfIds, now.getFullYear(), now.getMonth());
+  const hhmm = mins => `${String(Math.floor(mins / 60) % 24).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
+  const winLbl = `${hhmm(st.startMin)}–${hhmm(st.endMin)}`;
+  const nextLbl = st.nextChangeAt ? hhmm(st.nextChangeAt.getHours() * 60 + st.nextChangeAt.getMinutes()) : "";
+  const nextIsTomorrow = st.nextChangeAt && st.nextChangeAt.getDate() !== now.getDate();
+  const statusText = st.premiumNow
+    ? `עכשיו שעות פרימיום · החלון הזול חוזר ב־${nextLbl}`
+    : `עכשיו חלון זול · פרימיום ${nextIsTomorrow ? "מחר" : "היום"} ב־${nextLbl}`;
+  return /*#__PURE__*/React.createElement("div", {
+    "data-testid": "cheap-window-card",
+    style: {
+      background: "#fff",
+      border: "1px solid " + C.line,
+      borderRadius: 12,
+      padding: "12px 14px",
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }
+  }, /*#__PURE__*/React.createElement(Icon, { n: "zap", s: 18 }), /*#__PURE__*/React.createElement("span", {
+    style: { fontWeight: 700, fontSize: 13, color: "#334155" }
+  }, "חלונות טעינה זולים"), /*#__PURE__*/React.createElement("span", {
+    style: { ...S.pill(st.premiumNow ? C.warnSoft : C.okSoft, st.premiumNow ? C.warnInk : C.okInk), marginRight: "auto" }
+  }, st.premiumNow ? "פרימיום עכשיו" : "זול עכשיו")), /*#__PURE__*/React.createElement("div", {
+    style: { fontSize: 13, color: "#334155", marginBottom: 4 }
+  }, statusText), /*#__PURE__*/React.createElement("div", {
+    style: { fontSize: 12, color: C.meta }
+  }, "פרימיום ללקוחות: ", winLbl, " · רגיל ", ilsFull(cfg.rateRegular), " · פרימיום ", ilsFull(cfg.ratePremium), " לקוט״ש"), month.total > 0 && /*#__PURE__*/React.createElement("div", {
+    "data-testid": "cheap-window-month-saving",
+    style: { fontSize: 13, color: "#334155", marginTop: 8 }
+  }, "חיסכון אפשרי החודש: כ־", /*#__PURE__*/React.createElement("span", {
+    style: { fontWeight: 800, color: C.ok }
+  }, ils(month.total)), /*#__PURE__*/React.createElement("div", {
+    style: { fontSize: 11, color: "#94a3b8", marginTop: 2 }
+  }, "תוספת פרימיום ששולמה ב־", month.sessions, " טעינות · הערכה לפי התעריפים הנוכחיים")));
+}
+
 function SumCard({
   lbl,
   val,

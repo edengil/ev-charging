@@ -92,6 +92,19 @@ function StatsView({
     });
   }, [cur.sessions, clients, selfIds]);
 
+  // תובנת הסטה לחלון זול (סקירה שבועית 17.12): תוספת הפרימיום ששילם כל
+  // לקוח בחודש הנבחר = החיסכון המשוער אילו הטעין מחוץ לחלון הפרימיום.
+  const shift = useMemo(() => monthlyShiftSavings(getConfig(), sessions, selfIds, selYr, selMo), [sessions, selfIds, selYr, selMo]);
+  const shiftByClient = useMemo(() => {
+    const m = {};
+    shift.byClient.forEach(v => {
+      m[v.clientId] = v;
+    });
+    return m;
+  }, [shift]);
+  const bwWin = billingPremiumWindow();
+  const bwLbl = `${String(Math.floor(bwWin.startMin / 60)).padStart(2, "0")}:00–${String(Math.floor(bwWin.endMin / 60)).padStart(2, "0")}:00`;
+
   const h = React.createElement;
   return h("main", { style: S.main },
     h("div", { style: { marginBottom: 14 } },
@@ -153,6 +166,11 @@ function StatsView({
     ),
     byClient.length > 0 && h("div", { style: S.statBox },
       h("div", { style: { ...S.statTitle, display: "flex", alignItems: "center", gap: 8 } }, h(Icon, { n: "userPlus", s: 18 }), "פירוט לפי לקוח"),
+      shift.total > 0 && h("div", {
+        "data-testid": "stats-shift-saving",
+        style: { fontSize: 12, color: C.meta, marginBottom: 6 }
+      }, "חיסכון אפשרי בהסטה לשעות זולות: כ־", ils(shift.total),
+        h("span", { style: { fontSize: 11 } }, " (תוספת פרימיום ששולמה החודש; פרימיום ", bwLbl, " · הערכה לפי התעריפים הנוכחיים)")),
       byClient.map(c => h("div", { key: c.id, style: S.pRow },
         h("span", { style: { fontSize: 13, color: c.isSelf ? C.primary : undefined } },
           c.name, c.isSelf ? " · עצמי" : "", " ",
@@ -162,7 +180,8 @@ function StatsView({
           h("span", { style: { fontWeight: 700, color: c.isSelf ? C.primary : C.primaryStrong } },
             c.isSelf ? `${ilsFull(c.billed)} עלות` : ils(c.billed)
           ),
-          !c.isSelf && h("span", { style: { color: C.ok, fontSize: 11, marginRight: 6 } }, "רווח ", ilsFull(c.profit))
+          !c.isSelf && h("span", { style: { color: C.ok, fontSize: 11, marginRight: 6 } }, "רווח ", ilsFull(c.profit)),
+          !c.isSelf && shiftByClient[c.id] && h("span", { style: { color: C.ok, fontSize: 11, marginRight: 6 } }, "חיסכון בהסטה ≈ ", ilsFull(shiftByClient[c.id].saving))
         )
       ))
     ),
