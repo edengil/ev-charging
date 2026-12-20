@@ -280,7 +280,8 @@ describe("רגרסיית deregister — שומר קבוע שורד סנכרון 
     assert.equal(cfg.persistent, true, "השומר הקבוע עדיין שם מתחת לחימוש החדש");
     assert.equal(cfg.premiumContinue, true, "חימוש הפרימיום חודש");
     assert.ok(cfg.premiumArmedAt > 0, "חותמת חימוש חדשה נטבעה");
-    assert.equal(cfg.clientId, "c9");
+    // ממצא #11 (20.12): ייחוס הלקוח נשאר של השומר הקבוע — בעבר הטסט ציפה ל־c9 של הגוף
+    assert.equal(cfg.clientId, null);
     const st = await call(env, { action: "status", ...CREDS });
     assert.equal(st.body.armed, true);
     assert.equal(st.body.persistent, true);
@@ -295,7 +296,9 @@ describe("רגרסיית deregister — שומר קבוע שורד סנכרון 
     assert.equal(r.status, 200);
     const cfg = rawCfg(env);
     assert.equal(cfg.persistent, true);
-    assert.equal(cfg.notifyOnly, true);
+    // ממצא #11 (20.12): בעבר הטסט קיבע notifyOnly === true — חימוש ההתראות כיבה
+    // בשקט את פעולות השומר ששרד. כעת notifyOnly של הרשומה הקיימת גובר.
+    assert.equal(cfg.notifyOnly, false);
   });
 });
 

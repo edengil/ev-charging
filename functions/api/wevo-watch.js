@@ -333,6 +333,16 @@ async function handleRegister(env, body) {
   // קורה רק אחרי deregister/פקיעה, כש־existing ריק).
   const keepPersistent = !!(existing && existing.persistent);
   const mergeIntoGuard = !!existing;
+  // ממצא #11 (20.12): מעל שומר קבוע חמוש, רישום notifyOnly דרס את
+  // notifyOnly+clientId/clientName של הרשומה — והשומר הקבוע, ש־notifyOnly
+  // מכבה את כל פעולותיו (decideGuardActions), נוטרל בשקט בלי לוג ובלי
+  // אינדיקציה. השומר הקבוע כבר כולל את כל ההתראות, כך שהרישום לא מוסיף
+  // יכולת — רק מכבה. לכן מעל persistent חמוש: notifyOnly נשאר של הרשומה
+  // הקיימת תמיד, וייחוס הלקוח נשאר שלה — אלא אם הגוף הוא חימוש־מחדש מפורש
+  // של השומר עצמו (body.persistent, נתיב armGuard), שאז ערכי הגוף חלים.
+  const guardActive = !!(existing && existing.persistent && existing.armed);
+  const preserveIdentity = guardActive && body.persistent !== true;
+  const notifyMergedIntoGuard = guardActive && body.notifyOnly === true;
   const persistent = body.persistent === true || keepPersistent;
   let premiumContinue = body.premiumContinue === true;
   let premiumArmedAt = premiumContinue ? now : null;
@@ -343,10 +353,16 @@ async function handleRegister(env, body) {
   }
   const cfg = {
     armed: true,
-    clientId: body.clientId != null ? String(body.clientId) : null,
-    clientName: body.clientName != null ? String(body.clientName) : null,
-    // notifyOnly: חימוש להתראות בלבד (גם ללקוח עצמי) — בלי אישורי פרימיום אוטומטיים בטיק
-    notifyOnly: body.notifyOnly === true,
+    // ממצא #11: מעל שומר קבוע חמוש הייחוס נשאר של הרשומה הקיימת (preserveIdentity)
+    clientId: preserveIdentity
+      ? (existing.clientId != null ? String(existing.clientId) : null)
+      : (body.clientId != null ? String(body.clientId) : null),
+    clientName: preserveIdentity
+      ? (existing.clientName != null ? String(existing.clientName) : null)
+      : (body.clientName != null ? String(body.clientName) : null),
+    // notifyOnly: חימוש להתראות בלבד (גם ללקוח עצמי) — בלי אישורי פרימיום אוטומטיים בטיק.
+    // מעל שומר קבוע חמוש (guardActive) נשאר ערך הרשומה הקיימת — לעולם לא נדרס מהגוף (ממצא #11).
+    notifyOnly: guardActive ? existing.notifyOnly === true : body.notifyOnly === true,
     // persistent: שומר קבוע (התראות + אישור ראשון) בלי פקיעת 24 שעות;
     // autoApprove: אישור ראשון אוטומטי בחיבור (לא בשעות פרימיום);
     // premiumContinue: חימוש המשך־פרימיום ל־24 שעות (premiumArmedAt).
@@ -388,7 +404,12 @@ async function handleRegister(env, body) {
     throw err;
   }
   await pushLog(env, { kind: "register", detail: `שומר הופעל ללקוח ${cfg.clientName || cfg.clientId || ""}` });
-  return { ok: true, action: "register", armed: true };
+  if (notifyMergedIntoGuard) {
+    // ממצא #11: המיזוג בלע בקשת notifyOnly מעל שומר קבוע — לוג ייעודי + דגל בתשובה,
+    // כדי שהבליעה לא תהיה שקטה (הלקוח מציג הודעה מתאימה לפי mergedIntoGuard).
+    await pushLog(env, { kind: "register-notify-merged", detail: "בקשת שומר התראות מוזגה לשומר הקבוע הפעיל — השומר הקבוע כולל את כל ההתראות, ופעולותיו לא שונו" });
+  }
+  return { ok: true, action: "register", armed: true, ...(notifyMergedIntoGuard ? { mergedIntoGuard: true } : {}) };
 }
 
 async function handleDeregister(env, body) {

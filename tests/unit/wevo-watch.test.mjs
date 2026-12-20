@@ -400,10 +400,111 @@ describe("שומר התראות — notifyOnly (גם ללקוח עצמי)", () =
     assert.equal(r.status, 200);
     const cfg2 = JSON.parse(env.EV_BACKUP._map.get(key));
     assert.equal(cfg2.persistent, true, "שומר קבוע לא נדרס לחולף");
-    assert.equal(cfg2.notifyOnly, true);
+    // ממצא #11 (20.12): בעבר הטסט קיבע notifyOnly === true — הבאג עצמו: חימוש
+    // ההתראות כיבה בשקט את פעולות השומר הקבוע. כעת הרשומה הקיימת גוברת.
+    assert.equal(cfg2.notifyOnly, false, "notifyOnly של השומר הקבוע גובר על הגוף (ממצא #11)");
+    assert.equal(cfg2.clientId, null, "ייחוס הלקוח נשאר של השומר (ממצא #11)");
+    assert.equal(cfg2.clientName, "שומר קבוע", "ייחוס הלקוח נשאר של השומר (ממצא #11)");
     assert.equal(cfg2.fullNotifiedKey, "777", "שער כבר־הותרע לא אופס");
     assert.equal(cfg2.lastFullSeenMs, 123456);
     assert.equal(cfg2.wasConnected, true);
+  });
+
+  // ── ממצא #11 (20.12): רישום notifyOnly מעל שומר קבוע חמוש נבלע במיזוג ──
+  // החוזה: notifyOnly וייחוס הלקוח של הרשומה הקיימת גוברים על הגוף; הבליעה
+  // מתועדת בלוג (register-notify-merged) ומסומנת בתשובה (mergedIntoGuard).
+  // חריג יחיד: body.persistent===true (חימוש־מחדש של השומר עצמו, armGuard).
+
+  async function decryptCreds(env, blob) {
+    const dec = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey("raw", dec(env.EV_WATCH_KEY), { name: "AES-GCM" }, false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: dec(blob.iv) }, key, dec(blob.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+
+  const GUARD_ARM = { ...REGISTER, persistent: true, autoApprove: true, clientId: null, clientName: "שומר קבוע" };
+  const NOTIFY_ARM = { ...REGISTER, clientId: "self-1", clientName: "עדן (עצמי)", notifyOnly: true };
+
+  it("#11-א: notifyOnly מעל שומר קבוע — המצב והייחוס של השומר נשמרים, לוג ותשובה מסמנים מיזוג", async () => {
+    const env = makeEnv();
+    await call(env, GUARD_ARM);
+    const r = await call(env, NOTIFY_ARM);
+    assert.equal(r.status, 200);
+    assert.equal(r.body.mergedIntoGuard, true, "התשובה מסמנת שהבקשה מוזגה לשומר הקבוע");
+    const cfg = JSON.parse(env.EV_BACKUP._map.get("watch:cfg"));
+    assert.equal(cfg.notifyOnly, false);
+    assert.equal(cfg.persistent, true);
+    assert.equal(cfg.autoApprove, true);
+    assert.equal(cfg.clientId, null);
+    assert.equal(cfg.clientName, "שומר קבוע");
+    const log = JSON.parse(env.EV_BACKUP._map.get("watch:log"));
+    assert.ok(log.some((e) => e.kind === "register-notify-merged"), "נרשמה רשומת register-notify-merged בלוג");
+  });
+
+  it("#11-ב: אחרי מיזוג notifyOnly פעולות השומר חיות — אישור ראשון בחיבור לא־בפרימיום", async () => {
+    const env = makeEnv();
+    await call(env, GUARD_ARM);
+    await call(env, NOTIFY_ARM);
+    const cfg = JSON.parse(env.EV_BACKUP._map.get("watch:cfg"));
+    const d = watch.decideGuardActions(
+      cfg,
+      { charging: false },
+      { connected: true, charging: false },
+      { plugIn: { txnId: "9", atMs: 1000 } },
+      { peak: false, flip: false, peakKey: "pk0" }
+    );
+    assert.equal(d.authorizeFirst, true, "השומר עדיין מאשר — לא רק הדגל שרד, גם הפעולה");
+  });
+
+  it("#11-ג: notifyOnly מעל שומר קבוע עם פרטי Wevo חדשים — ה־creds מתעדכנים והמצב נשמר", async () => {
+    const env = makeEnv();
+    await call(env, GUARD_ARM);
+    const NEW_CREDS = { email: "new@example.com", password: "pw-new-456" };
+    const r = await call(env, { action: "register", ...NEW_CREDS, clientId: "self-1", clientName: "עדן (עצמי)", notifyOnly: true, peakStartMin: 1020, peakEndMin: 1380 });
+    assert.equal(r.status, 200);
+    const cfg = JSON.parse(env.EV_BACKUP._map.get("watch:cfg"));
+    assert.deepEqual(await decryptCreds(env, cfg.credsBlob), NEW_CREDS, "credsBlob נושא את הפרטים החדשים");
+    assert.equal(cfg.notifyOnly, false);
+    assert.equal(cfg.persistent, true);
+    assert.equal(cfg.clientName, "שומר קבוע");
+  });
+
+  it("#11-ד: notifyOnly מעל חימוש פרימיום חולף (לא קבוע) — חל כהיום", async () => {
+    const env = makeEnv();
+    await call(env, { ...REGISTER, premiumContinue: true });
+    const r = await call(env, NOTIFY_ARM);
+    assert.equal(r.status, 200);
+    assert.equal(r.body.mergedIntoGuard, undefined, "בלי שומר קבוע אין מיזוג");
+    const cfg = JSON.parse(env.EV_BACKUP._map.get("watch:cfg"));
+    assert.equal(cfg.notifyOnly, true);
+    assert.equal(cfg.persistent, false);
+    assert.equal(cfg.clientId, "self-1");
+  });
+
+  it("#11-ה: חימוש־מחדש של השומר (persistent מהגוף) מעל שומר קיים — ערכי הגוף חלים", async () => {
+    const env = makeEnv();
+    await call(env, GUARD_ARM);
+    const r = await call(env, { ...REGISTER, persistent: true, autoApprove: true, clientId: "c7", clientName: "שומר מחודש" });
+    assert.equal(r.status, 200);
+    const cfg = JSON.parse(env.EV_BACKUP._map.get("watch:cfg"));
+    assert.equal(cfg.clientId, "c7");
+    assert.equal(cfg.clientName, "שומר מחודש");
+    assert.equal(cfg.persistent, true);
+    assert.equal(cfg.notifyOnly, false);
+  });
+
+  it("#11-ו: כוונת־פרימיום מעל שומר קבוע — הייחוס נשמר והפרימיום נחמש כהיום", async () => {
+    const env = makeEnv();
+    await call(env, GUARD_ARM);
+    const r = await call(env, { ...REGISTER, clientId: "c9", clientName: "שכן טעינה", premiumContinue: true });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.mergedIntoGuard, undefined, "mergedIntoGuard שמור לבליעת notifyOnly בלבד");
+    const cfg = JSON.parse(env.EV_BACKUP._map.get("watch:cfg"));
+    assert.equal(cfg.clientId, null, "ייחוס הלקוח נשאר של השומר (ממצא #11)");
+    assert.equal(cfg.clientName, "שומר קבוע");
+    assert.equal(cfg.premiumContinue, true, "חימוש הפרימיום חל כהיום");
+    assert.ok(cfg.premiumArmedAt > 0);
+    assert.equal(cfg.persistent, true);
   });
 
   it("שומרים: שערי האישור בטיק וההתראות מחווטים", () => {
@@ -483,7 +584,8 @@ describe("שומר קבוע — decideGuardActions", () => {
     assert.equal(cfg.persistent, true, "השומר הקבוע שרד את חימוש הפרימיום");
     assert.equal(cfg.premiumContinue, true);
     assert.ok(cfg.premiumArmedAt > 0);
-    assert.equal(cfg.clientName, "שכן טעינה");
+    // ממצא #11 (20.12): גם ייחוס הלקוח נשמר במיזוג — בעבר הטסט ציפה לשם הגוף
+    assert.equal(cfg.clientName, "שומר קבוע");
     const st = await call(env, { action: "status", ...CREDS });
     assert.equal(st.body.persistent, true);
     assert.equal(st.body.premiumContinue, true);

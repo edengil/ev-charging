@@ -106,14 +106,20 @@ function createWatchBridge(deps) {
       try {
         const w = ownerPeakWindow();
         const picked = (clientsRef.current || []).find(c => c.id === getCid()) || null;
-        await watchApi("register", {
+        const res = await watchApi("register", {
           clientId: getCid(),
           clientName: picked && picked.name || getCid(),
           peakStartMin: w.startMin,
           peakEndMin: w.endMin,
           notifyOnly: true
         });
-        pushWevoLog("preauth", "שומר התראות הופעל — התראות על סיום, עצירת פרימיום וניתוק כבל גם כשהאפליקציה סגורה", true);
+        // ממצא #11: מעל שומר קבוע פעיל השרת ממזג את הבקשה לתוכו (mergedIntoGuard) —
+        // ההתראות כבר כלולות בו, וההודעה צריכה לשקף את זה ולא "הופעל" חדש.
+        if (res && res.mergedIntoGuard) {
+          pushWevoLog("preauth", "שומר קבוע כבר פעיל — כל ההתראות כלולות בו", true);
+        } else {
+          pushWevoLog("preauth", "שומר התראות הופעל — התראות על סיום, עצירת פרימיום וניתוק כבל גם כשהאפליקציה סגורה", true);
+        }
         refreshWatchInfo();
       } catch (e) {
         pushWevoLog("preauth", `שומר התראות לא הופעל: ${e && e.message || "שגיאה"}`, false);
