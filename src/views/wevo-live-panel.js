@@ -773,6 +773,11 @@ function WevoLivePanel({
   // ה־doAuthorize הגולמי לא יוצא כ־prop לרכיב.
   const onForceConnect = () => doAuthorize({ mode: "full-now" });
 
+  // שורת הפעולות התחתונה (רכיב WevoActionRow): עטיפה צרה לשיוך —
+  // ה־assignOpen הגולמי לא יוצא כ־prop (חתימתו (clientId = cid) תקלוט אירוע לחיצה כ־clientId).
+  const onAssignOpen = () => assignOpen();
+  const authIntentQueued = !!(authIntent && authIntent.queued);
+
   return /*#__PURE__*/React.createElement("div", {
     style: {
       background: bg,
@@ -869,89 +874,29 @@ function WevoLivePanel({
     selectedClient: selectedClient
   }),
 
-  /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 8,
-      flexWrap: "wrap"
-    }
-  }, alreadyAuthorized ? /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: "1 1 160px",
-      background: "#ecfdf5",
-      border: "1.5px solid #a7f3d0",
-      borderRadius: 12,
-      padding: "11px 12px",
-      fontWeight: 800,
-      fontSize: 14,
-      color: "#047857",
-      textAlign: "center"
-    }
-  }, "✓ בטעינה — מאושר") : intentActive && waitingAuth ? /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: "1 1 160px",
-      background: isOffPeakIntent || isFirstAuthIntent ? "#ecfdf5" : "#fff7ed",
-      border: isOffPeakIntent || isFirstAuthIntent ? "1.5px solid #6ee7b7" : "1.5px solid #fdba74",
-      borderRadius: 12,
-      padding: "11px 12px",
-      fontWeight: 800,
-      fontSize: 14,
-      color: isOffPeakIntent || isFirstAuthIntent ? "#047857" : "#c2410c",
-      textAlign: "center"
-    },
-    "data-testid": "wevo-auto-auth-status"
-  }, authBusy
-    ? noPremiumIntent ? "מאשר חיבור (בלי פרימיום)..." : peakNow ? "לוחץ אישור פרימיום ב-Wevo..." : "מאשר ב-Wevo..."
-    : isFirstAuthIntent
-      ? `מאשר חיבור אוטומטית${authAttemptsUi ? ` · ${authAttemptsUi}` : ""}`
-      : isOffPeakIntent
-        ? (authIntent && authIntent.queued) && peakNow
-          ? "🌙 ממתין לרגיל — אושר בלי פרימיום"
-          : `ממשיך לנסות לרגיל${authAttemptsUi ? ` · ${authAttemptsUi}` : ""}`
-        : `ממשיך לנסות כולל פרימיום${authAttemptsUi ? ` · ${authAttemptsUi}` : ""}`) : isSelfSelected || !cid ? /*#__PURE__*/React.createElement("button", {
-    style: {
-      ...S.btnP,
-      background: authBusy ? "#93c5fd" : peakNow ? "#ea580c" : "#0ea5c6",
-      padding: "11px 12px",
-      flex: "1 1 160px",
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 7
-    },
-    disabled: authBusy || busy || !cid && isSelfSelected,
-    onClick: requestAuthorize,
-    "data-testid": "wevo-authorize-manual"
-  }, authBtnLabel) : /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: "1 1 160px",
-      background: "#f8fafc",
-      border: "1.5px dashed #cbd5e1",
-      borderRadius: 12,
-      padding: "11px 12px",
-      fontWeight: 700,
-      fontSize: 13,
-      color: "#64748b",
-      textAlign: "center"
-    },
-    "data-testid": "wevo-auth-awaiting-click"
-  }, waitingAuth ? "ממתין ללחיצה על כפתור אישור למעלה" : "לחץ ׳אשר מראש׳ למעלה (עם אופציה לפרימיום)"), /*#__PURE__*/React.createElement("button", {
-    style: {
-      ...S.btnP,
-      background: "#f59e0b",
-      padding: "11px 12px",
-      flex: "1 1 140px",
-      opacity: chargerReportsVehicle(st, sessions) || isActuallyCharging(st) || st.transactionId ? 1 : 0.5
-    },
-    disabled: !(chargerReportsVehicle(st, sessions) || isActuallyCharging(st) || st.transactionId) || !cid,
-    onClick: () => assignOpen()
-  }, linkedOpen ? "עדכן שיוך" : "פתח טעינה פתוחה"), lastAt && /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#94a3b8",
-      alignSelf: "center",
-      width: "100%"
-    }
-  }, "עודכן ", ftime(lastAt), alreadyAuthorized ? " · הטעינה פעילה" : waitingAuth ? " · ממתין לאישור במטען" : "")));
+  // שורת פעולות תחתונה (אישור/שיוך/סטטוס אוטומטי + שורת "עודכן") — רכיב WevoActionRow בקובץ src/views/wevo-panel-actions.js (גל 7 יחידה 7)
+  /*#__PURE__*/React.createElement(WevoActionRow, {
+    st: st,
+    vehicleNow: vehicleNow,
+    chargingNow: chargingNow,
+    alreadyAuthorized: alreadyAuthorized,
+    waitingAuth: waitingAuth,
+    intentActive: intentActive,
+    isOffPeakIntent: isOffPeakIntent,
+    isFirstAuthIntent: isFirstAuthIntent,
+    noPremiumIntent: noPremiumIntent,
+    peakNow: peakNow,
+    isSelfSelected: isSelfSelected,
+    linkedOpen: linkedOpen,
+    cid: cid,
+    authBusy: authBusy,
+    busy: busy,
+    authAttemptsUi: authAttemptsUi,
+    authIntentQueued: authIntentQueued,
+    lastAt: lastAt,
+    authBtnLabel: authBtnLabel,
+    onRequestAuthorize: requestAuthorize,
+    onAssignOpen: onAssignOpen
+  }));
 }
 

@@ -205,15 +205,28 @@ const statusSectionReal = (() => {
     IdleBanner, WevoDiagnosticsButtons, WevoDiagnosticsResults
   );
 })();
+// ── WevoActionRow האמיתי (יחידה 7) — מחזיר את דיב ה־flex עצמו ────────────
+const actionRowReal = (() => {
+  const fileSrc = readFileSync(join(root, "src/views/wevo-panel-actions.js"), "utf8");
+  return new Function(
+    "React", "S", "ftime",
+    `${fileSrc}\nreturn WevoActionRow;`
+  )(ReactStub, Sreal, ftimeReal);
+})();
 // React לקטע הפאנל: כשסוג הרכיב הוא WevoStatusSection האמיתי — מרנדר אותו
-// ומחזיר את ילדי ה־Fragment שלו כמערך, שנספג בילדי השורש; ילדים־מערכים
-// אחרים (אין כאלה בקטע) מושטחים רמה אחת. שאר הרכיבים נשארים צמתי־stub.
+// ומחזיר את ילדי ה־Fragment שלו כמערך, שנספג בילדי השורש; כשסוג הרכיב הוא
+// WevoActionRow האמיתי — מרנדר אותו ומחזיר את דיב ה־flex שהוא מחזיר כמות
+// שהוא (הילד האחרון של השורש); ילדים־מערכים אחרים (אין כאלה בקטע)
+// מושטחים רמה אחת. שאר הרכיבים נשארים צמתי־stub.
 const ReactPanelStub = {
   Fragment: ReactStub.Fragment,
   createElement: (type, props, ...children) => {
     if (type === statusSectionReal) {
       const out = statusSectionReal(props || {});
       return out && out.type === ReactStub.Fragment ? out.children : out;
+    }
+    if (type === actionRowReal) {
+      return actionRowReal(props || {});
     }
     const flat = [];
     for (const ch of children) {
@@ -235,7 +248,7 @@ function loadRenderSegment() {
   assert.notEqual(start, -1, "מרקר תחילת קטע הרינדור לא נמצא");
   const seg = src.slice(start, src.lastIndexOf("\n}"));
   const names = [
-    "panelView", "WevoStatusSection", "liveChargeEstimate", "selectedClient", "linkedOpen", "isSelfSelected",
+    "panelView", "WevoStatusSection", "WevoActionRow", "liveChargeEstimate", "selectedClient", "linkedOpen", "isSelfSelected",
     "intentActive", "isOffPeakIntent", "isFullIntent", "isFirstAuthIntent", "noPremiumIntent",
     "React", "Spinner", "Icon", "C", "S",
     "refresh", "busy", "probeBusy", "tariffProbeBusy", "runProbe", "runTariffProbe",
@@ -266,6 +279,7 @@ function renderPanel(input = {}, opts = {}) {
   const values = {
     panelView: view,
     WevoStatusSection: statusSectionReal,
+    WevoActionRow: actionRowReal,
     liveChargeEstimate: liveChargeEstimateStub,
     selectedClient: view.selectedClient,
     linkedOpen: view.linkedOpen,
