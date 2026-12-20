@@ -124,6 +124,7 @@ function WatchBanner({
   hasCreds,
   cid,
   onWatchOff,
+  onTestPush,
   onArmGuard,
   onArmNotifyWatch
 }) {
@@ -155,7 +156,15 @@ function WatchBanner({
     },
     onClick: onWatchOff,
     "data-testid": "wevo-watch-off"
-  }, "כבה שומר")),
+  }, "כבה שומר"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    style: {
+      ...S.btnS,
+      padding: "8px 10px"
+    },
+    onClick: onTestPush,
+    "data-testid": "wevo-test-push"
+  }, "שלח התראת מבחן")),
   !watchInfo && hasCreds && /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -180,7 +189,15 @@ function WatchBanner({
     },
     onClick: onArmNotifyWatch,
     "data-testid": "wevo-watch-notify-arm"
-  }, "🔔 שומר התראות ללקוח זה"), /*#__PURE__*/React.createElement("div", {
+  }, "🔔 שומר התראות ללקוח זה"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    style: {
+      ...S.btnS,
+      padding: "8px 12px"
+    },
+    onClick: onTestPush,
+    "data-testid": "wevo-test-push"
+  }, "שלח התראת מבחן"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 11,
       color: "#64748b",

@@ -437,6 +437,42 @@ async function handleDeregister(env, body) {
   return { ok: true, action: "deregister", scope, armed: false };
 }
 
+// התראת מבחן (גל 4, 20.12): שליחת push מבחן לכל המנויים דרך המנגנון הקיים
+// (pushToAllSubscribers) — לאימות קצה־לקצה שההתראות מגיעות למכשיר. האימות
+// זהה ל־deregister: verifyCreds + התאמת אימייל מול הרישום הקיים (כשיש);
+// בלי אימות — אין שליחה. הפונקציה לא זורקת ומחזירה {sent, subs} (+skipped
+// כש־VAPID/‏KV חסרים); failed נגזר כאן כ־subs−sent (מנויים שלא קיבלו 2xx).
+async function handleTestPush(env, body) {
+  const email = String(body.email || "").trim();
+  const password = String(body.password || "");
+  await verifyCreds(email, password);
+  const cfg = await loadCfg(env);
+  if (cfg) {
+    const creds = await decryptJson(env, cfg.credsBlob);
+    if (creds.email !== email) {
+      const err = new Error("הפרטים אינם תואמים את הרישום הקיים");
+      err.status = 403;
+      throw err;
+    }
+  }
+  const r = await pushToAllSubscribers(env, {
+    title: "🔔 התראת מבחן — אפליקציית הטעינה",
+    body: "זוהי התראת מבחן. אם היא הגיעה אליך — התראות הטעינה עובדות כרגיל.",
+    tag: "ev-test-push"
+  });
+  const subs = r && Number.isFinite(r.subs) ? r.subs : 0;
+  const sent = r && Number.isFinite(r.sent) ? r.sent : 0;
+  const skipped = !!(r && r.skipped);
+  const failed = Math.max(0, subs - sent);
+  await pushLog(env, {
+    kind: "test-push",
+    detail: skipped
+      ? "התראת מבחן דולגה — VAPID לא מוגדר או אחסון המנויים חסר"
+      : `התראת מבחן נשלחה: ${sent} מתוך ${subs} מנויים קיבלו`
+  });
+  return { ok: true, action: "test-push", subs, sent, failed, ...(skipped ? { skipped: true } : {}) };
+}
+
 async function handleStatus(env, body) {
   const email = String(body.email || "").trim();
   const password = String(body.password || "");
@@ -780,6 +816,7 @@ export async function onRequestPost(context) {
     let result;
     if (action === "register") result = await handleRegister(context.env, body);
     else if (action === "deregister") result = await handleDeregister(context.env, body);
+    else if (action === "test-push") result = await handleTestPush(context.env, body);
     else if (action === "status") result = await handleStatus(context.env, body);
     else if (action === "tick") result = await handleTick(context.env, body);
     else {

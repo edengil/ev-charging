@@ -73,6 +73,32 @@ function createWatchBridge(deps) {
     })();
   };
 
+  // התראת מבחן (גל 4, 20.12): שליחת push מבחן לכל המנויים דרך פעולת השרת
+  // test-push — לאימות שההתראות מגיעות למכשיר כשהאפליקציה סגורה. התוצאה
+  // נרשמת ללוג הפאנל בכל מקרה (כולל NO_CREDS — מבחן שנבלע בשקט לא שווה כלום).
+  const sendTestPush = () => {
+    (async () => {
+      try {
+        const data = await watchApi("test-push");
+        if (data && data.skipped) {
+          pushWevoLog("preauth", "התראת מבחן דולגה בשרת — VAPID לא מוגדר", false);
+        } else if (data && data.subs === 0) {
+          pushWevoLog("preauth", "התראת מבחן: אין מנויי push רשומים — יש להפעיל התראות במכשיר קודם", false);
+        } else if (data && data.sent === 0) {
+          pushWevoLog("preauth", `התראת מבחן לא נמסרה לאף אחד מ־${data.subs} המנויים`, false);
+        } else {
+          pushWevoLog("preauth", `התראת מבחן נשלחה: ${data.sent} מתוך ${data.subs} מנויים קיבלו`, true);
+        }
+      } catch (e) {
+        if (e && e.message === "NO_CREDS") {
+          pushWevoLog("preauth", "התראת מבחן לא נשלחה — אין פרטי Wevo שמורים במכשיר", false);
+          return;
+        }
+        pushWevoLog("preauth", `התראת מבחן נכשלה: ${e && e.message || "שגיאה"}`, false);
+      }
+    })();
+  };
+
   // שומר התראות (notifyOnly): חימוש שרת לכל לקוח — כולל עדן עצמו — להתראות
   // סיום/עצירה/ניתוק בלבד, בלי אישורי פרימיום אוטומטיים ובלי תלות בכוונת אישור־מראש.
   const armNotifyWatch = () => {
@@ -160,6 +186,6 @@ function createWatchBridge(deps) {
       }
     })();
   };
-  return { watchApi, syncServerWatch, turnOffServerWatch, armNotifyWatch, armGuard, refreshWatchInfo };
+  return { watchApi, syncServerWatch, turnOffServerWatch, sendTestPush, armNotifyWatch, armGuard, refreshWatchInfo };
 }
 

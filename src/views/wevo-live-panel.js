@@ -129,7 +129,7 @@ function WevoLivePanel({
   };
 
   // גשר שומר השרת הועבר ל־src/views/wevo-watch-bridge.js (שלב 2 בפיצול הפאנל)
-  const { watchApi, syncServerWatch, turnOffServerWatch, armNotifyWatch, armGuard, refreshWatchInfo } = createWatchBridge({
+  const { watchApi, syncServerWatch, turnOffServerWatch, sendTestPush, armNotifyWatch, armGuard, refreshWatchInfo } = createWatchBridge({
     clientsRef,
     openRef,
     getCid: () => cidRef.current,
@@ -1048,6 +1048,7 @@ function WevoLivePanel({
     hasCreds: hasCreds,
     cid: cid,
     onWatchOff: () => turnOffServerWatch(),
+    onTestPush: sendTestPush,
     onArmGuard: armGuard,
     onArmNotifyWatch: armNotifyWatch
   }),
