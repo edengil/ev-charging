@@ -472,7 +472,13 @@ function App() {
     const fixed = isSelfClient(cl) ? billingForClient(s, cl, {
       actualCost: s.costToOwner
     }) || s : s;
-    const n = [fixed, ...sessions];
+    // חותמת עריכה (כמו בלקוחות): בלי updatedAt המיזוג מקומי↔ענן מדרג לפי
+    // date, ותיקון ידני שמקדים את date נדרס בידי עותק ישן (תקרית 98vugisk7dmve7mb9h).
+    const row = {
+      ...fixed,
+      updatedAt: new Date().toISOString()
+    };
+    const n = [row, ...sessions];
     sessionsRef.current = n;
     setSessions(n);
     DB.set("ev_sessions", n);
@@ -727,7 +733,8 @@ function App() {
       if (s.id !== id) return s;
       const merged = {
         ...s,
-        ...data
+        ...data,
+        updatedAt: new Date().toISOString()
       };
       const cl = clients.find(x => x.id === merged.clientId);
       return isSelfClient(cl) ? billingForClient(merged, cl, {
