@@ -48,7 +48,7 @@ async function verifyPin(pin, stored) {
   return timingSafeEqualStr(await hashPin(pin), stored);
 }
 
-// --- ב5: אחסון מפוצל (שלב 2 — אין כתיבה לבלוב הישן; קריאה מפוצלת עם נפילה לבלוב הקפוא) ---
+// --- ב5: אחסון מפוצל (הבלוב הישן נמחק מה־KV; כשל בפיצול = שגיאה גלויה, לעולם לא נפילה שקטה) ---
 // מפתחות: data:clients / data:payments / data:openSess / data:config / data:sessions:YYYY-MM
 const SESSIONS_PREFIX = "data:sessions:";
 
@@ -177,18 +177,11 @@ async function handleDataSync(env, body) {
       body.data && typeof body.data === "object"
         ? { ...body.data, updatedAt: now }
         : { clients: [], sessions: [], payments: [], openSess: [], config: null, updatedAt: now };
-    let splitVersion = null;
-    let splitError = null;
-    try {
-      await writeSplit(kv, payload);
-      splitVersion = 2;
-    } catch (e) {
-      splitError = String((e && e.message) || e);
-    }
+    // גל 6 (סגירת ב5): כשל בכתיבת הפיצול ב־setup נזרק לפני כתיבת ה־meta —
+    // לא משאירים pinHash תלוי עם אחסון שבור.
+    await writeSplit(kv, payload);
     await kv.put("meta", JSON.stringify({
-      pinHash: await hashPinV2(pin), updatedAt: now,
-      ...(splitVersion ? { splitVersion } : {}),
-      ...(splitError ? { splitError } : {})
+      pinHash: await hashPinV2(pin), updatedAt: now, splitVersion: 2
     }));
     return { ok: true, setup: true, updatedAt: now };
   }
@@ -238,25 +231,18 @@ async function handleDataSync(env, body) {
   }
 
   if (action === "load") {
-    if (meta.splitVersion >= 2) {
-      try {
-        const data = await readSplit(kv, meta);
-        return { ok: true, data, updatedAt: data.updatedAt || meta.updatedAt || null };
-      } catch {
-        // אחסון מפוצל פגום — נופלים לבלוב הישן, לא מפילים את הטעינה
-      }
+    // גל 6 (סגירת ב5): הבלוב הישן נמחק — אין יותר נפילה שקטה. הנפילה החזירה
+    // ok+data:null, שנתיב הלקוח תרגם להצלחת טעינה ריקה (ושמירה מעליה הייתה
+    // דורסת נתונים חיים). כשל בקריאה המפוצלת נזרק הלאה והופך לשגיאה גלויה
+    // ב־onRequestPost (ok:false + דיווח Sentry); גם מצב מורשת בלי splitVersion
+    // הוא שגיאה מפורשת — אין כיום התקנה לגיטימית במצב כזה.
+    if (!(meta.splitVersion >= 2)) {
+      const err = new Error("אחסון במבנה מורשת (בלי פיצול) — נדרשת הגדרה מחדש של הגיבוי");
+      err.status = 500;
+      throw err;
     }
-    let data = null;
-    try {
-      data = await kv.get("data", { type: "json" });
-    } catch {
-      data = null;
-    }
-    return {
-      ok: true,
-      data,
-      updatedAt: (data && data.updatedAt) || meta.updatedAt || null
-    };
+    const data = await readSplit(kv, meta);
+    return { ok: true, data, updatedAt: data.updatedAt || meta.updatedAt || null };
   }
 
   if (action === "save") {
@@ -274,15 +260,21 @@ async function handleDataSync(env, body) {
       config: body.data.config != null ? body.data.config : null,
       updatedAt: now
     };
-    // כתיבת הפיצול היא הכל־או־לא־כלום מבחינת הקריאה: כשל חלקי מכבה את
-    // splitVersion כדי שהטעינה תיפול לבלוב הישן עד כתיבה מפוצלת תקינה מלאה.
-    let splitFields = { splitVersion: 2 };
+    // גל 6 (סגירת ב5): כשל בכתיבת הפיצול לא מוריד גרסה — הורדה ל־0 כיבתה
+    // בשקט את כל קריאות הענן. במקום: splitVersion נשאר 2, הכשל מתועד ב־meta
+    // כ־splitError עם חותמת זמן (ה־meta נכתב לפני הזריקה), ונזרקת שגיאה
+    // גלויה (500) כדי שהלקוח יראה את הכשל. writeSplit אידמפוטנטי —
+    // השמירה הבאה משלימה מעצמה.
     try {
       await writeSplit(kv, payload);
     } catch (e) {
-      splitFields = { splitVersion: 0, splitError: String((e && e.message) || e) };
+      const splitError = { message: String((e && e.message) || e), at: now };
+      await kv.put("meta", JSON.stringify({ ...meta, updatedAt: now, splitVersion: 2, splitError }));
+      const err = new Error("שמירה לאחסון המפוצל נכשלה: " + splitError.message);
+      err.status = 500;
+      throw err;
     }
-    await kv.put("meta", JSON.stringify({ ...meta, updatedAt: now, ...splitFields }));
+    await kv.put("meta", JSON.stringify({ ...meta, updatedAt: now, splitVersion: 2 }));
     return { ok: true, saved: true, updatedAt: now };
   }
 
