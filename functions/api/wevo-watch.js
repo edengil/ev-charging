@@ -404,11 +404,37 @@ async function handleDeregister(env, body) {
       throw err;
     }
   }
+  // היקף מפורש (תיקון באג הכיבוי השקט, 20.12): deregister מגיע בשני היקפים —
+  //   scope:"all"    — כיבוי מלא, רק מכפתור «כבה שומר» הייעודי: מוחק הכול.
+  //   scope:"intent" — מנתיב חימוש־הכוונה (ברירת המחדל, גם לבקשה בלי scope —
+  //                    כשל־בטוח מול לקוחות ישנים): מנקה רק את חימוש
+  //                    המשך־הפרימיום. על רשומה persistent הרישום עצמו נשמר;
+  //                    בלי persistent נשמרת ההתנהגות הישנה (מחיקה מלאה).
+  // הרקע: חימוש כוונה בלי premiumContinue שלח deregister מלא ומחק בשקט את
+  // השומר הקבוע (אירועי 15.12 21:59 ו־17.12 14:12).
+  const scope = body && body.scope === "all" ? "all" : "intent";
+  if (scope === "intent" && cfg && cfg.persistent) {
+    if (cfg.premiumContinue || cfg.premiumArmedAt != null) {
+      cfg.premiumContinue = false;
+      cfg.premiumArmedAt = null;
+      cfg.actedKey = null;
+      if (!await storePutJson(env, CFG_KEY, cfg)) {
+        const err = new Error("ביטול חימוש הפרימיום נכשל");
+        err.status = 503;
+        throw err;
+      }
+      await pushLog(env, { kind: "deregister-intent", detail: "חימוש המשך־הפרימיום בוטל מנתיב הכוונה — השומר הקבוע נשאר פעיל" });
+    }
+    return { ok: true, action: "deregister", scope, armed: true, persistent: true, premiumContinue: false };
+  }
+  if (scope === "intent" && !cfg) {
+    return { ok: true, action: "deregister", scope, armed: false };
+  }
   await storeDelete(env, CFG_KEY);
   await storeDelete(env, STATUS_KEY);
   await storeDelete(env, EVENTS_KEY);
   await pushLog(env, { kind: "deregister", detail: "שומר כובה והפרטים נמחקו מהשרת" });
-  return { ok: true, action: "deregister", armed: false };
+  return { ok: true, action: "deregister", scope, armed: false };
 }
 
 async function handleStatus(env, body) {

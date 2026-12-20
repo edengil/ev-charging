@@ -129,7 +129,7 @@ function WevoLivePanel({
   };
 
   // גשר שומר השרת הועבר ל־src/views/wevo-watch-bridge.js (שלב 2 בפיצול הפאנל)
-  const { watchApi, syncServerWatch, armNotifyWatch, armGuard, refreshWatchInfo } = createWatchBridge({
+  const { watchApi, syncServerWatch, turnOffServerWatch, armNotifyWatch, armGuard, refreshWatchInfo } = createWatchBridge({
     clientsRef,
     openRef,
     getCid: () => cidRef.current,
@@ -140,7 +140,9 @@ function WevoLivePanel({
   const clearAuthIntent = (reason) => {
     persistIntent(null);
     if (reason) pushWevoLog("preauth", reason, true);
-    // ביטול ידני מפורש — מכבים גם את שומר השרת (ניקויים אוטומטיים בהתחלת טעינה לא מכבים אותו)
+    // ביטול ידני מפורש — מנקים בשרת את חימוש הפרימיום בהיקף־כוונה בלבד
+    // (שומר קבוע לא נכבה מכאן — רק מכפתור «כבה שומר» הייעודי; ניקויים
+    // אוטומטיים בהתחלת טעינה לא נוגעים בשומר בכלל)
     if (reason === "בוטל ידנית") syncServerWatch(null);
   };
 
@@ -1045,7 +1047,7 @@ function WevoLivePanel({
     watchInfo: watchInfo,
     hasCreds: hasCreds,
     cid: cid,
-    onWatchOff: () => syncServerWatch(null),
+    onWatchOff: () => turnOffServerWatch(),
     onArmGuard: armGuard,
     onArmNotifyWatch: armNotifyWatch
   }),

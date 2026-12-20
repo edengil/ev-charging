@@ -38,8 +38,13 @@ function createWatchBridge(deps) {
           pushWevoLog("preauth", "שומר שרת הופעל — יאשר המשך במעבר לפרימיום גם כשהאפליקציה סגורה", true);
           refreshWatchInfo();
         } else {
-          await watchApi("deregister");
-          setWatchInfo(null);
+          // תיקון באג הכיבוי השקט (20.12): נתיב הכוונה שולח deregister
+          // בהיקף־כוונה בלבד — השרת מנקה רק את חימוש המשך־הפרימיום ולעולם
+          // לא מוחק רישום persistent. כיבוי מלא רק דרך turnOffServerWatch.
+          const data = await watchApi("deregister", { scope: "intent" });
+          // שומר קבוע ששרד — מרעננים את הבאנר במקום להסתיר אותו
+          if (data && data.armed) refreshWatchInfo();
+          else setWatchInfo(null);
         }
       } catch (e) {
         // M9 (ביקורת 30.10): גם כשל בכיבוי השומר נרשם — בעבר נבלע בשקט.
@@ -48,8 +53,22 @@ function createWatchBridge(deps) {
         if (intent && intent.premiumContinue) {
           pushWevoLog("preauth", `שומר שרת לא הופעל: ${e && e.message || "שגיאה"}`, false);
         } else {
-          pushWevoLog("preauth", `כיבוי שומר השרת נכשל: ${e && e.message || "שגיאה"}`, false);
+          pushWevoLog("preauth", `ביטול חימוש הפרימיום בשרת נכשל: ${e && e.message || "שגיאה"}`, false);
         }
+      }
+    })();
+  };
+
+  // כיבוי מלא של שומר השרת — הנתיב היחיד ששולח scope:"all" ומוחק את כל
+  // הרישום (כולל persistent). מחווט אך ורק לכפתור «כבה שומר» הייעודי בבאנר.
+  const turnOffServerWatch = () => {
+    (async () => {
+      try {
+        await watchApi("deregister", { scope: "all" });
+        setWatchInfo(null);
+      } catch (e) {
+        if (e && e.message === "NO_CREDS") return;
+        pushWevoLog("preauth", `כיבוי שומר השרת נכשל: ${e && e.message || "שגיאה"}`, false);
       }
     })();
   };
@@ -141,6 +160,6 @@ function createWatchBridge(deps) {
       }
     })();
   };
-  return { watchApi, syncServerWatch, armNotifyWatch, armGuard, refreshWatchInfo };
+  return { watchApi, syncServerWatch, turnOffServerWatch, armNotifyWatch, armGuard, refreshWatchInfo };
 }
 
