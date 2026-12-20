@@ -769,6 +769,10 @@ function WevoLivePanel({
       s: 16
     }), authBtnKind.premium ? " אשר טעינת פרימיום" : " אשר טעינה (Wevo)");
 
+  // חיבור בכוח (הכפתור שבבלוק הסטטוס): עטיפה צרה בפאנל —
+  // ה־doAuthorize הגולמי לא יוצא כ־prop לרכיב.
+  const onForceConnect = () => doAuthorize({ mode: "full-now" });
+
   return /*#__PURE__*/React.createElement("div", {
     style: {
       background: bg,
@@ -779,226 +783,35 @@ function WevoLivePanel({
       position: "relative"
     },
     "data-testid": "wevo-panel"
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      marginBottom: 8,
-      gap: 8
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontWeight: 800,
-      fontSize: 15,
-      color,
-      display: "flex",
-      alignItems: "center",
-      gap: 7
-    },
-    "data-testid": "wevo-panel-state"
-  }, vehicleNow && /*#__PURE__*/React.createElement(Icon, {
-    n: "plug",
-    s: 17
-  }), chargingNow && /*#__PURE__*/React.createElement("span", {
-    className: "ev-live-dot",
-    style: {
-      width: 9,
-      height: 9,
-      borderRadius: 999,
-      background: C.ok,
-      flexShrink: 0
-    }
-  }), vehicleNow ? "מטען — " + wevoStateLabel(st.state) + (peakNow ? " · פרימיום" : "") : "אין רכב בעמדה"), /*#__PURE__*/React.createElement("button", {
-    onClick: refresh,
-    disabled: busy,
-    "data-testid": "wevo-refresh",
-    style: {
-      background: "none",
-      border: "1px solid #cbd5e1",
-      borderRadius: 8,
-      padding: "5px 10px",
-      fontSize: 12,
-      cursor: "pointer",
-      color: "#475569",
-      fontWeight: 600,
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 5
-    }
-  }, busy ? /*#__PURE__*/React.createElement(Spinner, {
-    s: 13
-  }) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icon, {
-    n: "refresh",
-    s: 13
-  }), " רענן")), /*#__PURE__*/React.createElement(WevoDiagnosticsButtons, {
+  }, // כותרת מצב + מדדים + כדורי סטטוס + ציר־זמן + חיבור בכוח — רכיב WevoStatusSection בקובץ src/views/wevo-panel-status.js (גל 7 יחידה 6)
+  /*#__PURE__*/React.createElement(WevoStatusSection, {
+    st: st,
+    vehicleNow: vehicleNow,
+    chargingNow: chargingNow,
+    waitingAuth: waitingAuth,
+    peakNow: peakNow,
+    color: color,
+    hint: hint,
+    powerKw: powerKw,
+    phase: phase,
+    assignName: assignName,
+    idleOpens: idleOpens,
+    savedEcho: savedEcho,
+    linkedOpen: linkedOpen,
+    isSelfSelected: isSelfSelected,
+    clients: clients,
+    err: err,
+    busy: busy,
+    authBusy: authBusy,
     probeBusy: probeBusy,
     tariffProbeBusy: tariffProbeBusy,
-    onRunProbe: runProbe,
-    onRunTariffProbe: runTariffProbe
-  })), err && /*#__PURE__*/React.createElement("div", {
-    style: {
-      ...S.errMsg,
-      marginBottom: 8
-    }
-  }, err), hint && /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 12,
-      fontWeight: 600,
-      color: waitingAuth ? "#92400e" : chargingNow ? "#065f46" : "#475569",
-      background: waitingAuth ? "#fef3c7" : chargingNow ? "#d1fae5" : "#f1f5f9",
-      borderRadius: 8,
-      padding: "8px 10px",
-      marginBottom: 8,
-      lineHeight: 1.4
-    }
-  }, hint), /*#__PURE__*/React.createElement(WevoDiagnosticsResults, {
     probeResults: probeResults,
-    tariffProbeResults: tariffProbeResults
+    tariffProbeResults: tariffProbeResults,
+    onRefresh: refresh,
+    onRunProbe: runProbe,
+    onRunTariffProbe: runTariffProbe,
+    onForceConnect: onForceConnect
   }),
-  // באנר idle — רכיב IdleBanner בקובץ src/views/wevo-panel-idle.js (גל ב׳ חלק 2)
-  idleOpens.length > 0 && /*#__PURE__*/React.createElement(IdleBanner, {
-    idleOpens: idleOpens,
-    clients: clients
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 13,
-      color: "#334155",
-      marginBottom: 10,
-      lineHeight: 1.5
-    }
-  }, vehicleNow ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      flexWrap: "wrap",
-      gap: 8,
-      marginBottom: 6
-    }
-  }, st.totalEnergyKwh != null && /*#__PURE__*/React.createElement("span", {
-    style: {
-      background: "#fff",
-      border: "1px solid #e2e8f0",
-      borderRadius: 8,
-      padding: "4px 8px",
-      fontWeight: 800
-    }
-  }, Number(st.totalEnergyKwh).toFixed(2), ' קוט״ש'), st.rateKw != null && /*#__PURE__*/React.createElement("span", {
-    style: {
-      background: "#fff",
-      border: "1px solid #e2e8f0",
-      borderRadius: 8,
-      padding: "4px 8px",
-      fontWeight: 700,
-      color: Number(st.rateKw) < 1.5 ? "#b45309" : "#0f172a"
-    }
-  }, Number(st.rateKw).toFixed(1), " kW"), st.avgRateKW != null && /*#__PURE__*/React.createElement("span", {
-    style: {
-      background: "#fff",
-      border: "1px solid #e2e8f0",
-      borderRadius: 8,
-      padding: "4px 8px",
-      fontWeight: 600,
-      fontSize: 12,
-      color: "#475569"
-    }
-  }, "ממוצע ", Number(st.avgRateKW).toFixed(1), " kW"), st.maxRateKW != null && /*#__PURE__*/React.createElement("span", {
-    style: {
-      background: "#fff",
-      border: "1px solid #e2e8f0",
-      borderRadius: 8,
-      padding: "4px 8px",
-      fontWeight: 600,
-      fontSize: 12,
-      color: "#475569"
-    }
-  }, "מקס׳ ", Number(st.maxRateKW).toFixed(1), " kW"), assignName && /*#__PURE__*/React.createElement("span", {
-    style: {
-      background: "#eef2ff",
-      border: "1px solid #c7d2fe",
-      borderRadius: 8,
-      padding: "4px 8px",
-      fontWeight: 700,
-      color: "#4338ca"
-    }
-  }, "לקוח: ", assignName)), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      flexWrap: "wrap",
-      gap: 6,
-      marginBottom: 6
-    }
-  }, st.inWindow === true && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#ecfdf5", "#047857")
-  }, "בחלון תעריף"), st.inWindow === false && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#fff7ed", "#c2410c")
-  }, "מחוץ לחלון"), st.offPeakStartTime != null && st.offPeakEndTime != null && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#f8fafc", "#64748b")
-  }, "Off-peak ", secsToHm(st.offPeakStartTime), "–", secsToHm(st.offPeakEndTime)), st.delayCharge && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#fef3c7", "#92400e")
-  }, st.delayCharge ? powerKw < 0.2 && (phase === "suspended" || phase === "preparing" || phase === "finishing") ? "מושהה כרגע" : "תזמון Wevo" : null), st.manageCharge && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#eff6ff", "#1d4ed8")
-  }, "ניהול טעינה"), st.isWaitingAllocation && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#fef2f2", "#b91c1c")
-  }, "ממתין להקצאה"), st.isBoost && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#faf5ff", "#7e22ce")
-  }, "Boost"), st.solarChargingType && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#f0fdf4", "#166534")
-  }, wevoSolarHe(st.solarChargingType)), st.didCompleteFull && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#ecfeff", "#0e7490")
-  }, "טעינה מלאה")), (st.plugInTime || linkedOpen) && isChargeTimelineRelevant({
-    isSelf: isSelfSelected || isSelfClient(clients.find(c => linkedOpen && c.id === linkedOpen.clientId)),
-    plugInAt: linkedOpen && linkedOpen.plugInAt || st.plugInTime,
-    chargeEndAt: chargingNow ? null : linkedOpen && linkedOpen.chargeEndedAt || st.chargingFullTime,
-    plugOutAt: chargingNow ? null : linkedOpen && linkedOpen.plugOutAt,
-    startDate: st.plugInTime,
-    endDate: chargingNow ? null : st.chargingFullTime
-  }) && /*#__PURE__*/React.createElement(ChargeTimelineBox, {
-    compact: true,
-    timeline: resolveChargeTimeline({
-      plugInTime: st.plugInTime,
-      plugOutTime: null,
-      netDuration: chargingNow ? null : st.netDuration,
-      chargingFullTime: chargingNow ? null : st.chargingFullTime
-    }, {
-      plugInAt: linkedOpen && linkedOpen.plugInAt,
-      chargeStartedAt: linkedOpen && linkedOpen.chargeStartedAt,
-      chargeEndedAt: chargingNow ? null : linkedOpen && linkedOpen.chargeEndedAt || st.chargingFullTime,
-      plugOutAt: chargingNow ? null : linkedOpen && linkedOpen.plugOutAt
-    }),
-    billStartKey: linkedOpen && linkedOpen.billStartKey || "plugIn",
-    billEndKey: linkedOpen && linkedOpen.billEndKey || "chargeEnd"
-  }), st.transactionId && /*#__PURE__*/React.createElement("div", {
-    style: {
-      color: "#94a3b8",
-      fontSize: 11
-    }
-  }, "txn#", st.transactionId)) : /*#__PURE__*/React.createElement("div", {
-    style: {
-      color: savedEcho ? "#047857" : "#334155",
-      background: savedEcho ? "#ecfdf5" : "#fff",
-      border: savedEcho ? "1px solid #a7f3d0" : "1px solid #e2e8f0",
-      borderRadius: 10,
-      padding: "10px 12px",
-      fontSize: 14,
-      fontWeight: 700,
-      lineHeight: 1.45
-    }
-  }, savedEcho ? "הטעינה האחרונה כבר אושרה ונשמרה. אין רכב חדש בעמדה." : "אין רכב בעמדה. התחברות עם המשתמש לא מסמנת רכב מחובר.")), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: () => doAuthorize({ mode: "full-now" }),
-    disabled: authBusy || busy,
-    "data-testid": "wevo-force-connect",
-    title: "שולח אישור ל-Wevo בכוח — מעיר את המטען גם אם לא זוהה רכב",
-    style: {
-      ...S.btnS,
-      marginTop: 8,
-      background: "#fef3c7",
-      border: "1.5px dashed #f59e0b",
-      color: "#92400e",
-      fontWeight: 700
-    }
-  }, authBusy ? "מנסה לחבר…" : "🔌 נסה לחבר בכוח"),
 
   // בלוק בחירת לקוח + הודעת הקשר — רכיב ClientPicker בקובץ src/views/wevo-panel-client-picker.js (גל ב׳ חלק 4)
   /*#__PURE__*/React.createElement(ClientPicker, {

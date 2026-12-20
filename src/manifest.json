@@ -27,6 +27,7 @@
     "src/views/wevo-panel-schedule.js",
     "src/views/wevo-panel-client-picker.js",
     "src/views/wevo-panel-derivations.js",
+    "src/views/wevo-panel-status.js",
     "src/views/wevo-live-panel.js",
     "src/views/wevo-sync-view.js",
     "src/views/wevo-history-view.js",
