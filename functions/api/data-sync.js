@@ -48,7 +48,7 @@ async function verifyPin(pin, stored) {
   return timingSafeEqualStr(await hashPin(pin), stored);
 }
 
-// --- ב5: אחסון מפוצל (שלב 1 — כתיבה כפולה + קריאה מפוצלת עם נפילה לבלוב הישן) ---
+// --- ב5: אחסון מפוצל (שלב 2 — אין כתיבה לבלוב הישן; קריאה מפוצלת עם נפילה לבלוב הקפוא) ---
 // מפתחות: data:clients / data:payments / data:openSess / data:config / data:sessions:YYYY-MM
 const SESSIONS_PREFIX = "data:sessions:";
 
@@ -177,7 +177,6 @@ async function handleDataSync(env, body) {
       body.data && typeof body.data === "object"
         ? { ...body.data, updatedAt: now }
         : { clients: [], sessions: [], payments: [], openSess: [], config: null, updatedAt: now };
-    await kv.put("data", JSON.stringify(payload));
     let splitVersion = null;
     let splitError = null;
     try {
@@ -275,7 +274,6 @@ async function handleDataSync(env, body) {
       config: body.data.config != null ? body.data.config : null,
       updatedAt: now
     };
-    await kv.put("data", JSON.stringify(payload));
     // כתיבת הפיצול היא הכל־או־לא־כלום מבחינת הקריאה: כשל חלקי מכבה את
     // splitVersion כדי שהטעינה תיפול לבלוב הישן עד כתיבה מפוצלת תקינה מלאה.
     let splitFields = { splitVersion: 2 };

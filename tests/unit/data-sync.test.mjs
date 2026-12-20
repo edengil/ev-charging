@@ -74,14 +74,15 @@ const DATA = {
 };
 
 describe("data-sync — ב5 אחסון מפוצל", () => {
-  it("setup כותב פיצול + בלוב ישן ומסמן splitVersion=2; load מחזיר את אותם נתונים", async () => {
+  it("setup כותב פיצול בלבד (שלב 2: בלי בלוב ישן) ומסמן splitVersion=2; load מחזיר את אותם נתונים", async () => {
     const env = makeEnv();
     const r = await call(env, { action: "setup", pin: PIN, data: DATA });
     assert.equal(r.status, 200);
     const kv = env.EV_BACKUP;
     const meta = JSON.parse(kv._map.get("meta"));
     assert.equal(meta.splitVersion, 2);
-    assert.ok(kv._map.has("data"), "הבלוב הישן נכתב (כתיבה כפולה)");
+    assert.equal(kv._map.has("data"), false, "שלב 2: הבלוב הישן לא נכתב ב־setup");
+    assert.ok(!kv._puts.includes("data"), "שלב 2: שום כתיבה למפתח data");
     assert.ok(kv._map.has("data:clients"));
     assert.ok(kv._map.has("data:sessions:2026-10"));
     assert.ok(kv._map.has("data:sessions:2026-09"));
@@ -154,20 +155,41 @@ describe("data-sync — ב5 אחסון מפוצל", () => {
     const env = makeEnv();
     const kv = env.EV_BACKUP;
     await call(env, { action: "setup", pin: PIN, data: DATA });
+    // שלב 2: הבלוב כבר לא נכתב — מדמים את הבלוב הקפוא משלב 1 כרשת ביטחון
+    kv._map.set("data", JSON.stringify({ ...DATA, updatedAt: 111 }));
     kv._map.set("data:clients", JSON.stringify("not-an-array"));
     const load = await call(env, { action: "load", pin: PIN });
     assert.equal(load.status, 200);
     assert.deepEqual(load.body.data.clients, DATA.clients, "הוחזר הבלוב הישן התקין");
   });
 
-  it("status בלי setup: configured=false; הבלוב הישן נשמר זהה בתוכן אחרי save", async () => {
+  it("status בלי setup: configured=false; אחרי setup אין בלוב — התוכן חי בפיצול", async () => {
     const env = makeEnv();
     const st = await call(env, { action: "status" });
     assert.equal(st.body.configured, false);
     await call(env, { action: "setup", pin: PIN, data: DATA });
-    const legacy = JSON.parse(env.EV_BACKUP._map.get("data"));
-    assert.equal(legacy.sessions.length, 3);
-    assert.equal(legacy.clients.length, 1);
+    assert.equal(env.EV_BACKUP._map.has("data"), false, "שלב 2: אין מפתח data אחרי setup");
+    const clients = JSON.parse(env.EV_BACKUP._map.get("data:clients"));
+    assert.equal(clients.length, 1);
+    const oct = JSON.parse(env.EV_BACKUP._map.get("data:sessions:2026-10"));
+    assert.equal(oct.length, 1);
+  });
+
+  it("שלב 2: save לא נוגע בבלוב קפוא קיים — התוכן שלו נשאר כשהיה והקריאה מהפיצול", async () => {
+    const env = makeEnv();
+    const kv = env.EV_BACKUP;
+    await call(env, { action: "setup", pin: PIN, data: DATA });
+    // בלוב קפוא משלב 1 (המצב החי במעבר לשלב 2)
+    const frozen = JSON.stringify({ ...DATA, updatedAt: 111 });
+    kv._map.set("data", frozen);
+    kv._puts.length = 0;
+    const changed = { ...DATA, clients: [{ id: "c2", name: "חדש" }] };
+    const r = await call(env, { action: "save", pin: PIN, data: changed });
+    assert.equal(r.status, 200);
+    assert.ok(!kv._puts.includes("data"), "save לא כתב את מפתח data");
+    assert.equal(kv._map.get("data"), frozen, "הבלוב הקפוא לא השתנה");
+    const load = await call(env, { action: "load", pin: PIN });
+    assert.equal(load.body.data.clients[0].id, "c2", "הקריאה מגיעה מהפיצול העדכני, לא מהבלוב הקפוא");
   });
 
   it("חיסכון כתיבות: save זהה לקודמו לא כותב שוב אף מפתח מפוצל", async () => {
@@ -179,7 +201,7 @@ describe("data-sync — ב5 אחסון מפוצל", () => {
     assert.equal(r.status, 200);
     const splitPuts = kv._puts.filter(k => k.startsWith("data:"));
     assert.deepEqual(splitPuts, [], "אף חלק מפוצל לא נכתב מחדש כשהתוכן זהה");
-    assert.ok(kv._puts.includes("data"), "הבלוב הישן עדיין נכתב (חותמת עדכניות)");
+    assert.ok(!kv._puts.includes("data"), "שלב 2: הבלוב הישן לא נכתב גם ב־save");
     assert.ok(kv._puts.includes("meta"), "המטא עדיין נכתב");
   });
 
