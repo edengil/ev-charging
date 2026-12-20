@@ -97,15 +97,31 @@ function WevoLivePanel({
   const selfIntentEventRef = useRef(false);
   const wakeLockRef = useRef(null);
 
-  const linkedOpen = openForLiveStation(openSess, state, sessions);
-  const selectedClient = clients.find(c => c.id === cid) || null;
-  const isSelfSelected = !!(selectedClient && isSelfClient(selectedClient));
-  const intentArmed = !!(authIntent && isWevoAuthIntentMode(authIntent.mode) && authIntent.clientId);
-  const intentActive = !!(intentArmed && cid && authIntent.clientId === cid && !isSelfSelected);
-  const isOffPeakIntent = !!(intentActive && authIntent.mode === "offpeak-preauth");
-  const isFullIntent = !!(intentActive && authIntent.mode === "full-now");
-  const isFirstAuthIntent = !!(intentActive && authIntent.mode === "first-auth");
-  const noPremiumIntent = isOffPeakIntent || isFirstAuthIntent;
+  // גזירות הרינדור מרוכזות בפונקציה הטהורה deriveWevoPanelView
+  // (src/views/wevo-panel-derivations.js, גל ב׳ יחידה 5): קריאה אחת בכל
+  // רינדור, nowMs אחד נלכד כאן ומועבר פנימה. שמות הכוונה/השיוך נשלפים כאן;
+  // שאר הגזירות נשלפות מה־panelView באתר הרינדור למטה.
+  const panelView = deriveWevoPanelView({
+    state,
+    sessions,
+    openSess,
+    clients,
+    cid,
+    authIntent,
+    authBusy,
+    nowMs: Date.now()
+  });
+  const {
+    linkedOpen,
+    selectedClient,
+    isSelfSelected,
+    intentArmed,
+    intentActive,
+    isOffPeakIntent,
+    isFullIntent,
+    isFirstAuthIntent,
+    noPremiumIntent
+  } = panelView;
 
   const persistIntent = (next) => {
     const norm = normalizeWevoAuthIntent(next);
@@ -716,56 +732,42 @@ function WevoLivePanel({
     });
   }
 
-  const st = state || {};
-  const chargingNow = isActuallyCharging(st);
-  const waitingAuth = isWaitingForAuthorize(st);
-  const vehicleNow = chargerReportsVehicle(st, sessions);
-  // מטען חסום ע"י תזמון Wevo מחוץ לחלון הרגיל — authorize לא יתחיל טעינה
-  const scheduleBlocked = isScheduleBlocked(st);
-  const scheduleBlockedFullIntent = !!(isFullIntent && scheduleBlocked && !st.isBoost);
-  // טעינות שסיימו אבל הרכב עדיין מחובר — באנר תזכורת (רק לחיבור הנוכחי, לא לטעינה ישנה)
-  const idleOpens = vehicleNow ? (openSess || []).filter(o => o && o.id && idleEndMs(o) && !o.plugOutAt && idleOpenMatchesStation(o, st)) : [];
-  const savedEcho = !vehicleNow && (sessions || []).some(s => savedSessionMatchesCharge(s, {
-    wevoTxnId: st.transactionId,
-    transactionId: st.transactionId,
-    liveKwh: st.totalEnergyKwh,
-    liveWevoCost: st.totalCost,
-    plugInTime: st.plugInTime
-  }));
-  const color = chargingNow ? "#065f46" : waitingAuth ? "#b45309" : "#334155";
-  const bg = chargingNow ? "#ecfdf5" : waitingAuth ? "#fffbeb" : "#f8fafc";
-  const border = chargingNow ? "#6ee7b7" : waitingAuth ? "#fcd34d" : "#cbd5e1";
+  // שאר גזירות הרינדור — מה־panelView שחושב למעלה (יחידה 5). est ו־
+  // showLiveMoney נשארים כאן ברכיב: liveChargeEstimate קורא שעון פנימית.
+  const {
+    st,
+    chargingNow,
+    waitingAuth,
+    vehicleNow,
+    scheduleBlocked,
+    scheduleBlockedFullIntent,
+    idleOpens,
+    savedEcho,
+    color,
+    bg,
+    border,
+    peakNow,
+    hint,
+    powerKw,
+    phase,
+    assignName,
+    alreadyAuthorized,
+    authBtnKind
+  } = panelView;
   const est = liveChargeEstimate(st, selectedClient);
   const showLiveMoney = vehicleNow && (chargingNow || waitingAuth) && est.kwh >= 0;
-  const peakNow = isOwnerPeakNow();
-  const hint = vehicleNow ? wevoStateHint(st) : "";
-  const powerKw = st.rateKw != null ? Number(st.rateKw) : 0;
-  const phase = chargingNow
-    ? "charging"
-    : waitingAuth
-      ? "preparing"
-      : String(st.state || "").toLowerCase().includes("suspend")
-        ? "suspended"
-        : String(st.state || "").toLowerCase() === "finishing"
-          ? "finishing"
-          : "idle";
-  const assignName = linkedOpen
-    ? (clients.find(c => c.id === linkedOpen.clientId) || {}).name
-    : selectedClient && selectedClient.name;
-  // רק כשבאמת בטעינה — לא כשמחכים לאישור (Preparing)
-  const alreadyAuthorized = chargingNow;
-  const authBtnLabel = authBusy
+  const authBtnLabel = authBtnKind.busy
     ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Spinner, {
       s: 15,
       style: {
         borderTopColor: "#fff",
         borderColor: "rgba(255,255,255,0.35)"
       }
-    }), peakNow ? " מאשר פרימיום ב-Wevo..." : " מאשר...")
+    }), authBtnKind.premium ? " מאשר פרימיום ב-Wevo..." : " מאשר...")
     : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icon, {
       n: "check",
       s: 16
-    }), peakNow ? " אשר טעינת פרימיום" : " אשר טעינה (Wevo)");
+    }), authBtnKind.premium ? " אשר טעינת פרימיום" : " אשר טעינה (Wevo)");
 
   return /*#__PURE__*/React.createElement("div", {
     style: {
