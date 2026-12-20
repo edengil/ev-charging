@@ -1,6 +1,6 @@
-// שער קבצי כניסה (תוכנית שיפורים 17.12, שלב 2): שני קבצי הכניסה המשולחים
-// (index.html + ev-charge-manager.html) חייבים להיות תוצר טרי של מקור האמת
-// האחד — שלד index.html + הבאנדל שנבנה מ־src/ ו־lib/ ב־scripts/inject-app.mjs.
+// שער קובץ כניסה (תוכנית שיפורים 17.12, שלב 2): קובץ הכניסה היחיד המשולח
+// (index.html) חייב להיות תוצר טרי של מקור האמת האחד — שלד index.html +
+// הבאנדל שנבנה מ־src/ ו־lib/ ב־scripts/inject-app.mjs.
 // הבדיקה מריצה את inject עצמו על עותק מבודד של המקורות ומשווה את הפלט
 // לקבצים המשולחים. היא תופסת את כל מצבי הסטייה שהשוואת־הזוגיות הקיימת
 // (ב־ev-money.test.mjs) לא רואה: עריכת־יד של הבאנדל בשני הקבצים יחד,
@@ -16,7 +16,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const ENTRY_FILES = ["index.html", "ev-charge-manager.html"];
+const ENTRY_FILES = ["index.html"];
 
 function normalizeBanner(html) {
   return html.replace(
@@ -87,8 +87,8 @@ test("קבצי הכניסה המשולחים זהים לבנייה טרייה מ
   }
 });
 
-test("בנייה טרייה אחת מניבה שני קבצי כניסה זהים לבייט", () => {
-  assert.equal(freshRun1["index.html"], freshRun1["ev-charge-manager.html"]);
+test("inject לא יוצר את קובץ המנהל הישן — פרש בהחלטת עדן (20.12.2026)", () => {
+  assert.equal(fs.existsSync(path.join(sandbox, "ev-charge-manager.html")), false);
 });
 
 test("inject אידמפוטנטי — ריצה שנייה משנה רק את חתימת הגרסה", () => {

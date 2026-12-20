@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -835,12 +835,10 @@ describe("app-source drift guards", () => {
     assert.match(inj, /bundleMoneyLib|__EV_MONEY__/);
   });
 
-  it("שני קבצי הכניסה זהים — מקור אמת אחד ב־inject", () => {
-    const a = readFileSync(join(root, "index.html"), "utf8");
-    const b = readFileSync(join(root, "ev-charge-manager.html"), "utf8");
-    assert.equal(a, b);
+  it("קובץ כניסה אחד — index.html בלבד, בלי העתק מנהל (פרש 20.12.2026)", () => {
+    assert.equal(existsSync(join(root, "ev-charge-manager.html")), false);
     const inj = readFileSync(join(root, "scripts/inject-app.mjs"), "utf8");
-    assert.match(inj, /copy of index\.html/);
+    assert.doesNotMatch(inj, /ev-charge-manager\.html/);
   });
 
   it("חותמות זמן פיזיות לא נדרסות מחלון החיוב (רגרסיית 17.10)", () => {

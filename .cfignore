@@ -9,6 +9,5 @@ scripts
 .DS_Store
 icons/ev-charge-app-icon-source.png
 app-source.js
-ev-charge-manager.html
 package-lock.json
 wrangler.toml

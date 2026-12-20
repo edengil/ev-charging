@@ -412,10 +412,5 @@ function inject(file) {
   return next;
 }
 
-// מקור אמת אחד: index.html. קובץ הכניסה השני נוצר ממנו כהעתק זהה,
-// כדי ששני הקבצים לעולם לא יסטו זה מזה שוב.
-const built = inject("index.html");
-if (built) {
-  fs.writeFileSync(path.join(root, "ev-charge-manager.html"), built);
-  console.log("injected ev-charge-manager.html (copy of index.html)");
-}
+// מקור אמת אחד וקובץ כניסה אחד: index.html בלבד.
+inject("index.html");
