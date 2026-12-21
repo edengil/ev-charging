@@ -300,21 +300,15 @@ describe("אפיון mergeWevoTransactions — רשומה קיימת מול בנ
     assert.deepEqual(out.sessions[0], mirror);
   });
 
-  it("רשומה שמורה לא־wevo עם txn: עוברת בלי שינוי בכל שדותיה, ולצדה נוצרת שורת wevo-sync מקבילה מזמני המקטע", () => {
+  it("רשומה שמורה לא־wevo עם txn: עוברת בלי שינוי בכל שדותיה, ולא נוצרת לצדה שורת מראה (החלטת עדן 21.12.2026 — עסקה אחת, רשומה אחת)", () => {
     const out = mergeWevoTransactions(CLIENTS, [fixedSession], [segTx], []);
     const saved = out.sessions.find(s => s.id === "fixed-rec-1");
     assert.ok(saved, "הרשומה השמורה קיימת בפלט");
     assert.deepEqual(saved, fixedSession);
     const rebuilt = out.sessions.find(s => s.source === "wevo-sync" && s.notes === "txn#6290638");
-    assert.ok(rebuilt, "נוצרה שורת wevo-sync מקבילה");
-    assert.equal(out.added, 1);
-    assert.equal(out.sessions.length, 2);
-    assert.equal(rebuilt.date, "2026-10-18T16:42");
-    assert.equal(rebuilt.durMin, 105);
-    assert.equal(rebuilt.clientId, "eden-self");
-    assert.equal(rebuilt.costToOwner, 14.76);
-    assert.equal(rebuilt.amountBilled, 14.76);
-    assert.equal(rebuilt.kwhRaw, 18.45);
+    assert.equal(rebuilt, undefined, "לא נוצרת שורת wevo-sync מקבילה לרשומה קיימת");
+    assert.equal(out.added, 0);
+    assert.equal(out.sessions.length, 1);
   });
 
   it("רשומה בלי txn שמתאימה רופף: מתויגת בלבד — זמנים ולקוח לא משתנים; costToOwner מוחלף רק כשהעלות הרשמית קרובה (M2)", () => {
@@ -497,6 +491,97 @@ describe("יעד (TODO גל 6) — הגנת manualTimes במיזוגים", () =>
     for (const f of TIME_FIELDS) assert.deepEqual(sessions[0][f], flaggedSelf[f], `השדה ${f} לא השתנה`);
     assert.equal(sessions[0].manualTimes, true);
   });
+
+// ═══════════════════════════════════════════════════════════════════════════
+// החלטת עדן (21.12.2026) — עסקה אחת, רשומה אחת: שורת מראה wevo-sync שיש
+// לה רשומת חיוב עם אותו txn היא כפילות אחסון (838.4 קוט"ש נספרו פעמיים
+// באוקטובר–דצמבר 2026). המראה מוסרת בכל נתיבי הטעינה/מיזוג, והסנכרון
+// לא יוצר מראה חדשה לעסקה עם רשומה או עם טעינה פתוחה.
+// ═══════════════════════════════════════════════════════════════════════════
+describe("החלטת עדן 21.12.2026 — הסרת כפילות מראה/חיוב", () => {
+  it("dedupeSessionsByTxn: מראה + חיוב — החיוב נשאר, חסרים טכניים מושלמים מהמראה, שדות חיוב לא נדרסים", () => {
+    const bill = {
+      id: "b1", clientId: "n1", source: "wevo-live", wevoTxnId: "555",
+      date: "2026-10-18T14:44", kwhRaw: 18.45, amountBilled: 40, costToOwner: 20, profit: 20
+    };
+    const mirror = {
+      id: "w1", clientId: "eden-self", source: "wevo-sync", notes: "txn#555",
+      date: "2026-10-18T16:42", kwhRaw: 18.45, amountBilled: 14.76, costToOwner: 14.76,
+      electricityCost: 8.23, durMin: 105, avgRateKW: 10.5, maxRateKW: 11.02,
+      stopReason: "EV_SIDE", wevoOrigin: "RFID"
+    };
+    const out = dedupeSessionsByTxn([mirror, bill]);
+    assert.equal(out.length, 1);
+    const kept = out[0];
+    assert.equal(kept.id, "b1");
+    assert.equal(kept.electricityCost, 8.23);
+    assert.equal(kept.durMin, 105);
+    assert.equal(kept.avgRateKW, 10.5);
+    assert.equal(kept.maxRateKW, 11.02);
+    assert.equal(kept.stopReason, "EV_SIDE");
+    assert.equal(kept.wevoOrigin, "RFID");
+    // שדות החיוב של רשומת החיוב לא נדרסים מערכי המראה
+    assert.equal(kept.costToOwner, 20);
+    assert.equal(kept.amountBilled, 40);
+    assert.equal(kept.profit, 20);
+    assert.equal(kept.date, "2026-10-18T14:44");
+  });
+
+  it("dedupeSessionsByTxn: מראה מסומנת manualTimes — זמניה עוברים לרשומת החיוב והדגל שורד", () => {
+    const bill = {
+      id: "b1", clientId: "eden-self", source: "wevo-live", wevoTxnId: "556",
+      date: "2026-10-18T16:42", plugInAt: "2026-10-18T16:42", durMin: 105, kwhRaw: 18.45
+    };
+    const mirror = {
+      id: "w1", clientId: "eden-self", source: "wevo-sync", notes: "txn#556", manualTimes: true,
+      date: "2026-10-18T14:44", plugInAt: "2026-10-18T14:44",
+      chargeStartedAt: "2026-10-18T14:45", chargeEndedAt: "2026-10-18T16:42",
+      plugOutAt: null, endDate: "2026-10-18T16:42", durMin: 118, kwhRaw: 18.45
+    };
+    const out = dedupeSessionsByTxn([bill, mirror]);
+    assert.equal(out.length, 1);
+    for (const f of TIME_FIELDS) assert.deepEqual(out[0][f], mirror[f], `השדה ${f} מהמראה המסומנת`);
+    assert.equal(out[0].manualTimes, true);
+  });
+
+  it("dedupeSessionsByTxn: מראה בלי חיוב נשארת כמות שהיא; חיוב בלי מראה עובר בזהות אובייקט", () => {
+    const mirror = { id: "w1", source: "wevo-sync", notes: "txn#557", date: "2026-10-18T10:00", kwhRaw: 5 };
+    const bill = { id: "b1", source: "manual", wevoTxnId: "558", date: "2026-10-18T11:00", kwhRaw: 6 };
+    const out = dedupeSessionsByTxn([mirror, bill]);
+    assert.equal(out.length, 2);
+    assert.equal(out[0], mirror);
+    assert.equal(out[1], bill);
+  });
+
+  it("mergeWevoTransactions: מראה שמורה + רשומת חיוב לאותה עסקה — הפלט מכיל רק את רשומת החיוב, עם חסרים מהמראה", () => {
+    const mirror = {
+      id: "w1", source: "wevo-sync", clientId: "eden-self",
+      notes: "txn#6290638", date: "2026-10-18T16:42", durMin: 105,
+      kwhRaw: 18.45, amountBilled: 14.76, costToOwner: 14.76, electricityCost: 8.23,
+      avgRateKW: 10.5, maxRateKW: 11.02
+    };
+    const out = mergeWevoTransactions(CLIENTS, [fixedSession, mirror], [segTx], []);
+    assert.equal(out.sessions.length, 1);
+    const kept = out.sessions[0];
+    assert.equal(kept.id, "fixed-rec-1");
+    assert.equal(kept.avgRateKW, 10.5);
+    assert.equal(kept.maxRateKW, 11.02);
+    assert.equal(kept.durMin, 118, "durMin של רשומת החיוב לא נדרס");
+    assert.equal(kept.costToOwner, 14.76);
+  });
+
+  it("mergeWevoTransactions: עסקה עם טעינה פתוחה תואמת — לא נוצרת שורת מראה לצד הפתוחה", () => {
+    const open = {
+      id: "o1", clientId: "n1", wevoTxnId: "6290638",
+      plugInAt: "2026-10-18T14:44", startDate: "2026-10-18T14:44",
+      chargeStartedAt: "2026-10-18T14:45", liveKwh: 18.4
+    };
+    const out = mergeWevoTransactions(CLIENTS, [], [segTx], [open]);
+    assert.equal(out.pendingApprove, 1);
+    assert.equal(out.sessions.some(s => s.source === "wevo-sync"), false);
+    assert.equal(out.added, 0);
+  });
+});
 
   it("8) תרחיש התקרית המלא: מתוקן בענן + ישן מקומי ← מיזוג אתחול ← הזמנים המתוקנים נשמרים", () => {
     // בדיוק כפי שהאתחול מריץ (src/70-app.js:90): מקומי ראשון, ענן שני.

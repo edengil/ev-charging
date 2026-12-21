@@ -772,6 +772,12 @@ function mergeWevoTransactions(clients, sessions, transactions, openSess = []) {
   const addWevoRow = tx => {
     const tid = String(tx.transactionId);
     if (wevoIds.has(tid)) return false;
+    // החלטת עדן (21.12.2026): עסקה אחת — רשומה אחת. כשכבר יש רשומת חיוב
+    // (linked) או טעינה פתוחה עם אותו txn, לא יוצרים שורת מראה — היא הייתה
+    // נשמרת כפול לצד רשומת החיוב (838.4 קוט"ש כפולים באוקטובר–דצמבר 2026).
+    // הפתוחה תהפוך לרשומת החיוב בסגירתה; אם תימחק בלי סגירה — בסנכרון הבא
+    // כבר לא תהיה פתוחה ולא רשומה, והמראה תיווצר אז (לא־מקוטלגת).
+    if (linked.has(tid) || openByTxn[tid]) return false;
     const rowKwh = Number(tx.totalEnergyKwh) || 0;
     if (!(rowKwh > 0)) return false;
     const rowCost = Math.round(Number(tx.totalCost) * 100) / 100;

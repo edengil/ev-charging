@@ -709,13 +709,15 @@ describe("Wevo open session match", () => {
     assert.match(pricingSrc, /Math\.ceil\(kwhInflated \* rate\)/);
   });
 
-  it("dedupeSessionsByTxn שומר חיוב וויבו וחיוב ללקוח בנפרד", () => {
+  it("dedupeSessionsByTxn: עסקה אחת — רשומה אחת (החלטת עדן 21.12.2026): שורת המראה מוסרת, רשומת החיוב נשארת ומקבלת חסרים", () => {
     const manual = { id: "m", source: "manual", wevoTxnId: "42", date: "2026-09-23T15:34", kwhRaw: 21.77, amountBilled: 40 };
     const imported = { id: "w", source: "wevo-sync", notes: "txn#42", date: "2026-09-24T08:06", kwhRaw: 21.77, costToOwner: 18.99 };
     const out = dedupeSessionsByTxn([imported, manual]);
-    assert.equal(out.length, 2);
-    assert.equal(out.some(s => s.id === "m"), true);
-    assert.equal(out.some(s => s.id === "w"), true);
+    assert.equal(out.length, 1);
+    assert.equal(out[0].id, "m");
+    // עלות הבעלים הרשמית מהמראה מושלמת לרשומת החיוב שחסרה אותה; חיוב לא נדרס
+    assert.equal(out[0].costToOwner, 18.99);
+    assert.equal(out[0].amountBilled, 40);
     const dupWevo = dedupeSessionsByTxn([
       imported,
       { ...imported, id: "w2", date: "2026-09-24T09:00" }
