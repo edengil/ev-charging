@@ -13,6 +13,9 @@ function StatsView({
   const [selMo, setSelMo] = useState(now.getMonth());
   const [selYr, setSelYr] = useState(now.getFullYear());
   const selfIds = useMemo(() => selfClientIds(clients), [clients]);
+  // סט החרגה לאגרגציות עסקיות: עצמי + "לא משויך" (שורות־מראה אינן של לקוח)
+  const bizIds = useMemo(() => businessExcludedIds(clients), [clients]);
+  const unassignedIds = useMemo(() => unassignedClientIds(clients), [clients]);
 
   const monthKeys = useMemo(() => {
     const ks = new Set(sessions.map(s => {
@@ -31,7 +34,7 @@ function StatsView({
       const d = new Date(s.date);
       return d.getFullYear() === y && d.getMonth() === m;
     });
-    const ssBiz = ssAll.filter(s => isNeighborSession(s, selfIds));
+    const ssBiz = ssAll.filter(s => isNeighborSession(s, bizIds));
     const income = ssBiz.reduce((a, s) => a + (Number(s.amountBilled) || 0), 0);
     const expense = ssBiz.reduce((a, s) => a + (Number(s.costToOwner) || 0), 0);
     const profit = ssBiz.reduce((a, s) => a + (Number(s.profit) || 0), 0);
@@ -42,7 +45,8 @@ function StatsView({
       profit,
       kwh,
       count: ssBiz.length,
-      selfCount: ssAll.length - ssBiz.length,
+      selfCount: ssAll.filter(s => selfIds.has(s.clientId)).length,
+      unassignedCount: ssAll.filter(s => unassignedIds.has(s.clientId)).length,
       sessions: ssAll
     };
   };
@@ -56,7 +60,7 @@ function StatsView({
   const prevPaceDate = new Date(selYr, selMo - 1, 1);
   const profitPrevMTD = profitMonthToDay(sessions, clients, prevPaceDate.getFullYear(), prevPaceDate.getMonth(), paceDay);
 
-  const bizAll = sessions.filter(s => isNeighborSession(s, selfIds));
+  const bizAll = sessions.filter(s => isNeighborSession(s, bizIds));
   const allIncome = bizAll.reduce((a, s) => a + (Number(s.amountBilled) || 0), 0);
   const allExpense = bizAll.reduce((a, s) => a + (Number(s.costToOwner) || 0), 0);
   const allProfit = bizAll.reduce((a, s) => a + (Number(s.profit) || 0), 0);
@@ -66,7 +70,7 @@ function StatsView({
     const data = ms.map(({ y, m }) => ({ y, m, ...calcMonth(y, m) }));
     const maxP = Math.max(...data.map(d => Math.abs(d.profit)), 1);
     return data.map(d => ({ ...d, pct: Math.round(Math.abs(d.profit) / maxP * 100) }));
-  }, [sessions, monthKeys, selfIds]);
+  }, [sessions, monthKeys, bizIds, selfIds, unassignedIds]);
 
   const delta = (a, b) => {
     if (b === 0) return a === 0 ? null : 100;
@@ -78,6 +82,8 @@ function StatsView({
   const byClient = useMemo(() => {
     const map = {};
     cur.sessions.forEach(s => {
+      // "לא משויך" אינו לקוח — שורות־המראה שלו לא מופיעות בפירוט לפי לקוח
+      if (unassignedIds.has(s.clientId)) return;
       if (!map[s.clientId]) map[s.clientId] = { billed: 0, profit: 0, count: 0 };
       map[s.clientId].billed += Number(s.amountBilled) || 0;
       map[s.clientId].profit += Number(s.profit) || 0;
@@ -90,11 +96,11 @@ function StatsView({
       if (a.isSelf !== b.isSelf) return a.isSelf ? 1 : -1;
       return b.billed - a.billed;
     });
-  }, [cur.sessions, clients, selfIds]);
+  }, [cur.sessions, clients, selfIds, unassignedIds]);
 
   // תובנת הסטה לחלון זול (סקירה שבועית 17.12): תוספת הפרימיום ששילם כל
   // לקוח בחודש הנבחר = החיסכון המשוער אילו הטעין מחוץ לחלון הפרימיום.
-  const shift = useMemo(() => monthlyShiftSavings(getConfig(), sessions, selfIds, selYr, selMo), [sessions, selfIds, selYr, selMo]);
+  const shift = useMemo(() => monthlyShiftSavings(getConfig(), sessions, bizIds, selYr, selMo), [sessions, bizIds, selYr, selMo]);
   const shiftByClient = useMemo(() => {
     const m = {};
     shift.byClient.forEach(v => {
@@ -156,7 +162,8 @@ function StatsView({
     h("div", { style: S.statBox },
       h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "טעינות לקוחות"), h("span", { style: { fontWeight: 700 } },
         cur.count,
-        cur.selfCount > 0 ? h("span", { style: { color: C.meta, fontSize: 11, fontWeight: 500, marginRight: 6 } }, "+ ", cur.selfCount, " עצמי") : null
+        cur.selfCount > 0 ? h("span", { style: { color: C.meta, fontSize: 11, fontWeight: 500, marginRight: 6 } }, "+ ", cur.selfCount, " עצמי") : null,
+        cur.unassignedCount > 0 ? h("span", { style: { color: C.meta, fontSize: 11, fontWeight: 500, marginRight: 6 } }, "+ ", cur.unassignedCount, " לא משויך") : null
       )),
       h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "סה״כ קוט״ש (לקוחות)"), h("span", { style: { fontWeight: 700 } }, cur.kwh)),
       cur.count > 0 && h(React.Fragment, null,

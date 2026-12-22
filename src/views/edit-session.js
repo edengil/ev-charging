@@ -29,6 +29,11 @@ function EditSession({
   const edt = dt && durMins > 0 ? addMinutes(dt, durMins) : "";
   const editCl = session ? clients.find(x => x.id === session.clientId) : null;
   const isSelfEdit = isSelfClient(editCl);
+  // "לא משויך" נשאר ברשימת הלקוחות כאן (זה נתיב השיוך־מחדש של שורות־המראה),
+  // אבל סכומיו מוקפאים כמו עצמי: בלי תוספת/התאמה, והחישוב בענף עלות־בפועל
+  // של billingForClient — לא בתעריף לקוח.
+  const isUnassignedEdit = isUnassignedClient(editCl);
+  const freezeAdjust = isSelfEdit || isUnassignedEdit;
   const fieldsDirty = !session ? false
     : String(kwh) !== String(initialKwh)
       || String(dt) !== String(initialDt)
@@ -63,10 +68,10 @@ function EditSession({
         : Math.ceil((Number(session.kwhInflated) || raw.kwhInflated) * raw.rate)
     } : raw;
     setPrev(billingForClient(preserved, editCl, {
-      adjust: isSelfEdit ? 0 : adjustVal,
+      adjust: freezeAdjust ? 0 : adjustVal,
       actualCost: kwhSame ? session.costToOwner : undefined
     }));
-  }, [kwh, dt, edt, fr, customRate, session, adjustVal, isSelfEdit, fieldsDirty, editCl]);
+  }, [kwh, dt, edt, fr, customRate, session, adjustVal, freezeAdjust, fieldsDirty, editCl]);
 
   if (!session) return null;
   const c = editCl;
@@ -108,7 +113,7 @@ function EditSession({
     adjust: adjust,
     setAdjust: setAdjust,
     prev: prev,
-    adjustVal: isSelfEdit ? 0 : adjustVal,
+    adjustVal: freezeAdjust ? 0 : adjustVal,
     durMins: durMins,
     edt: edt,
     isSelf: isSelfEdit

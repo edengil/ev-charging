@@ -73,7 +73,9 @@ function WevoLivePanel({
   const clientsRef = useRef(clients);
   clientsRef.current = clients;
   const sortedClients = useMemo(
-    () => clientsByMonthlyFrequency(clients, sessions),
+    // "לא משויך" מסונן מבוחר הלקוח: הוא מיכל שורות־מראה, לא לקוח שאפשר
+    // לאשר לו טעינה (הדחייה הקשיחה ב־armAuthIntent/onPickClient היא שכבה שנייה)
+    () => clientsByMonthlyFrequency((clients || []).filter(c => !isUnassignedClient(c)), sessions),
     [clients, sessions]
   );
   const authBusyRef = useRef(false);
@@ -165,7 +167,7 @@ function WevoLivePanel({
   const armAuthIntent = (mode, clientIdOverride = null, opts = {}) => {
     const targetId = clientIdOverride || cid;
     const picked = (clientsRef.current || []).find(c => c.id === targetId) || null;
-    if (!targetId || (picked && isSelfClient(picked))) {
+    if (!targetId || (picked && isSelfClient(picked)) || (picked && isUnassignedClient(picked))) {
       setErr("בחר לקוח (לא עדן) לפני אישור");
       return;
     }
@@ -447,6 +449,13 @@ function WevoLivePanel({
     setCid(id);
     if (!id) return;
     const picked = (clientsRef.current || []).find(c => c.id === id);
+    // דחייה קשיחה: "לא משויך" לא יכול להיבחר לאישור/שיוך — גם אם הגיע
+    // ל־select בנתיב עוקף (הסינון ב־sortedClients הוא השכבה הראשונה)
+    if (picked && isUnassignedClient(picked)) {
+      setCid("");
+      setErr("«לא משויך» אינו לקוח לאישור טעינה — בחר לקוח אמיתי");
+      return;
+    }
     // שיוך מיידי כשיש רכב/עסקה
     // M17 (ביקורת 30.10): החלטות "חי/טוען/יש רכב" רק דרך המסווגים — לא דרך
     // הדגלים הגולמיים (charging/connected יכולים להיות תקועים ולא מסונכרנים למצב).
@@ -687,6 +696,13 @@ function WevoLivePanel({
     if (!intentArmed || !authIntent.clientId) return;
     if (!clients.some(c => c.id === authIntent.clientId)) {
       clearAuthIntent("לקוח האישור לא נמצא");
+      return;
+    }
+    // טיהור כוונה שמורה שמצביעה על "לא משויך" (נשמרה לפני שהדמה נחסם
+    // לאישורים, או הוזרקה ידנית) — כוונה כזו לעולם לא תופעל
+    const intentClient = clients.find(c => c.id === authIntent.clientId);
+    if (intentClient && isUnassignedClient(intentClient)) {
+      clearAuthIntent("לקוח האישור הוא «לא משויך»");
       return;
     }
     if (!cid) setCid(authIntent.clientId);

@@ -8,7 +8,7 @@ import { chargeTxnId, savedSessionMatchesCharge, dropOpensAlreadySaved } from ".
 import { dedupeSessionsByTxn } from "../../lib/ev-matching.mjs";
 import { mergeByIdPreferNewer } from "../../lib/ev-payments.mjs";
 import { resolveChargeTimeline } from "../../lib/ev-timeline.mjs";
-import { isSelfClient } from "../../lib/ev-payments.mjs";
+import { isSelfClient, isUnassignedClient } from "../../lib/ev-payments.mjs";
 import { SAME_CHARGE_WINDOW_MS } from "../../lib/ev-money-core.mjs";
 import { calcSessionWithConfig, pickMaxBillWindowWithConfig } from "../../lib/ev-pricing.mjs";
 
@@ -117,7 +117,7 @@ const pickMaxBillWindow = cutFunction("src/30-utils.js", "function pickMaxBillWi
 const toLocalDT = cutFunction("src/30-utils.js", "function toLocalDT", {}, "toLocalDT");
 const minsBetweenLocal = cutFunction("src/30-utils.js", "function minsBetweenLocal", {}, "minsBetweenLocal");
 const findEdenClient = cutFunction("src/40-wevo-sync.js", "function findEdenClient", { isSelfClient }, "findEdenClient");
-const billingForClient = cutFunction("src/40-wevo-sync.js", "function billingForClient", { isSelfClient }, "billingForClient");
+const billingForClient = cutFunction("src/40-wevo-sync.js", "function billingForClient", { isSelfClient, isUnassignedClient }, "billingForClient");
 const txnIdFromNotes = cutFunction("src/40-wevo-sync.js", "function txnIdFromNotes", {}, "txnIdFromNotes");
 const repairSelfSessions = cutFunction("src/40-wevo-sync.js", "function repairSelfSessions", { isSelfClient }, "repairSelfSessions");
 const txToEndFields = cutFunction("src/40-wevo-sync.js", "function txToEndFields",

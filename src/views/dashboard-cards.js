@@ -139,7 +139,7 @@ function CheapWindowCard({
   const cfg = getConfig();
   const now = new Date();
   const st = billingWindowStatus(now);
-  const selfIds = selfClientIds(clients);
+  const selfIds = businessExcludedIds(clients);
   const month = monthlyShiftSavings(cfg, sessions, selfIds, now.getFullYear(), now.getMonth());
   const hhmm = mins => `${String(Math.floor(mins / 60) % 24).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
   const winLbl = `${hhmm(st.startMin)}–${hhmm(st.endMin)}`;

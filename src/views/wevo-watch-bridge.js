@@ -106,6 +106,12 @@ function createWatchBridge(deps) {
       try {
         const w = ownerPeakWindow();
         const picked = (clientsRef.current || []).find(c => c.id === getCid()) || null;
+        // דחייה קשיחה: שומר התראות לא נרשם על "לא משויך" (דרך getCid) —
+        // הוא אינו לקוח, ואין מי להודיע עליו
+        if (picked && isUnassignedClient(picked)) {
+          pushWevoLog("preauth", "שומר התראות לא הופעל: «לא משויך» אינו לקוח", false);
+          return;
+        }
         const res = await watchApi("register", {
           clientId: getCid(),
           clientName: picked && picked.name || getCid(),

@@ -51,6 +51,9 @@ ${body}
     hasDebt: hasDebt,
     hasCredit: hasCredit,
     isSelfClient: isSelfClient,
+    isUnassignedClient: isUnassignedClient,
+    unassignedClientIds: unassignedClientIds,
+    UNASSIGNED_CLIENT_ID: UNASSIGNED_CLIENT_ID,
     knownCarPatchForName: knownCarPatchForName,
     mergeByIdPreferNewer: mergeByIdPreferNewer,
     normalizePayments: normalizePayments,
@@ -146,6 +149,9 @@ var SAME_CHARGE_WINDOW_MS = __EV_MONEY__.SAME_CHARGE_WINDOW_MS;
 var hasDebt = __EV_MONEY__.hasDebt;
 var hasCredit = __EV_MONEY__.hasCredit;
 var isSelfClient = __EV_MONEY__.isSelfClient;
+var isUnassignedClient = __EV_MONEY__.isUnassignedClient;
+var unassignedClientIds = __EV_MONEY__.unassignedClientIds;
+var UNASSIGNED_CLIENT_ID = __EV_MONEY__.UNASSIGNED_CLIENT_ID;
 var BILLING_PREMIUM_START_H = __EV_MONEY__.BILLING_PREMIUM_START_H;
 var BILLING_PREMIUM_END_H = __EV_MONEY__.BILLING_PREMIUM_END_H;
 var knownCarPatchForName = __EV_MONEY__.knownCarPatchForName;

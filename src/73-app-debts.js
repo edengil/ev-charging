@@ -9,7 +9,9 @@ function DebtsSendView({
   go
 }) {
   const list = stats
-    .filter(c => !c.isSelf && !c.hidden && hasDebt(c.balance))
+    // "לא משויך" מסונן מפורשות (מעבר לכך שיתרתו תמיד 0 ב־clientBalance) —
+    // שורות־מראה לעולם לא הופכות אותו ל"חייב".
+    .filter(c => !c.isSelf && !isUnassignedClient(c) && !c.hidden && hasDebt(c.balance))
     .sort((a, b) => b.balance - a.balance);
   const totalDebt = list.reduce((a, c) => a + c.balance, 0);
   return /*#__PURE__*/React.createElement("main", {

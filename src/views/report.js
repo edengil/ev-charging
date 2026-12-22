@@ -22,7 +22,7 @@ function Report({
   }).sort((a, b) => new Date(a.date) - new Date(b.date));
   const total = ss.reduce((a, s) => a + s.amountBilled, 0);
   const bal = clientBalance(c, sessions, payments);
-  const shiftEntry = monthlyShiftSavings(getConfig(), sessions, selfClientIds(clients), yr, mo).byClient.find(v => v.clientId === cid);
+  const shiftEntry = monthlyShiftSavings(getConfig(), sessions, businessExcludedIds(clients), yr, mo).byClient.find(v => v.clientId === cid);
   const summary = clientMonthlySummary(c, sessions, payments, yr, mo, {
     shiftSaving: shiftEntry ? shiftEntry.saving : 0
   });

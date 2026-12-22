@@ -152,7 +152,7 @@ function ClientView({
       gap: 8,
       flexWrap: "wrap"
     }
-  }, /*#__PURE__*/React.createElement("button", {
+  }, !isUnassignedClient(c) && /*#__PURE__*/React.createElement("button", {
     onClick: () => go("edit-c", cid),
     style: {
       ...S.btnXS(C.primarySoft, C.primaryInk),
@@ -161,7 +161,7 @@ function ClientView({
   }, /*#__PURE__*/React.createElement(Icon, {
     n: "edit",
     s: 15
-  }), "ערוך"), !isSelfClient(c) && /*#__PURE__*/React.createElement("button", {
+  }), "ערוך"), !isSelfClient(c) && !isUnassignedClient(c) && /*#__PURE__*/React.createElement("button", {
     onClick: () => onToggleArchive && onToggleArchive(cid, !(isClientArchived(c) || st.hidden)),
     style: {
       ...(isClientArchived(c) || st.hidden ? S.btnXS(C.okSoft, C.okInk) : {
@@ -174,7 +174,7 @@ function ClientView({
   }, /*#__PURE__*/React.createElement(Icon, {
     n: "archive",
     s: 15
-  }), isClientArchived(c) || st.hidden ? "שחזר מהארכיון" : "העבר לארכיון"), !delC ? /*#__PURE__*/React.createElement("button", {
+  }), isClientArchived(c) || st.hidden ? "שחזר מהארכיון" : "העבר לארכיון"), !isUnassignedClient(c) && (!delC ? /*#__PURE__*/React.createElement("button", {
     onClick: () => setDelC(true),
     style: {
       ...S.btnXS(C.card, C.meta),
@@ -228,7 +228,7 @@ function ClientView({
   }, /*#__PURE__*/React.createElement(Icon, {
     n: "x",
     s: 14
-  }), "לא")))), /*#__PURE__*/React.createElement("div", {
+  }), "לא"))))), /*#__PURE__*/React.createElement("div", {
     style: S.sumRow
   }, /*#__PURE__*/React.createElement(SumCard, {
     lbl: balanceSumLabel(st.balance, isSelfClient(c)),

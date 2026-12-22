@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { hasDebt, isSelfClient } from "../../lib/ev-money.mjs";
+import { hasDebt, isSelfClient, isUnassignedClient } from "../../lib/ev-money.mjs";
 
 // רגרסיה (15.12.2026): מסך החובות הציג "כל החובות שולמו" בעוד ₪348 היו פתוחים,
 // כי שלושת החייבים היו "בארכיון" — hideClientFromDashboard הסתיר לקוחות לפי
@@ -27,10 +27,11 @@ function loadArchivePolicy() {
   const block = syncSrc.slice(start, fnEnd + 3);
   const factory = new Function(
     "isSelfClient",
+    "isUnassignedClient",
     "hasDebt",
     block + "\nreturn { hideClientFromDashboard, isClientInactive, isClientArchived, ARCHIVE_INACTIVE_MS };"
   );
-  return factory(isSelfClient, hasDebt);
+  return factory(isSelfClient, isUnassignedClient, hasDebt);
 }
 
 const { hideClientFromDashboard } = loadArchivePolicy();

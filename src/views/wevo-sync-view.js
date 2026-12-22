@@ -160,7 +160,7 @@ function WevoSyncView({
       marginBottom: 16,
       lineHeight: 1.5
     }
-  }, "מתחבר לחשבון Wevo, מושך את היסטוריית הטעינות, וממזג ללא כפילויות. טעינות חדשות שלא משויכות נרשמות תחת ", /*#__PURE__*/React.createElement("b", null, "עדן (עצמי)"), " במחיר עלות."), /*#__PURE__*/React.createElement(FG, {
+  }, "מתחבר לחשבון Wevo, מושך את היסטוריית הטעינות, וממזג ללא כפילויות. טעינות חדשות שלא משויכות נרשמות תחת ", /*#__PURE__*/React.createElement("b", null, "לא משויך"), " במחיר עלות — לא תחת עדן."), /*#__PURE__*/React.createElement(FG, {
     lbl: "אימייל Wevo"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,

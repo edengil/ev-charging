@@ -67,7 +67,8 @@ function Dashboard({
     return Math.round((profitMTD - profitPrevMTD) / Math.abs(profitPrevMTD) * 100);
   })();
   // ── hero "החודש הזה": קוט״ש + הכנסות החודש, ו־4 שבועות אחרונים ──
-  const selfIdsHero = selfClientIds(clients);
+  // סט החרגה: עצמי + "לא משויך" — שורות־מראה אינן הכנסה/קוט״ש של לקוחות
+  const selfIdsHero = businessExcludedIds(clients);
   const moSess = sessions.filter(s => {
     const d = new Date(s.date);
     return isNeighborSession(s, selfIdsHero) && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();

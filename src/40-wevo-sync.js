@@ -486,17 +486,30 @@ function selfClientIds(clients) {
   return new Set((clients || []).filter(isSelfClient).map(c => c.id));
 }
 
-/** טעינות לקוחות בלבד — בלי עדן/עצמי (לממוצעים והשוואת רווח עסקי) */
+/**
+ * סט החרגה לאגרגציות "לקוחות בלבד": עצמי + "לא משויך". שורות־המראה של
+ * הדמה אינן הכנסה/הוצאה/רווח/חיסכון של לקוח — כל קריאת אגרגציה עסקית
+ * (stats, dashboard, report, profitMonthToDay) עוברת דרך הסט הזה.
+ */
+function businessExcludedIds(clients) {
+  const ids = selfClientIds(clients);
+  unassignedClientIds(clients).forEach(id => ids.add(id));
+  return ids;
+}
+
+/** טעינות לקוחות בלבד — בלי עדן/עצמי ובלי "לא משויך" (לממוצעים והשוואת רווח עסקי) */
 function isNeighborSession(s, selfIds) {
   if (!s) return false;
   if (s.selfPaid) return false;
+  // שורת־מראה של הדמה אינה טעינת לקוח — מוחרגת גם אם הקורא העביר selfIds בלבד
+  if (s.clientId === UNASSIGNED_CLIENT_ID) return false;
   if (selfIds && selfIds.has(s.clientId)) return false;
   return true;
 }
 
-/** רווח מצטבר מתחילת החודש עד יום D (כולל), ללא טעינות עצמי */
+/** רווח מצטבר מתחילת החודש עד יום D (כולל), ללא טעינות עצמי/לא־משויך */
 function profitMonthToDay(sessions, clients, y, m, day) {
-  const selfIds = selfClientIds(clients);
+  const selfIds = businessExcludedIds(clients);
   return (sessions || []).reduce((a, s) => {
     if (!isNeighborSession(s, selfIds)) return a;
     const d = new Date(s.date);
@@ -525,6 +538,24 @@ function billingForClient(calc, client, {
       premiumRatio: 0,
       isMixed: false,
       selfPaid: true
+    };
+  }
+  if (isUnassignedClient(client)) {
+    // "לא משויך": הקפאת סכומים כמו עצמי — עלות בפועל בלבד, בלי חישוב מחדש
+    // בתעריף לקוח/פרימיום ובלי תוספות; אבל לא selfPaid ולא תווית אשראי —
+    // זו לא טעינה של עדן, ואסור שתיספר ככזו בשום סיכום.
+    const cost = Math.round(Number(actualCost != null ? actualCost : calc.costToOwner) * 100) / 100;
+    const kwhRaw = Number(calc.kwhRaw) || 0;
+    return {
+      ...calc,
+      costToOwner: cost,
+      kwhInflated: kwhRaw,
+      amountBilled: cost,
+      profit: 0,
+      rate: kwhRaw > 0 ? Math.round(cost / kwhRaw * 1000) / 1000 : 0,
+      premiumRatio: 0,
+      isMixed: false,
+      selfPaid: false
     };
   }
   const adj = Number(adjust) || 0;
@@ -722,7 +753,10 @@ function isClientInactive(c, lastActivityMs, nowMs = Date.now()) {
  *  גם בארכיון ידני וגם אחרי 30 ימי חוסר פעילות. ההסתרה נגזרת מהיתרה בכל רינדור,
  *  לא נשמרת על הלקוח: כשהחוב נסגר, התנהגות הארכיון הקודמת חוזרת אוטומטית. */
 function hideClientFromDashboard(c, lastActivityMs, balance) {
-  if (!c || isSelfClient(c)) return false;
+  // שומר מפורש ל"לא משויך": הדמה לעולם לא מוסתר — לא דרך ארכיון ולא דרך
+  // חוסר פעילות (שורות־מראה ישנות הן המקרה השכיח אצלו). לא להסתמך על
+  // archived:false בלבד: עותק שיגיע ממיזוג/שחזור בלי השדה עדיין מוגן כאן.
+  if (!c || isSelfClient(c) || isUnassignedClient(c)) return false;
   if (hasDebt(balance)) return false; // חוב פתוח — לעולם לא מוסתר
   if (c.archived === true) return true;
   if (c.archived === false) return false; // שוחזר מהארכיון — נשאר גלוי
@@ -744,6 +778,32 @@ function mergeWevoTransactions(clients, sessions, transactions, openSess = []) {
     clientsOut.push(eden);
     edenCreated = true;
   }
+
+  // לקוח־הדמה "לא משויך" (UNASSIGNED_CLIENT_ID מה־lib): שורות־מראה של
+  // עסקאות לא־מזוהות משויכות אליו במקום לעדן. find-or-create לפי ה־id
+  // הקבוע בלבד (לעולם לא לפי שם), באותה תבנית כמו עדן — אבל בעצלות:
+  // הדמה נוצר רק כשנוספת שורת מראה ראשונה, כדי שסנכרון בלי מראות לא
+  // ישנה את רשימת הלקוחות.
+  let unassigned = null;
+  let unassignedCreated = false;
+  const ensureUnassigned = () => {
+    if (!unassigned) {
+      unassigned = clientsOut.find(c => c && c.id === "unassigned-wevo") || null;
+      if (!unassigned) {
+        unassigned = {
+          id: "unassigned-wevo",
+          name: "לא משויך",
+          phone: "",
+          notes: "טעינות Wevo שלא שויכו ללקוח",
+          unassigned: true,
+          archived: false
+        };
+        clientsOut.push(unassigned);
+        unassignedCreated = true;
+      }
+    }
+    return unassigned;
+  };
 
   const linked = new Set();
   const wevoIds = new Set();
@@ -803,7 +863,7 @@ function mergeWevoTransactions(clients, sessions, transactions, openSess = []) {
     const rowCalc = calcSession(rowKwh, rowStart, rowEnd);
     newSessions.push({
       id: uid(),
-      clientId: eden.id,
+      clientId: ensureUnassigned().id,
       date: rowStart,
       kwhRaw: rowKwh,
       kwhInflated: rowCalc.kwhInflated,
@@ -985,6 +1045,7 @@ function mergeWevoTransactions(clients, sessions, transactions, openSess = []) {
     closedOpen: closedOpenIds.size,
     pendingApprove,
     edenCreated,
+    unassignedCreated,
     fetched: (transactions || []).length
   };
 }

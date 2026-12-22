@@ -469,7 +469,9 @@ function App() {
   }, [ready]);
   const saveSession = s => {
     const cl = clients.find(x => x.id === s.clientId);
-    const fixed = isSelfClient(cl) ? billingForClient(s, cl, {
+    // עצמי ו"לא משויך" — הקפאת סכומים על עלות בפועל (billingForClient מפצל
+    // ביניהם: לדמה אין selfPaid ואין תווית אשראי).
+    const fixed = isSelfClient(cl) || isUnassignedClient(cl) ? billingForClient(s, cl, {
       actualCost: s.costToOwner
     }) || s : s;
     // חותמת עריכה (כמו בלקוחות): בלי updatedAt המיזוג מקומי↔ענן מדרג לפי
@@ -523,6 +525,12 @@ function App() {
       toast$("לא ניתן לשמור לקוח בלי שם", "err");
       return false;
     }
+    // חסימה קשיחה: "לא משויך" נוצר רק בסנכרון Wevo — לא ידנית, ולא עם
+    // ה־id הקבוע שלו (כפילות ב־id הייתה שוברת את ה־find-or-create).
+    if (isUnassignedClient(c)) {
+      toast$("«לא משויך» נוצר אוטומטית בסנכרון Wevo — לא ניתן ליצור אותו ידנית", "err");
+      return false;
+    }
     const row = {
       ...c,
       name,
@@ -543,6 +551,12 @@ function App() {
     const name = data && data.name != null ? String(data.name).trim() : null;
     if (name === "") {
       toast$("לא ניתן לשמור לקוח בלי שם", "err");
+      return false;
+    }
+    // חסימה קשיחה: את "לא משויך" לא עורכים — שינוי שם (למשל ל"עדן (עצמי)")
+    // היה הופך אותו לעצמי דרך isSelfClient מבוסס־השם ומזהם את סיכומי עדן.
+    if (isUnassignedClient(clients.find(c => c.id === id))) {
+      toast$("אי אפשר לערוך את «לא משויך» — הוא מנוהל אוטומטית בסנכרון Wevo", "err");
       return false;
     }
     const n = clients.map(c => c.id === id ? {
@@ -737,7 +751,7 @@ function App() {
         updatedAt: new Date().toISOString()
       };
       const cl = clients.find(x => x.id === merged.clientId);
-      return isSelfClient(cl) ? billingForClient(merged, cl, {
+      return isSelfClient(cl) || isUnassignedClient(cl) ? billingForClient(merged, cl, {
         actualCost: merged.costToOwner
       }) || merged : merged;
     });
@@ -746,6 +760,12 @@ function App() {
     toast$("טעינה עודכנה");
   };
   const delClient = id => {
+    // חסימה קשיחה: את "לא משויך" לא מוחקים — מחיקה הייתה מוחקת גם את כל
+    // שורות־המראה שלו, והסנכרון הבא היה יוצר אותו מחדש בכל מקרה.
+    if (isUnassignedClient(clients.find(c => c.id === id))) {
+      toast$("אי אפשר למחוק את «לא משויך» — הוא נוצר אוטומטית בסנכרון Wevo", "err");
+      return;
+    }
     const nc = clients.filter(c => c.id !== id),
       ns = sessions.filter(s => s.clientId !== id),
       np = payments.filter(p => p.clientId !== id);
@@ -877,6 +897,11 @@ function App() {
     });
   }, [clients, sessions, payments, openSess]);
   const setClientArchived = (id, archived) => {
+    // חסימה קשיחה: "לא משויך" לעולם לא נכנס לארכיון (וגם לא "משוחזר" ממנו)
+    if (isUnassignedClient(clients.find(c => c.id === id))) {
+      toast$("אי אפשר לארכב את «לא משויך»", "err");
+      return;
+    }
     const n = clients.map(c => c.id === id ? {
       ...c,
       archived: !!archived

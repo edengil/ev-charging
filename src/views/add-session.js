@@ -94,7 +94,7 @@ function AddSession({
     "data-testid": "session-client"
   }, /*#__PURE__*/React.createElement("option", {
     value: ""
-  }, "בחר לקוח\u2026"), clients.map(c => /*#__PURE__*/React.createElement("option", {
+  }, "בחר לקוח\u2026"), clients.filter(c => !isUnassignedClient(c)).map(c => /*#__PURE__*/React.createElement("option", {
     key: c.id,
     value: c.id
   }, c.name)))), mode === "quick" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(FG, {

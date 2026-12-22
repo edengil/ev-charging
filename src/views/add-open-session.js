@@ -47,7 +47,7 @@ function AddOpenSession({
     onChange: e => setCid(e.target.value)
   }, /*#__PURE__*/React.createElement("option", {
     value: ""
-  }, "בחר לקוח\u2026"), clients.map(c => /*#__PURE__*/React.createElement("option", {
+  }, "בחר לקוח\u2026"), clients.filter(c => !isUnassignedClient(c)).map(c => /*#__PURE__*/React.createElement("option", {
     key: c.id,
     value: c.id
   }, c.name)))), /*#__PURE__*/React.createElement(FG, {
