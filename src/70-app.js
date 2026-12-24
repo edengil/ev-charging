@@ -860,42 +860,7 @@ function App() {
       toast$("שגיאה בייבוא: " + e.message, "err");
     }
   };
-  const stats = useMemo(() => {
-    const now = new Date(),
-      mo = now.getMonth(),
-      yr = now.getFullYear();
-    return clients.map(c => {
-      const ss = sessions.filter(s => s.clientId === c.id && s.source !== "wevo-sync");
-      const balance = clientBalance(c, sessions, payments);
-      const monthSs = ss.filter(s => {
-        const d = new Date(s.date);
-        return d.getMonth() === mo && d.getFullYear() === yr;
-      });
-      const monthP = monthSs.reduce((a, s) => a + (Number(s.profit) || 0), 0);
-      const monthCost = monthSs.reduce((a, s) => a + (Number(s.costToOwner) || 0), 0);
-      const totalP = ss.reduce((a, s) => a + (Number(s.profit) || 0), 0);
-      const totalCost = ss.reduce((a, s) => a + (Number(s.costToOwner) || 0), 0);
-      const last = [...ss].sort((a, b) => new Date(b.date) - new Date(a.date))[0];
-      const lastActivityMs = clientLastActivityMs(c.id, sessions, openSess);
-      const archived = isClientArchived(c);
-      const inactive = isClientInactive(c, lastActivityMs);
-      return {
-        ...c,
-        balance,
-        monthP,
-        monthCost,
-        totalP,
-        totalCost,
-        count: ss.length,
-        last,
-        lastActivityMs,
-        archived,
-        inactive,
-        hidden: hideClientFromDashboard(c, lastActivityMs, balance),
-        isSelf: isSelfClient(c)
-      };
-    });
-  }, [clients, sessions, payments, openSess]);
+  const stats = useMemo(() => deriveClientStats(clients, sessions, payments, openSess, new Date()), [clients, sessions, payments, openSess]);
   const setClientArchived = (id, archived) => {
     // חסימה קשיחה: "לא משויך" לעולם לא נכנס לארכיון (וגם לא "משוחזר" ממנו)
     if (isUnassignedClient(clients.find(c => c.id === id))) {

@@ -90,8 +90,8 @@ describe("חוב פתוח לעולם לא נכנס לארכיון — hideClient
     assert.equal(hideClientFromDashboard(client, activeAgo), false);
   });
 
-  it("חיווט: בונה ה־stats ב־70-app מעביר את היתרה לפונקציית ההסתרה", () => {
-    const app = readFileSync(join(root, "src/70-app.js"), "utf8");
+  it("חיווט: בונה ה־stats (deriveClientStats ב־69-app-stats) מעביר את היתרה לפונקציית ההסתרה", () => {
+    const app = readFileSync(join(root, "src/69-app-stats.js"), "utf8");
     assert.match(app, /hidden:\s*hideClientFromDashboard\(c, lastActivityMs, balance\)/);
   });
 });
