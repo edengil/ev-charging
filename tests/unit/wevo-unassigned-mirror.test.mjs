@@ -106,13 +106,13 @@ const uid = () => `test-uid-${++uidCounter}`;
 const calcSession = cutFunction("src/10-pricing.js", "function calcSession(", { getConfig, calcSessionWithConfig }, "calcSession");
 const pickMaxBillWindow = cutFunction("src/30-utils.js", "function pickMaxBillWindow", { getConfig, pickMaxBillWindowWithConfig }, "pickMaxBillWindow");
 const toLocalDT = cutFunction("src/30-utils.js", "function toLocalDT", {}, "toLocalDT");
-const findEdenClient = cutFunction("src/40-wevo-sync.js", "function findEdenClient", { isSelfClient }, "findEdenClient");
-const billingForClient = cutFunction("src/40-wevo-sync.js", "function billingForClient", { isSelfClient, isUnassignedClient }, "billingForClient");
+const findEdenClient = cutFunction("src/41-client-domain.js", "function findEdenClient", { isSelfClient }, "findEdenClient");
+const billingForClient = cutFunction("src/41-client-domain.js", "function billingForClient", { isSelfClient, isUnassignedClient }, "billingForClient");
 const txnIdFromNotes = cutFunction("src/40-wevo-sync.js", "function txnIdFromNotes", {}, "txnIdFromNotes");
-const selfClientIds = cutFunction("src/40-wevo-sync.js", "function selfClientIds", { isSelfClient }, "selfClientIds");
-const ARCHIVE_INACTIVE_MS = cutConstNumber("src/40-wevo-sync.js", "const ARCHIVE_INACTIVE_MS");
-const isClientInactive = cutFunction("src/40-wevo-sync.js", "function isClientInactive", { isSelfClient, ARCHIVE_INACTIVE_MS }, "isClientInactive");
-const hideClientFromDashboard = cutFunction("src/40-wevo-sync.js", "function hideClientFromDashboard", { isSelfClient, isUnassignedClient, hasDebt, isClientInactive }, "hideClientFromDashboard");
+const selfClientIds = cutFunction("src/41-client-domain.js", "function selfClientIds", { isSelfClient }, "selfClientIds");
+const ARCHIVE_INACTIVE_MS = cutConstNumber("src/41-client-domain.js", "const ARCHIVE_INACTIVE_MS");
+const isClientInactive = cutFunction("src/41-client-domain.js", "function isClientInactive", { isSelfClient, ARCHIVE_INACTIVE_MS }, "isClientInactive");
+const hideClientFromDashboard = cutFunction("src/41-client-domain.js", "function hideClientFromDashboard", { isSelfClient, isUnassignedClient, hasDebt, isClientInactive }, "hideClientFromDashboard");
 const mergeWevoTransactions = cutFunction("src/40-wevo-sync.js", "function mergeWevoTransactions",
   {
     findEdenClient, uid, chargeTxnId, SAME_CHARGE_WINDOW_MS, txnIdFromNotes,

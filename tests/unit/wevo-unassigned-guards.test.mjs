@@ -56,10 +56,10 @@ function cutFunction(file, marker, deps, returnName) {
   return new Function(...names, `${src.slice(start, end)}\nreturn ${returnName};`)(...names.map(n => deps[n]));
 }
 
-const billingForClient = cutFunction("src/40-wevo-sync.js", "function billingForClient", { isSelfClient, isUnassignedClient }, "billingForClient");
-const isNeighborSession = cutFunction("src/40-wevo-sync.js", "function isNeighborSession", { UNASSIGNED_CLIENT_ID }, "isNeighborSession");
-const selfClientIds = cutFunction("src/40-wevo-sync.js", "function selfClientIds", { isSelfClient }, "selfClientIds");
-const businessExcludedIds = cutFunction("src/40-wevo-sync.js", "function businessExcludedIds", { selfClientIds, unassignedClientIds }, "businessExcludedIds");
+const billingForClient = cutFunction("src/41-client-domain.js", "function billingForClient", { isSelfClient, isUnassignedClient }, "billingForClient");
+const isNeighborSession = cutFunction("src/41-client-domain.js", "function isNeighborSession", { UNASSIGNED_CLIENT_ID }, "isNeighborSession");
+const selfClientIds = cutFunction("src/41-client-domain.js", "function selfClientIds", { isSelfClient }, "selfClientIds");
+const businessExcludedIds = cutFunction("src/41-client-domain.js", "function businessExcludedIds", { selfClientIds, unassignedClientIds }, "businessExcludedIds");
 
 const EDEN = { id: "eden-self", name: "עדן (עצמי) 🔒", self: true };
 const NEIGHBOR = { id: "n1", name: "שכן" };

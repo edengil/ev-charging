@@ -116,10 +116,10 @@ const calcSession = cutFunction("src/10-pricing.js", "function calcSession(", { 
 const pickMaxBillWindow = cutFunction("src/30-utils.js", "function pickMaxBillWindow", { getConfig, pickMaxBillWindowWithConfig }, "pickMaxBillWindow");
 const toLocalDT = cutFunction("src/30-utils.js", "function toLocalDT", {}, "toLocalDT");
 const minsBetweenLocal = cutFunction("src/30-utils.js", "function minsBetweenLocal", {}, "minsBetweenLocal");
-const findEdenClient = cutFunction("src/40-wevo-sync.js", "function findEdenClient", { isSelfClient }, "findEdenClient");
-const billingForClient = cutFunction("src/40-wevo-sync.js", "function billingForClient", { isSelfClient, isUnassignedClient }, "billingForClient");
+const findEdenClient = cutFunction("src/41-client-domain.js", "function findEdenClient", { isSelfClient }, "findEdenClient");
+const billingForClient = cutFunction("src/41-client-domain.js", "function billingForClient", { isSelfClient, isUnassignedClient }, "billingForClient");
 const txnIdFromNotes = cutFunction("src/40-wevo-sync.js", "function txnIdFromNotes", {}, "txnIdFromNotes");
-const repairSelfSessions = cutFunction("src/40-wevo-sync.js", "function repairSelfSessions", { isSelfClient }, "repairSelfSessions");
+const repairSelfSessions = cutFunction("src/41-client-domain.js", "function repairSelfSessions", { isSelfClient }, "repairSelfSessions");
 const txToEndFields = cutFunction("src/40-wevo-sync.js", "function txToEndFields",
   { resolveChargeTimeline, pickMaxBillWindow, toLocalDT, minsBetweenLocal }, "txToEndFields");
 const mergeWevoTransactions = cutFunction("src/40-wevo-sync.js", "function mergeWevoTransactions",

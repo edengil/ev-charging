@@ -6,6 +6,7 @@
     "src/20-storage.js",
     "src/30-utils.js",
     "src/40-wevo-sync.js",
+    "src/41-client-domain.js",
     "src/50-ocr.js",
     "src/60-styles.js",
     "src/69-app-stats.js",

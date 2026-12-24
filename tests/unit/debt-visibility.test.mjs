@@ -12,11 +12,11 @@ import { hasDebt, isSelfClient, isUnassignedClient } from "../../lib/ev-money.mj
 // ההסתרה נגזרת מהיתרה בכל רינדור (לא נשמרת על רשומת הלקוח), ולכן כשהחוב
 // נסגר התנהגות הארכיון הקודמת חוזרת אוטומטית.
 //
-// hideClientFromDashboard חיה ב־src/40-wevo-sync.js (סקופ באנדל, לא מודול) —
+// hideClientFromDashboard חיה ב־src/41-client-domain.js (סקופ באנדל, לא מודול) —
 // נטענת כאן בחילוץ מהמקור, אותו דפוס כמו wevo-watch.test.mjs, עם
 // isSelfClient/hasDebt האמיתיים מה־lib (אותם ערכים שה־inject חושף בבאנדל).
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
-const syncSrc = readFileSync(join(root, "src/40-wevo-sync.js"), "utf8");
+const syncSrc = readFileSync(join(root, "src/41-client-domain.js"), "utf8");
 
 function loadArchivePolicy() {
   const start = syncSrc.indexOf("const ARCHIVE_INACTIVE_MS");
