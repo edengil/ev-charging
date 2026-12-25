@@ -187,7 +187,7 @@ function WevoStatusSection({
   }, "בחלון תעריף"), st.inWindow === false && /*#__PURE__*/React.createElement("span", {
     style: S.pill("#fff7ed", "#c2410c")
   }, "מחוץ לחלון"), st.offPeakStartTime != null && st.offPeakEndTime != null && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#f8fafc", "#64748b")
+    style: S.pill("#f8fafc", C.meta)
   }, "Off-peak ", secsToHm(st.offPeakStartTime), "–", secsToHm(st.offPeakEndTime)), st.delayCharge && /*#__PURE__*/React.createElement("span", {
     style: S.pill(C.warnSoft, C.warnInk)
   }, st.delayCharge ? powerKw < 0.2 && (phase === "suspended" || phase === "preparing" || phase === "finishing") ? "מושהה כרגע" : "תזמון Wevo" : null), st.manageCharge && /*#__PURE__*/React.createElement("span", {

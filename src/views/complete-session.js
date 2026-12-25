@@ -526,7 +526,7 @@ function CompleteSession({
     }, /*#__PURE__*/React.createElement("span", {
       style: { fontWeight: 700, color: C.ink }
     }, a.label), /*#__PURE__*/React.createElement("span", {
-      style: { display: "block", fontSize: 13, color: "#64748b" }
+      style: { display: "block", fontSize: 13, color: C.meta }
     }, a.range, " · ", formatDurMins(a.mins))), isMax && /*#__PURE__*/React.createElement("span", {
       style: {
         fontSize: 13,

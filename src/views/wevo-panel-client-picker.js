@@ -47,7 +47,7 @@ function ClientPicker({
   }, c.name, c.monthChargeCount > 0 ? ` · ${c.monthChargeCount} החודש` : "", isSelfClient(c) ? " (עצמי · ידני)" : ""))), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#64748b",
+      color: C.meta,
       marginTop: 8,
       lineHeight: 1.4
     }

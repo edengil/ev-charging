@@ -106,7 +106,7 @@ function BottomNav({ view, go }) {
         flexDirection: "column",
         alignItems: "center",
         gap: 2,
-        color: active ? C.primaryStrong : "#64748b",
+        color: active ? C.primaryStrong : C.meta,
         fontFamily: "'Heebo', sans-serif",
         fontSize: 13,
         fontWeight: active ? 800 : 600

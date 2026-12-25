@@ -498,7 +498,7 @@ function Dashboard({
       borderRadius: 10,
       padding: "10px",
       fontSize: 13,
-      color: "#64748b",
+      color: C.meta,
       cursor: "pointer",
       fontWeight: 600,
       minHeight: 44,
@@ -572,7 +572,7 @@ function ArchiveView({
   };
   const uncatDescStyle = {
     fontSize: 13,
-    color: "#64748b",
+    color: C.meta,
     lineHeight: 1.45,
     marginBottom: 10
   };
@@ -599,7 +599,7 @@ function ArchiveView({
   }, /*#__PURE__*/React.createElement(Icon, { n: "archive", s: 20 }), "ארכיון לקוחות"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#64748b",
+      color: C.meta,
       lineHeight: 1.45
     }
   }, "לקוחות שלא טענו מעל חודש מוסתרים אוטומטית מהדשבורד. אפשר גם להעביר ידנית ולהחזיר בכל רגע.")), list.length === 0 ? /*#__PURE__*/React.createElement(EmptyState, {

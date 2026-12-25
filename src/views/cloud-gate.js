@@ -49,7 +49,7 @@ function CloudGate({
   }, isSetup ? "הגדרת גיבוי ענן" : "שחזור נתונים"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#64748b",
+      color: C.meta,
       lineHeight: 1.5,
       marginBottom: 14
     }

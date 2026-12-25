@@ -110,7 +110,7 @@ function LiveMoneyBox({
     style: {
       marginTop: 8,
       fontSize: 13,
-      color: "#64748b",
+      color: C.meta,
       lineHeight: 1.45,
       display: "grid",
       gap: 2
@@ -200,7 +200,7 @@ function WatchBanner({
   }, "שלח התראת מבחן"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#64748b",
+      color: C.meta,
       lineHeight: 1.4,
       flex: "1 1 200px"
     }

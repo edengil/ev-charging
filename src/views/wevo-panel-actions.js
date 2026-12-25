@@ -96,7 +96,7 @@ function WevoActionRow({
       padding: "11px 12px",
       fontWeight: 700,
       fontSize: 13,
-      color: "#64748b",
+      color: C.meta,
       textAlign: "center"
     },
     "data-testid": "wevo-auth-awaiting-click"

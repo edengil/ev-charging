@@ -594,7 +594,7 @@ describe("המתנת־לחיצה (wevo-auth-awaiting-click) — כוונה כב�
     assert.equal(textOf(d), "ממתין ללחיצה על כפתור אישור למעלה");
     assert.equal(d.props.style.background, "#f8fafc");
     assert.equal(d.props.style.border, "1.5px dashed #cbd5e1");
-    assert.equal(d.props.style.color, "#64748b");
+    assert.equal(d.props.style.color, "#62738b"); // C.meta — הומר מ־#64748b בגל סיבוב־2 U4
     assert.equal(byTestId(tree, "wevo-authorize-manual"), null);
   });
 
