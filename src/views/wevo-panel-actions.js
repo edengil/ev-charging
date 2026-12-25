@@ -112,7 +112,7 @@ function WevoActionRow({
     onClick: onAssignOpen
   }, linkedOpen ? "עדכן שיוך" : "פתח טעינה פתוחה"), lastAt && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       color: C.meta,
       alignSelf: "center",
       width: "100%"

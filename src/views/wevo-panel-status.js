@@ -98,7 +98,7 @@ function WevoStatusSection({
     }
   }, err), hint && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: 600,
       color: waitingAuth ? "#92400e" : chargingNow ? "#065f46" : "#475569",
       background: waitingAuth ? "#fef3c7" : chargingNow ? "#d1fae5" : "#f1f5f9",
@@ -225,7 +225,7 @@ function WevoStatusSection({
   }), st.transactionId && /*#__PURE__*/React.createElement("div", {
     style: {
       color: C.meta,
-      fontSize: 11
+      fontSize: 13
     }
   }, "txn#", st.transactionId)) : /*#__PURE__*/React.createElement("div", {
     style: {

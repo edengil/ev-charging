@@ -128,7 +128,7 @@ function StatsView({
       h("div", { style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 12 } },
         h(Icon, { n: "chart", s: 20 }),
         h("span", { style: { fontWeight: 800, fontSize: 15 } }, MONTHS[selMo], " ", selYr),
-        h("span", { style: { fontSize: 11, color: "rgba(255,255,255,.88)" } }, "· לקוחות בלבד")),
+        h("span", { style: { fontSize: 13, color: "rgba(255,255,255,.88)" } }, "· לקוחות בלבד")),
       h("div", { style: { display: "flex", gap: 22 } },
         h("div", null,
           h("div", { style: { ...S.heroNum, fontSize: 20 } }, ils(cur.income)),
@@ -141,7 +141,7 @@ function StatsView({
           h("div", { style: S.heroLabel }, "רווח"),
           profitDelta !== null && h("div", {
             style: {
-              display: "inline-flex", alignItems: "center", gap: 3, fontSize: 11,
+              display: "inline-flex", alignItems: "center", gap: 3, fontSize: 13,
               marginTop: 5, color: "rgba(255,255,255,.95)",
               background: "rgba(255,255,255,.18)", borderRadius: 999, padding: "2px 8px"
             }
@@ -155,15 +155,15 @@ function StatsView({
         paceDelta != null && h("span", { style: { display: "inline-flex", alignItems: "center", gap: 2, marginRight: 6 } },
           h(Icon, { n: "chevD", s: 12, style: { transform: paceDelta >= 0 ? "rotate(180deg)" : "none" } }),
           Math.abs(paceDelta), "%"))),
-    h("div", { style: { fontSize: 11, color: C.meta, marginBottom: 14 } },
+    h("div", { style: { fontSize: 13, color: C.meta, marginBottom: 14 } },
       profitPrevMTD === 0 && profitMTD === 0
         ? "אין נתונים להשוואה"
         : `חודש שעבר עד יום ${paceDay}: ${ilsFull(profitPrevMTD)}`),
     h("div", { style: S.statBox },
       h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "טעינות לקוחות"), h("span", { style: { fontWeight: 700 } },
         cur.count,
-        cur.selfCount > 0 ? h("span", { style: { color: C.meta, fontSize: 11, fontWeight: 500, marginRight: 6 } }, "+ ", cur.selfCount, " עצמי") : null,
-        cur.unassignedCount > 0 ? h("span", { style: { color: C.meta, fontSize: 11, fontWeight: 500, marginRight: 6 } }, "+ ", cur.unassignedCount, " לא משויך") : null
+        cur.selfCount > 0 ? h("span", { style: { color: C.meta, fontSize: 13, fontWeight: 500, marginRight: 6 } }, "+ ", cur.selfCount, " עצמי") : null,
+        cur.unassignedCount > 0 ? h("span", { style: { color: C.meta, fontSize: 13, fontWeight: 500, marginRight: 6 } }, "+ ", cur.unassignedCount, " לא משויך") : null
       )),
       h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "סה״כ קוט״ש (לקוחות)"), h("span", { style: { fontWeight: 700 } }, cur.kwh)),
       cur.count > 0 && h(React.Fragment, null,
@@ -177,18 +177,18 @@ function StatsView({
         "data-testid": "stats-shift-saving",
         style: { fontSize: 12, color: C.meta, marginBottom: 6 }
       }, "חיסכון אפשרי בהסטה לשעות זולות: כ־", ils(shift.total),
-        h("span", { style: { fontSize: 11 } }, " (תוספת פרימיום ששולמה החודש; פרימיום ", bwLbl, " · הערכה לפי התעריפים הנוכחיים)")),
+        h("span", { style: { fontSize: 13 } }, " (תוספת פרימיום ששולמה החודש; פרימיום ", bwLbl, " · הערכה לפי התעריפים הנוכחיים)")),
       byClient.map(c => h("div", { key: c.id, style: S.pRow },
         h("span", { style: { fontSize: 13, color: c.isSelf ? C.primary : undefined } },
           c.name, c.isSelf ? " · עצמי" : "", " ",
-          h("span", { style: { color: C.meta, fontSize: 11 } }, "(", c.count, ")")
+          h("span", { style: { color: C.meta, fontSize: 13 } }, "(", c.count, ")")
         ),
         h("span", { style: { fontSize: 13 } },
           h("span", { style: { fontWeight: 700, color: c.isSelf ? C.primary : C.primaryStrong } },
             c.isSelf ? `${ilsFull(c.billed)} עלות` : ils(c.billed)
           ),
-          !c.isSelf && h("span", { style: { color: C.ok, fontSize: 11, marginRight: 6 } }, "רווח ", ilsFull(c.profit)),
-          !c.isSelf && shiftByClient[c.id] && h("span", { style: { color: C.ok, fontSize: 11, marginRight: 6 } }, "חיסכון בהסטה ≈ ", ilsFull(shiftByClient[c.id].saving))
+          !c.isSelf && h("span", { style: { color: C.ok, fontSize: 13, marginRight: 6 } }, "רווח ", ilsFull(c.profit)),
+          !c.isSelf && shiftByClient[c.id] && h("span", { style: { color: C.ok, fontSize: 13, marginRight: 6 } }, "חיסכון בהסטה ≈ ", ilsFull(shiftByClient[c.id].saving))
         )
       ))
     ),
@@ -200,7 +200,7 @@ function StatsView({
       },
         h("span", {
           style: {
-            width: 64, fontSize: 11,
+            width: 64, fontSize: 13,
             color: gm.y === selYr && gm.m === selMo ? C.primaryStrong : C.meta,
             fontWeight: gm.y === selYr && gm.m === selMo ? 700 : 400
           }
@@ -215,7 +215,7 @@ function StatsView({
             }
           })
         ),
-        h("span", { style: { width: 72, fontSize: 11, fontWeight: 700, textAlign: "left", color: C.body } }, ilsFull(gm.profit))
+        h("span", { style: { width: 72, fontSize: 13, fontWeight: 700, textAlign: "left", color: C.body } }, ilsFull(gm.profit))
       ))
     ),
     h("div", { style: { ...S.statBox, borderTop: "3px solid " + C.primaryStrong } },

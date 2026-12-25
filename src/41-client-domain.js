@@ -201,7 +201,7 @@ function balanceColor(balance, isSelf) {
 function balanceBadgeStyle(balance, isSelf) {
   if (isSelf) {
     return {
-      fontSize: 11,
+      fontSize: 13,
       fontWeight: 700,
       borderRadius: 8,
       padding: "3px 8px",
@@ -211,7 +211,7 @@ function balanceBadgeStyle(balance, isSelf) {
   }
   if (hasCredit(balance)) {
     return {
-      fontSize: 11,
+      fontSize: 13,
       fontWeight: 700,
       borderRadius: 8,
       padding: "3px 8px",

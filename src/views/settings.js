@@ -138,7 +138,7 @@ function SettingsView({
     placeholder: "1.21"
   })), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       color: C.meta,
       marginTop: -8,
       marginBottom: 14
@@ -239,7 +239,7 @@ function SettingsView({
     }
   }, liveErr), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11.5,
+      fontSize: 13,
       color: C.meta,
       marginTop: live ? 4 : 0
     }
@@ -267,7 +267,7 @@ function SettingsView({
     onClick: onCancel
   }, "ביטול")), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       color: C.meta,
       marginTop: 10,
       textAlign: "center"

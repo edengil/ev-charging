@@ -170,7 +170,7 @@ function WevoLogoMark() {
   }, "wevo"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: "'Heebo', sans-serif",
-      fontSize: 11,
+      fontSize: 13,
       fontWeight: 400,
       color: "#222",
       marginTop: 1,
@@ -475,7 +475,7 @@ function WevoHistoryView({
     }
   }, navIcon(type, active)), h("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       fontWeight: active ? 700 : 500
     }
   }, label));
@@ -751,7 +751,7 @@ function WevoHistoryView({
       display: "flex",
       flexDirection: "column",
       justifyContent: "space-between",
-      fontSize: 11,
+      fontSize: 13,
       color: "#B0B0B5",
       width: 28,
       textAlign: "right",
@@ -821,7 +821,7 @@ function WevoHistoryView({
       justifyContent: "space-between",
       marginLeft: 32,
       marginTop: 6,
-      fontSize: 11,
+      fontSize: 13,
       color: "#B0B0B5",
       direction: "ltr",
       paddingRight: 2

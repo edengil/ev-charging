@@ -7,7 +7,7 @@
  * עקרונות (שדרוג עיצוב 30.09.2026):
  * - צבע ראשי אחד: ציאן (משפחת #0ea5c6) — זהה למותג/כותרת/תפריט.
  * - ניגודיות WCAG AA (4.5:1) לטקסט: primaryStrong/warn/err כהים על לבן.
- * - סקאלת טיפוגרפיה: 11/12/13/14/16/18/22. מטא מינימום 11px.
+ * - סקאלת טיפוגרפיה: 13/14/16/18/22. מטא מינימום 13px, גוף 16px/1.7 (גל טיפוגרפיה 25.12.2026).
  * - רדיוסים: 8 (קלט/צ׳יפ) / 12 (כרטיס) / 16 (טופס) / 22 (צף) / 999 (pill).
  * - מטרות מגע מינימום 44px לכפתורים.
  * - מספרים: fontVariantNumeric tabular-nums (S.num).
@@ -72,6 +72,8 @@ const S = {
   app: {
     minHeight: "100vh",
     background: C.bg,
+    fontSize: 16,
+    lineHeight: 1.7,
     fontFamily: "'Heebo', 'Noto Sans Hebrew', Arial, sans-serif",
     direction: "rtl",
     maxWidth: 500,
@@ -141,7 +143,7 @@ const S = {
     letterSpacing: -0.5
   },
   sumLbl: {
-    fontSize: 12,
+    fontSize: 13,
     color: C.meta,
     marginTop: 2
   },
@@ -239,12 +241,12 @@ const S = {
     fontSize: 15
   },
   cMeta: {
-    fontSize: 12,
+    fontSize: 13,
     color: C.meta
   },
   balBadge(d) {
     return {
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: 700,
       borderRadius: 8,
       padding: "4px 10px",
@@ -263,7 +265,7 @@ const S = {
   },
   mLbl: {
     display: "block",
-    fontSize: 11,
+    fontSize: 13,
     color: C.meta,
     marginBottom: 1
   },
@@ -284,7 +286,7 @@ const S = {
     margin: 0
   },
   cPhone: {
-    fontSize: 12,
+    fontSize: 13,
     color: C.meta
   },
   tabs: {
@@ -326,11 +328,11 @@ const S = {
     color: C.body
   },
   rMeta: {
-    fontSize: 12,
+    fontSize: 13,
     color: C.meta
   },
   rCost: {
-    fontSize: 11,
+    fontSize: 13,
     color: C.meta,
     marginTop: 2
   },
@@ -339,13 +341,13 @@ const S = {
     fontWeight: 800
   },
   rPft: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: 600,
     color: C.ok
   },
   rbadge(c) {
     return {
-      fontSize: 11,
+      fontSize: 13,
       fontWeight: 700,
       padding: "3px 8px",
       borderRadius: 8,
@@ -354,7 +356,7 @@ const S = {
     };
   },
   mBadge: {
-    fontSize: 11,
+    fontSize: 13,
     background: "#f3f4f6",
     color: "#475569",
     padding: "3px 8px",
@@ -384,7 +386,7 @@ const S = {
   },
   lbl: {
     display: "block",
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: 600,
     color: C.body,
     marginBottom: 5
@@ -415,7 +417,7 @@ const S = {
   },
   errMsg: {
     color: C.err,
-    fontSize: 12,
+    fontSize: 13,
     marginTop: 6
   },
   prev: {
@@ -508,7 +510,7 @@ const S = {
   repRow: {
     display: "flex",
     justifyContent: "space-between",
-    fontSize: 12,
+    fontSize: 13,
     padding: "6px 0",
     borderBottom: "1px solid #f3f4f6"
   },
@@ -552,7 +554,7 @@ const S = {
       display: "inline-flex",
       alignItems: "center",
       gap: 5,
-      fontSize: 11,
+      fontSize: 13,
       fontWeight: 700,
       padding: "5px 11px",
       borderRadius: 999,
@@ -616,7 +618,7 @@ const S = {
       border: "none",
       borderRadius: 999,
       padding: "8px 12px",
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: 700,
       display: "inline-flex",
       alignItems: "center",

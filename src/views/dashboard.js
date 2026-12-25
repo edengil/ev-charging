@@ -235,7 +235,7 @@ function Dashboard({
     }
   })), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       color: C.meta
     }
   }, "חוב פתוח כולל (כל החודשים): ", ils(totBal))), /*#__PURE__*/React.createElement("div", {
@@ -263,7 +263,7 @@ function Dashboard({
     }
   }, paceDelta >= 0 ? "▲" : "▼", Math.abs(paceDelta), "%") : null), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       color: C.meta,
       marginTop: 4
     }
@@ -304,7 +304,7 @@ function Dashboard({
       borderRadius: 999,
       background: C.err,
       color: "#fff",
-      fontSize: 11,
+      fontSize: 13,
       fontWeight: 800,
       display: "flex",
       alignItems: "center",
@@ -532,7 +532,7 @@ function Dashboard({
     }
   }, "Eden Gil"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       color: C.meta,
       fontWeight: 500
     }
@@ -781,7 +781,7 @@ function WevoMiniLog() {
   }, "יומן מטען Wevo"), log.map((row, i) => /*#__PURE__*/React.createElement("div", {
     key: `${row.at}-${i}`,
     style: {
-      fontSize: 11,
+      fontSize: 13,
       color: row.ok ? "#57534e" : "#b91c1c",
       padding: "3px 0",
       borderBottom: i < log.length - 1 ? "1px solid #ffedd5" : "none",

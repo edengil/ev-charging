@@ -141,7 +141,7 @@ function ClientView({
       }
     }, kv[1]), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 11,
+        fontSize: 13,
         color: "rgba(255,255,255,.78)",
         marginTop: 1
       }
@@ -368,7 +368,7 @@ function ClientView({
       }
     }, selfClient && e.kind === "session" ? ilsFull(e.showAmount) : `${e.delta > 0 ? "+" : e.delta < 0 ? "−" : ""}${ils(Math.abs(e.showAmount))}`), !selfClient && /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 11,
+        fontSize: 13,
         fontWeight: 700,
         marginTop: 2,
         color: balanceColor(bal, false)

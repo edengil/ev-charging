@@ -108,7 +108,7 @@ function BottomNav({ view, go }) {
         gap: 2,
         color: active ? "#0e7490" : "#64748b",
         fontFamily: "'Heebo', sans-serif",
-        fontSize: 11,
+        fontSize: 13,
         fontWeight: active ? 800 : 600
       }
     }, /*#__PURE__*/React.createElement("span", {
@@ -142,7 +142,7 @@ function BottomNav({ view, go }) {
     }, badge)), /*#__PURE__*/React.createElement("span", {
       style: {
         whiteSpace: "nowrap",
-        fontSize: 10
+        fontSize: 13
       }
     }, it.label), active && /*#__PURE__*/React.createElement("span", {
       style: {

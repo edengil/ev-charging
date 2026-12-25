@@ -339,9 +339,11 @@ function rootSkeleton(tree) {
     return ch.props["data-testid"] || typeName(ch.type);
   });
 }
-// מכל המדדים: ה־div הישיר של השורש עם fontSize 13 (שורת המדדים+הכדורים).
+// מכל המדדים: ה־div הישיר של השורש עם fontSize 13 ו־lineHeight 1.5 (שורת המדדים+הכדורים).
+// ה־lineHeight נוסף כמבדיל בגל הטיפוגרפיה (25.12.2026): באנר ה־hint הורם גם הוא ל־13px
+// והוא קודם למכל בסדר הילדים, אז fontSize לבדו כבר לא מזהה את המכל באופן יחיד.
 function metricsBox(tree) {
-  return tree.children.find(ch => isEl(ch) && ch.type === "div" && ch.props.style && ch.props.style.fontSize === 13) || null;
+  return tree.children.find(ch => isEl(ch) && ch.type === "div" && ch.props.style && ch.props.style.fontSize === 13 && ch.props.style.lineHeight === 1.5) || null;
 }
 // שורות span בתוך שורת־div נתונה: [{ text, style }] לפי סדר, רק ילדים חיים.
 function rowSpans(rowDiv) {
@@ -512,7 +514,7 @@ describe("כפתור רענון (wevo-refresh)", () => {
 // ── err ו־hint ───────────────────────────────────────────────────────────────
 describe("הודעת שגיאה ובאנר hint", () => {
   const hintDiv = tree => findAll(tree, el => el.type === "div" && el.props.style
-    && el.props.style.fontSize === 12 && el.props.style.lineHeight === 1.4)[0] || null;
+    && el.props.style.fontSize === 13 && el.props.style.lineHeight === 1.4)[0] || null;
 
   it("err: לא מוצג בלי שגיאה; עם שגיאה — div עם הנוסח המדויק", () => {
     assert.equal(findAll(renderPanel({ state: null, clients: CLIENTS }),

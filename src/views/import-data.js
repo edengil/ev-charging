@@ -235,7 +235,7 @@ function ImportData({
       border: "1px solid #fdba74",
       borderRadius: 8,
       padding: "4px 8px",
-      fontSize: 11,
+      fontSize: 13,
       cursor: "pointer",
       color: C.warnInk,
       fontWeight: 600,
@@ -249,7 +249,7 @@ function ImportData({
     s: 13
   }), "רענן")), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       color: C.body,
       marginBottom: 8
     }
@@ -376,7 +376,7 @@ function ImportData({
       ...S.inp,
       height: 120,
       fontFamily: "monospace",
-      fontSize: 11,
+      fontSize: 13,
       resize: "vertical",
       marginBottom: 8
     },

@@ -46,7 +46,7 @@ function SessionFormFields({
     style: { ...S.chip(C.primarySoft, C.primaryInk),
       minHeight: 0,
       padding: "4px 10px",
-      fontSize: 11,
+      fontSize: 13,
       marginTop: 6
     }
   }, /*#__PURE__*/React.createElement(Icon, {

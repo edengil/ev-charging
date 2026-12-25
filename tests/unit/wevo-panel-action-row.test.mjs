@@ -703,11 +703,11 @@ describe("שורת עודכן (lastAt) — סיומות", () => {
     assert.equal(textOf(lastAtDiv(tree)), "עודכן 11:05");
   });
 
-  it("סגנון השורה: גופן 11 בצבע C.meta (#62738b — הועבר מ־#94a3b8 בגל הניגודיות), רוחב מלא", () => {
+  it("סגנון השורה: גופן 13 (הורם מ־11 בגל הטיפוגרפיה) בצבע C.meta (#62738b — הועבר מ־#94a3b8 בגל הניגודיות), רוחב מלא", () => {
     const tree = renderPanel(
       { state: WAIT_AUTH, clients: CLIENTS, cid: "c-avi" }, { lastAt: "2026-12-20T11:05" });
     const d = lastAtDiv(tree);
-    assert.equal(d.props.style.fontSize, 11);
+    assert.equal(d.props.style.fontSize, 13);
     assert.equal(d.props.style.color, "#62738b");
   });
 });

@@ -85,7 +85,7 @@ function LiveMoneyBox({
     }
   }, ils(est.calc.amountBilled)), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       color: C.meta,
       marginTop: 2
     }
@@ -109,7 +109,7 @@ function LiveMoneyBox({
   }, ilsFull(est.calc.profit))))), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
-      fontSize: 11,
+      fontSize: 13,
       color: "#64748b",
       lineHeight: 1.45,
       display: "grid",
@@ -199,7 +199,7 @@ function WatchBanner({
     "data-testid": "wevo-test-push"
   }, "שלח התראת מבחן"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       color: "#64748b",
       lineHeight: 1.4,
       flex: "1 1 200px"

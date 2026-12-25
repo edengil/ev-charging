@@ -301,11 +301,11 @@ describe("אפיון תחום־לקוח — תצוגת יתרה", () => {
 
   it("balanceBadgeStyle: עצמי וזכות הם אובייקטים קבועים; אחרת נאצל ל־S.balBadge עם דגל החוב", () => {
     assert.deepEqual(balanceBadgeStyle(0, true), {
-      fontSize: 11, fontWeight: 700, borderRadius: 8, padding: "3px 8px",
+      fontSize: 13, fontWeight: 700, borderRadius: 8, padding: "3px 8px",
       background: "#e0f2fe", color: "#0369a1"
     });
     assert.deepEqual(balanceBadgeStyle(-5, false), {
-      fontSize: 11, fontWeight: 700, borderRadius: 8, padding: "3px 8px",
+      fontSize: 13, fontWeight: 700, borderRadius: 8, padding: "3px 8px",
       background: "#d1fae5", color: "#047857", border: "1px solid #6ee7b7"
     });
     assert.deepEqual(balanceBadgeStyle(100, false), { fromSBalBadge: true });

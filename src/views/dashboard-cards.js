@@ -91,7 +91,7 @@ function MonthHero({ moKwh, moRev, weekKwh, maxWeekKwh }) {
         background: i === 3 ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.45)"
       }
     }), /*#__PURE__*/React.createElement("div", {
-      style: { fontSize: 11, color: "rgba(255,255,255,.88)", marginTop: 4, textShadow: "0 1px 2px rgba(0,0,0,.25)" }
+      style: { fontSize: 13, color: "rgba(255,255,255,.88)", marginTop: 4, textShadow: "0 1px 2px rgba(0,0,0,.25)" }
     }, labels[i]));
   })));
 }
@@ -175,7 +175,7 @@ function CheapWindowCard({
   }, "חיסכון אפשרי החודש: כ־", /*#__PURE__*/React.createElement("span", {
     style: { fontWeight: 800, color: C.ok }
   }, ils(month.total)), /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 11, color: C.meta, marginTop: 2 }
+    style: { fontSize: 13, color: C.meta, marginTop: 2 }
   }, "תוספת פרימיום ששולמה ב־", month.sessions, " טעינות · הערכה לפי התעריפים הנוכחיים")));
 }
 

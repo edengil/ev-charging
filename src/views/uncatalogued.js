@@ -132,7 +132,7 @@ function UncataloguedView({
     style: S.heroLabel
   }, "טעינות ממתינות לשיוך"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 11,
+      fontSize: 13,
       opacity: 0.85,
       marginTop: 6
     }

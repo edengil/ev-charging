@@ -85,9 +85,9 @@ function WevoDiagnosticsResults({
   }, /*#__PURE__*/React.createElement("code", {
     style: { fontWeight: 700 }
   }, r.command), " → ", r.status === "responded" ? "✅ הגיב" : "❌ נכשל", r.response ? /*#__PURE__*/React.createElement("div", {
-    style: { color: "#475569", fontSize: 11, wordBreak: "break-all", marginTop: 2 }
+    style: { color: "#475569", fontSize: 13, wordBreak: "break-all", marginTop: 2 }
   }, r.response.slice(0, 200)) : null, r.error ? /*#__PURE__*/React.createElement("div", {
-    style: { color: "#92400e", fontSize: 11 }
+    style: { color: "#92400e", fontSize: 13 }
   }, r.error.slice(0, 150)) : null))));
 }
 

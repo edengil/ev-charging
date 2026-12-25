@@ -303,7 +303,7 @@ function WevoSyncView({
   }, "ביטול"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 14,
-      fontSize: 11,
+      fontSize: 13,
       color: C.meta,
       lineHeight: 1.4
     }

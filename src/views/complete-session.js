@@ -441,7 +441,7 @@ function CompleteSession({
   }), "מושך נתוני סיום מ-Wevo…"), openSession.wevoTxnId && /*#__PURE__*/React.createElement("span", {
     style: {
       color: C.meta,
-      fontSize: 11,
+      fontSize: 13,
       marginRight: 6
     }
   }, "txn#", openSession.wevoTxnId)), /*#__PURE__*/React.createElement("button", {
@@ -526,10 +526,10 @@ function CompleteSession({
     }, /*#__PURE__*/React.createElement("span", {
       style: { fontWeight: 700, color: "#0f172a" }
     }, a.label), /*#__PURE__*/React.createElement("span", {
-      style: { display: "block", fontSize: 11, color: "#64748b" }
+      style: { display: "block", fontSize: 13, color: "#64748b" }
     }, a.range, " · ", formatDurMins(a.mins))), isMax && /*#__PURE__*/React.createElement("span", {
       style: {
-        fontSize: 10,
+        fontSize: 13,
         fontWeight: 800,
         color: "#047857",
         background: "#d1fae5",
@@ -654,7 +654,7 @@ function CompleteSession({
     style: { ...S.chip(C.primarySoft, C.primaryInk),
       minHeight: 0,
       padding: "4px 10px",
-      fontSize: 11,
+      fontSize: 13,
       marginTop: 6
     }
   }, /*#__PURE__*/React.createElement(Icon, {
@@ -703,7 +703,7 @@ function CompleteSession({
     style: { ...S.chip(C.primarySoft, C.primaryInk),
       minHeight: 0,
       padding: "4px 10px",
-      fontSize: 11,
+      fontSize: 13,
       marginTop: 6
     }
   }, /*#__PURE__*/React.createElement(Icon, {
