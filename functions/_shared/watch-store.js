@@ -1,17 +1,28 @@
-// מתאם אחסון למצב השומר (מעבר KV → D1, 25.10.2026).
+// מתאם אחסון למצב השומר (מעבר KV → D1, 25.10.2026; שלב 3 — סמכות D1, 25.12.2026).
 // ממשק בצורת KV עם JSON מעל שני מאגרים:
-//   • D1 (env.EV_WATCH_DB) — כשקיימת הכריכה: מקור הקריאה הראשי.
-//   • KV (env.EV_BACKUP) — גיבוי ומקור־מעבר: קריאה ב־miss של D1 + כתיבה־דרך ל־D1,
-//     וכתיבה כפולה כל עוד שני המאגרים קיימים (תקופת הרצה של המיגרציה).
-// בלי כריכת D1 ההתנהגות זהה להיום (KV בלבד). המתאם לעולם לא זורק:
-// כל שגיאת D1 נבלעת עם נפילה ל־KV, ושגיאת KV בקריאה מחזירה null.
+//   • D1 (env.EV_WATCH_DB) — כשקיימת הכריכה: מקור הקריאה הראשי ומאגר הכתיבה היחיד.
+//   • KV (env.EV_BACKUP) — מאז שלב 3 קפוא: קריאה בלבד ב־miss של D1 + כתיבה־דרך ל־D1.
+//     put/delete לעולם לא נוגעים ב־KV כשכריכת D1 קיימת — ה־KV נשאר עתודת
+//     rollback במצבו מרגע ההקפאה (הסרת הכריכה מחזירה את ההתנהגות ל־KV בלבד).
+// בלי כריכת D1 ההתנהגות זהה למקור (KV בלבד). המתאם לעולם לא זורק:
+// כל שגיאת D1 נבלעת עם נפילה ל־KV בקריאה, ושגיאת KV בקריאה מחזירה null.
 const DDL =
   "CREATE TABLE IF NOT EXISTS watch_state (key TEXT PRIMARY KEY, value TEXT, updated_at INTEGER)";
 const SQL_GET = "SELECT value FROM watch_state WHERE key = ?";
 const SQL_PUT =
   "INSERT INTO watch_state (key, value, updated_at) VALUES (?, ?, ?) " +
   "ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at";
-const SQL_DELETE = "DELETE FROM watch_state WHERE key = ?";
+
+// שלב 3: מחיקה כותבת טומבסטון ב־D1 במקום DELETE פיזי. בלי זה, ערך קפוא ב־KV
+// (עותק rollback) היה קם לתחייה בקריאה הבאה: miss ב־D1 → נפילה ל־KV → כתיבה־דרך.
+// הטומבסטון הוא מסמך JSON חוקי שאף אחד מארבעת מפתחות השומר לא יכול לשאת כשדה
+// (cfg/status הם אובייקטים בלי השדה הזה, log הוא מערך, events אובייקט לפי txnId),
+// ו־put רגיל דורס אותו (upsert) — כך שרישום־מחדש אחרי deregister עובד כרגיל.
+// השדה __watchTombstone שמור למתאם — אסור למסמך שומר לגיטימי לשאת אותו.
+const TOMBSTONE_TEXT = JSON.stringify({ __watchTombstone: true });
+function isTombstone(v) {
+  return !!v && typeof v === "object" && !Array.isArray(v) && v.__watchTombstone === true;
+}
 
 // ה־DDL רץ פעם אחת לכל אובייקט מסד (cache של ה־Promise; כשל מנוקה כדי לאפשר ניסיון חוזר)
 const ddlByDb = new WeakMap();
@@ -38,11 +49,6 @@ async function d1PutText(db, key, text) {
   await db.prepare(SQL_PUT).bind(key, text, Date.now()).run();
 }
 
-async function d1Delete(db, key) {
-  await ensureTable(db);
-  await db.prepare(SQL_DELETE).bind(key).run();
-}
-
 function kvOf(env) { return (env && env.EV_BACKUP) || null; }
 function dbOf(env) { return (env && env.EV_WATCH_DB) || null; }
 
@@ -53,7 +59,7 @@ export async function storeGetJson(env, key) {
   if (db) {
     try {
       const v = await d1GetJson(db, key);
-      if (v != null) return v;
+      if (v != null) return isTombstone(v) ? null : v; // מחוק = null, בלי נפילה ל־KV
     } catch { /* נפילה ל־KV */ }
   }
   const kv = kvOf(env);
@@ -71,27 +77,31 @@ export async function storeGetJson(env, key) {
   return value;
 }
 
-// כתיבה: לשני המאגרים הקיימים (D1 + KV). מחזיר true אם נכתב לפחות למאגר אחד.
-// לעולם לא זורק — הקורא מחליט איך להתייחס לכשל מוחלט (למשל דגל kvWriteFailed בטיק).
+// כתיבה (שלב 3): כשכריכת D1 קיימת — ל־D1 בלבד, וה־KV לא נכתב כלל (קפוא ל־rollback).
+// מחזיר את תוצאת D1 לבדה: כשל D1 מחזיר false גם אם ה־KV היה כותב בהצלחה —
+// אחרת דגל kvWriteFailed בטיק היה מוסווה והמצב היה מתפצל בשקט בין המאגרים.
+// בלי כריכה — KV בלבד, זהה למקור. לעולם לא זורק — הקורא מחליט איך להתייחס
+// לכשל (למשל דגל kvWriteFailed בטיק, שמשמעותו מעתה "כתיבת המאגר הסמכותי נכשלה").
 export async function storePutJson(env, key, value) {
   const text = typeof value === "string" ? value : JSON.stringify(value);
-  let ok = false;
   const db = dbOf(env);
   if (db) {
-    try { await d1PutText(db, key, text); ok = true; } catch {}
+    try { await d1PutText(db, key, text); return true; } catch { return false; }
   }
   const kv = kvOf(env);
-  if (kv) {
-    try { await kv.put(key, text); ok = true; } catch {}
-  }
-  return ok;
+  if (!kv) return false;
+  try { await kv.put(key, text); return true; } catch { return false; }
 }
 
-// מחיקה: משני המאגרים הקיימים. לעולם לא זורק.
+// מחיקה (שלב 3): כשכריכת D1 קיימת — טומבסטון ב־D1 בלבד; ה־KV לא נמחק ולא נכתב
+// (העותק הקפוא נשאר ל־rollback, והטומבסטון מונע ממנו לקום לתחייה בקריאה).
+// כשל בכתיבת הטומבסטון נבלע כמו בעבר (אין חוזה החזרה).
+// בלי כריכה — מחיקת KV כהיום. לעולם לא זורק.
 export async function storeDelete(env, key) {
   const db = dbOf(env);
   if (db) {
-    try { await d1Delete(db, key); } catch {}
+    try { await d1PutText(db, key, TOMBSTONE_TEXT); } catch {}
+    return;
   }
   const kv = kvOf(env);
   if (kv) {
