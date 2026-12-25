@@ -579,7 +579,7 @@ function WevoHistoryView({
     }
   }, h("div", {
     style: {
-      fontSize: 12.5,
+      fontSize: 13,
       color: WEVO.muted,
       marginBottom: 12,
       textAlign: "start",
@@ -689,7 +689,7 @@ function WevoHistoryView({
   }, h(WevoCalIcon, null), h("span", null, MONTHS[selMo], " ", selYr), h("span", {
     style: {
       color: WEVO.muted,
-      fontSize: 12,
+      fontSize: 13,
       marginInlineStart: 2
     }
   }, "▾")), circleBtn("›", () => shiftMonth(-1))),
@@ -918,7 +918,7 @@ function WevoHistoryView({
       }
     }, fmtWevoDate(s.date)), h("div", {
       style: {
-        fontSize: 12.5,
+        fontSize: 13,
         color: WEVO.muted,
         marginTop: 3
       }
@@ -937,7 +937,7 @@ function WevoHistoryView({
       }
     }, ilsFull(s.cost)), h("div", {
       style: {
-        fontSize: 12,
+        fontSize: 13,
         color: "#6B6B70",
         marginTop: 3,
         whiteSpace: "nowrap",

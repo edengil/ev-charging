@@ -193,7 +193,7 @@ function ClientView({
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: C.errInk,
       fontWeight: 700
     }
@@ -298,7 +298,7 @@ function ClientView({
       borderRadius: 12,
       padding: "10px 12px",
       marginBottom: 12,
-      fontSize: 12,
+      fontSize: 13,
       color: C.meta,
       lineHeight: 1.45
     }
@@ -350,7 +350,7 @@ function ClientView({
       style: S.rDate
     }, fdateDay(e.sortDate), " ", ftime(e.sortDate))), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 12,
+        fontSize: 13,
         color: C.meta
       }
     }, e.detail, e.notes ? ` · ${e.notes}` : "")), /*#__PURE__*/React.createElement("div", {
@@ -483,7 +483,7 @@ function ClientView({
       "data-testid": `open-delete-confirm-${o.id}`
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontSize: 12,
+        fontSize: 13,
         color: C.errInk,
         fontWeight: 700,
         flex: 1
@@ -608,7 +608,7 @@ function ClientView({
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontSize: 12,
+        fontSize: 13,
         color: C.errInk,
         fontWeight: 700,
         flex: 1

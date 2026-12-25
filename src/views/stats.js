@@ -175,7 +175,7 @@ function StatsView({
       h("div", { style: { ...S.statTitle, display: "flex", alignItems: "center", gap: 8 } }, h(Icon, { n: "userPlus", s: 18 }), "פירוט לפי לקוח"),
       shift.total > 0 && h("div", {
         "data-testid": "stats-shift-saving",
-        style: { fontSize: 12, color: C.meta, marginBottom: 6 }
+        style: { fontSize: 13, color: C.meta, marginBottom: 6 }
       }, "חיסכון אפשרי בהסטה לשעות זולות: כ־", ils(shift.total),
         h("span", { style: { fontSize: 13 } }, " (תוספת פרימיום ששולמה החודש; פרימיום ", bwLbl, " · הערכה לפי התעריפים הנוכחיים)")),
       byClient.map(c => h("div", { key: c.id, style: S.pRow },

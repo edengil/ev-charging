@@ -72,7 +72,7 @@ function WevoStatusSection({
       border: "1px solid #cbd5e1",
       borderRadius: 8,
       padding: "5px 10px",
-      fontSize: 12,
+      fontSize: 13,
       cursor: "pointer",
       color: "#475569",
       fontWeight: 600,
@@ -153,7 +153,7 @@ function WevoStatusSection({
       borderRadius: 8,
       padding: "4px 8px",
       fontWeight: 600,
-      fontSize: 12,
+      fontSize: 13,
       color: "#475569"
     }
   }, "ממוצע ", Number(st.avgRateKW).toFixed(1), " kW"), st.maxRateKW != null && /*#__PURE__*/React.createElement("span", {
@@ -163,7 +163,7 @@ function WevoStatusSection({
       borderRadius: 8,
       padding: "4px 8px",
       fontWeight: 600,
-      fontSize: 12,
+      fontSize: 13,
       color: "#475569"
     }
   }, "מקס׳ ", Number(st.maxRateKW).toFixed(1), " kW"), assignName && /*#__PURE__*/React.createElement("span", {

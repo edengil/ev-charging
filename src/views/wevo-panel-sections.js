@@ -30,7 +30,7 @@ function LiveMoneyBox({
       display: "grid",
       gridTemplateColumns: "1fr 1fr",
       gap: 8,
-      fontSize: 12
+      fontSize: 13
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {

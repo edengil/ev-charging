@@ -272,7 +272,7 @@ function WevoSyncView({
       border: "1px solid " + C.line,
       borderRadius: 12,
       padding: 12,
-      fontSize: 12,
+      fontSize: 13,
       color: C.body,
       lineHeight: 1.5,
       direction: "ltr",

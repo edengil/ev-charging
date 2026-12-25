@@ -108,7 +108,7 @@ function EditClient({
   }), inferred && /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 6,
-      fontSize: 12,
+      fontSize: 13,
       color: C.primaryStrong,
       fontWeight: 600
     }

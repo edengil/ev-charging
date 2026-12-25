@@ -67,7 +67,7 @@ function NotifyEnableButton() {
       ...S.quietBtn,
       flex: "0 0 auto",
       padding: "6px 10px",
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: 600
     }
   }, "הפעל התראות");

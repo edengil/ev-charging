@@ -41,7 +41,7 @@ function EditPayment({
   }, cl === null || cl === void 0 ? void 0 : cl.name), /*#__PURE__*/React.createElement("div", {
     style: {
       color: C.meta,
-      fontSize: 12
+      fontSize: 13
     }
   }, /*#__PURE__*/React.createElement(Icon, { n: "edit", s: 12, style: { display: "inline-block", verticalAlign: "-1px", marginInlineEnd: 4 } }), "עריכת ", isDebt ? "חוב" : "תשלום", " · ", fdate(p.date)))), /*#__PURE__*/React.createElement(FG, {
     lbl: isDebt ? "סכום החוב" : "סכום ששולם"

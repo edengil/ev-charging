@@ -89,7 +89,7 @@ function EditSession({
     style: S.cNameLg
   }, c === null || c === void 0 ? void 0 : c.name), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: C.primaryStrong,
       fontWeight: 600
     }

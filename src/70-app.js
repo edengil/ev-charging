@@ -985,7 +985,7 @@ function App() {
     n: toast.t === "ok" ? "check" : toast.t === "err" ? "x" : "alert",
     s: 18
   })), /*#__PURE__*/React.createElement("span", null, toast.msg)), toast.details && /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 12, fontWeight: 500, opacity: 0.92, marginTop: 4 }
+    style: { fontSize: 13, fontWeight: 500, opacity: 0.92, marginTop: 4 }
   }, toast.details), toast.action && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => {

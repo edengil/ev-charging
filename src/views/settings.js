@@ -85,7 +85,7 @@ function SettingsView({
     }
   }), "תעריפים")), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: C.meta,
       marginBottom: 16
     }
@@ -209,7 +209,7 @@ function SettingsView({
     "data-testid": "settings-wevo-tariff-refresh"
   }, liveBusy ? "מושך…" : "משוך ועדכן עכשיו")), live && live.ranges.length > 0 && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12.5,
+      fontSize: 13,
       color: "#1d4ed8",
       lineHeight: 1.6
     }
@@ -227,14 +227,14 @@ function SettingsView({
     }
   }, `${mhMin(r.startMin)}–${r.endMin != null ? mhMin(r.endMin) : "…"}`), /*#__PURE__*/React.createElement("span", null, `${ilsFull(r.rate)}/קוט״ש`)))), live && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12.5,
+      fontSize: 13,
       fontWeight: 700,
       color: "#1d4ed8"
     },
     "data-testid": "settings-wevo-tariff-summary"
   }, `עלות בעלים כעת: פיק ${ilsFull(live.ownerPeak)} · רגיל ${ilsFull(live.ownerOff)}`), liveErr && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: C.err,
       marginTop: 4
     }

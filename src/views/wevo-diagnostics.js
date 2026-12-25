@@ -21,7 +21,7 @@ function WevoDiagnosticsButtons({
       border: "1px dashed #9ca3af",
       borderRadius: 8,
       padding: "5px 10px",
-      fontSize: 12,
+      fontSize: 13,
       cursor: "pointer",
       color: "#6b7280",
       fontWeight: 600
@@ -36,7 +36,7 @@ function WevoDiagnosticsButtons({
       border: "1px dashed #9ca3af",
       borderRadius: 8,
       padding: "5px 10px",
-      fontSize: 12,
+      fontSize: 13,
       cursor: "pointer",
       color: "#6b7280",
       fontWeight: 600
@@ -56,7 +56,7 @@ function WevoDiagnosticsResults({
       borderRadius: 8,
       padding: "6px 10px",
       marginBottom: 6,
-      fontSize: 12,
+      fontSize: 13,
       direction: "ltr",
       textAlign: "left"
     },
@@ -68,7 +68,7 @@ function WevoDiagnosticsResults({
       borderRadius: 12,
       padding: "10px 12px",
       marginBottom: 10,
-      fontSize: 12,
+      fontSize: 13,
       direction: "ltr",
       textAlign: "left"
     },

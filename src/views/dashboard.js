@@ -208,7 +208,7 @@ function Dashboard({
       color: C.okInk,
       borderRadius: 999,
       padding: "3px 10px",
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: 800
     }
   }, coll.pct, "% שולם")), /*#__PURE__*/React.createElement("div", {
@@ -337,7 +337,7 @@ function Dashboard({
       border: "1.5px solid " + C.line,
       borderRadius: 8,
       padding: "8px 12px",
-      fontSize: 12,
+      fontSize: 13,
       background: archivedCount ? C.bg : "#fff",
       color: C.meta,
       cursor: "pointer",
@@ -354,7 +354,7 @@ function Dashboard({
       border: "1.5px solid " + C.line,
       borderRadius: 8,
       padding: "8px 10px",
-      fontSize: 12,
+      fontSize: 13,
       background: "#fff",
       color: C.meta,
       minHeight: 44,
@@ -774,7 +774,7 @@ function WevoMiniLog() {
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontWeight: 800,
-      fontSize: 12,
+      fontSize: 13,
       color: "#9a3412",
       marginBottom: 6
     }
@@ -854,7 +854,7 @@ function ReadyToCompleteBanner({ readyCards, clients, onComplete }) {
       }
     }, kwh, " קוט״ש — מוכן לחיוב"), o.endApprox && /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 12,
+        fontSize: 13,
         color: C.warn,
         fontWeight: 700
       }

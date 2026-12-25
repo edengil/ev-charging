@@ -28,7 +28,7 @@ function ChargeTimelineBox({
   }, !compact && /*#__PURE__*/React.createElement("div", {
     style: {
       fontWeight: 700,
-      fontSize: 12,
+      fontSize: 13,
       color: C.ink,
       marginBottom: 6
     }

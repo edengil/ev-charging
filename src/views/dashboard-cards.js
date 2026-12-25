@@ -43,7 +43,7 @@ function ActiveChargeCards({ openCards, clients, onComplete, onDelOpen }) {
       onClick: () => onDelOpen(o.id),
       style: {
         background: "none", border: "none", color: C.meta,
-        fontSize: 12, fontWeight: 600, cursor: "pointer",
+        fontSize: 13, fontWeight: 600, cursor: "pointer",
         padding: "8px 2px", marginTop: 2, minHeight: 44
       },
       "data-testid": `open-delete-${o.id}`
@@ -64,17 +64,17 @@ function MonthHero({ moKwh, moRev, weekKwh, maxWeekKwh }) {
       color: "#fff"
     }
   }, /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 12, color: "#fff", fontWeight: 700, marginBottom: 8, textShadow: "0 1px 2px rgba(0,0,0,.25)" }
+    style: { fontSize: 13, color: "#fff", fontWeight: 700, marginBottom: 8, textShadow: "0 1px 2px rgba(0,0,0,.25)" }
   }, "החודש הזה"), /*#__PURE__*/React.createElement("div", {
     style: { display: "flex", gap: 22, marginBottom: 14 }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: { ...S.num, fontSize: 22, fontWeight: 800 }
   }, Number(moKwh).toFixed(1)), /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 12, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,.25)" }
+    style: { fontSize: 13, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,.25)" }
   }, 'קוט״ש')), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: { ...S.num, fontSize: 22, fontWeight: 800 }
   }, ils(moRev)), /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 12, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,.25)" }
+    style: { fontSize: 13, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,.25)" }
   }, "הכנסות"))), /*#__PURE__*/React.createElement("div", {
     style: { display: "flex", alignItems: "flex-end", height: 56, gap: 6 }
   }, weekKwh.map((w, i) => {
@@ -116,7 +116,7 @@ function InsightsStrip({ debtCount, uncatCount, openCount, recordKwh, go }) {
       border: "none",
       borderRadius: 999,
       padding: "8px 12px",
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: 700,
       display: "flex",
       alignItems: "center",
@@ -166,7 +166,7 @@ function CheapWindowCard({
   }, st.premiumNow ? "פרימיום עכשיו" : "זול עכשיו")), /*#__PURE__*/React.createElement("div", {
     style: { fontSize: 13, color: C.body, marginBottom: 4 }
   }, statusText), /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 12, color: C.meta }
+    style: { fontSize: 13, color: C.meta }
   }, "פרימיום ללקוחות: ", winLbl, " · רגיל ", ilsFull(cfg.rateRegular), " · פרימיום ", /*#__PURE__*/React.createElement("span", {
     style: { whiteSpace: "nowrap" }
   }, ilsFull(cfg.ratePremium), " לקוט״ש")), month.total > 0 && /*#__PURE__*/React.createElement("div", {

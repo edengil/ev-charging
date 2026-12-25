@@ -104,7 +104,7 @@ function AddClient({
       display: "flex",
       alignItems: "center",
       gap: 10,
-      fontSize: 12,
+      fontSize: 13,
       color: C.meta
     }
   }, /*#__PURE__*/React.createElement(ClientAvatar, {

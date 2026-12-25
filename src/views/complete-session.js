@@ -490,7 +490,7 @@ function CompleteSession({
     "data-testid": "bill-alternatives"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: 700,
       color: "#475569",
       marginBottom: 6
@@ -593,7 +593,7 @@ function CompleteSession({
     "data-testid": "manual-start-time"
   }), billStartKey === "manual" && manualStart && !parseManualTimeHHMM(manualStart) && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: C.err,
       marginTop: 4,
       fontWeight: 600
@@ -621,7 +621,7 @@ function CompleteSession({
     "data-testid": "manual-end-time"
   }), billEndKey === "manual" && manualEnd && !parseManualTimeHHMM(manualEnd) && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: C.err,
       marginTop: 4,
       fontWeight: 600

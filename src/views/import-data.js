@@ -80,7 +80,7 @@ function ImportData({
     }
   }, "גיבוי ענן (מומלץ לטלפון)")), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: C.body,
       marginBottom: 8,
       lineHeight: 1.45
@@ -89,7 +89,7 @@ function ImportData({
     ? "הגיבוי פעיל במכשיר הזה. אחרי התקנה מחדש — שחזר עם אותו PIN."
     : "שמור את הנתונים בענן עם PIN אישי, כדי שלא יימחקו כשמוחקים את האפליקציה מהטלפון."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       background: lastErrTxt ? C.errSoft : C.okSoft,
       border: `1px solid ${lastErrTxt ? "#fecaca" : "#bbf7d0"}`,
       borderRadius: 8,
@@ -178,7 +178,7 @@ function ImportData({
     }
   }, "גיבוי / ייצוא")), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: C.body,
       marginBottom: 10
     }
@@ -255,13 +255,13 @@ function ImportData({
     }
   }, "פעולות אחרונות (אישור / סנכרון / שגיאות) — עוזר כשנתקעים"), wevoLog.length === 0 ? /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: "#78716c"
     }
   }, "עדיין אין רשומות") : wevoLog.slice(0, 8).map((row, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
     style: {
-      fontSize: 12,
+      fontSize: 13,
       padding: "6px 0",
       borderBottom: i < Math.min(wevoLog.length, 8) - 1 ? "1px solid #ffedd5" : "none",
       color: row.ok ? C.body : C.errInk,
@@ -314,7 +314,7 @@ function ImportData({
     }
   }, "שחזור / ייבוא")), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: C.body,
       marginBottom: 8
     }
@@ -355,7 +355,7 @@ function ImportData({
     }
   })), json.trim() && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 12,
+      fontSize: 13,
       color: C.okInk,
       background: C.okSoft,
       border: "1px solid #bbf7d0",
