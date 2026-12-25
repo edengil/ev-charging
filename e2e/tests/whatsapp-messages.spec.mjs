@@ -1,4 +1,4 @@
-import { test, expect, openApp, CLIENT_A, CLIENT_SELF } from "../helpers/app.mjs";
+import { test, expect, openApp, CLIENT_A, CLIENT_SELF, normTxt } from "../helpers/app.mjs";
 
 function textFromWaUrl(url) {
   const u = new URL(url);
@@ -19,12 +19,13 @@ test.describe("whatsapp-messages", () => {
         link: waLink("0501234567", "היי מה קורה?\nיצא לך 42")
       };
     });
-    expect(msgs.settled).toBe("היי מה קורה?\nיצא לך 42");
-    expect(msgs.debt).toBe("היי מה קורה?\nיצא בטעינה 40\nאנחנו על 120");
-    expect(msgs.credit).toBe("היי מה קורה?\nיצא לך 35\nיש לך אצלי 80");
-    expect(msgs.self).toBe("היי מה קורה?\nיצא לך 20");
+    // פורמט תקני (גל UI יחידה 3): סכומים עם ₪ אחרי הסכום — מנרמלים להשוואה
+    expect(normTxt(msgs.settled)).toBe("היי מה קורה?\nיצא לך 42 ₪");
+    expect(normTxt(msgs.debt)).toBe("היי מה קורה?\nיצא בטעינה 40 ₪\nאנחנו על 120 ₪");
+    expect(normTxt(msgs.credit)).toBe("היי מה קורה?\nיצא לך 35 ₪\nיש לך אצלי 80 ₪");
+    expect(normTxt(msgs.self)).toBe("היי מה קורה?\nיצא לך 20 ₪");
     // טעינה ראשונה: היתרה כולה היא הטעינה — אין כפילות סכום
-    expect(msgs.firstCharge).toBe("היי מה קורה?\nיצא לך 55");
+    expect(normTxt(msgs.firstCharge)).toBe("היי מה קורה?\nיצא לך 55 ₪");
     expect(msgs.link).toContain("api.whatsapp.com/send");
     expect(msgs.link).toContain("phone=972501234567");
     expect(textFromWaUrl(msgs.link)).toContain("יצא לך 42");
@@ -72,14 +73,15 @@ test.describe("whatsapp-messages", () => {
     await expect(page.getByTestId("wa-draft")).toBeVisible();
     const draft = await page.getByTestId("wa-draft-text").inputValue();
     // טעינה ראשונה — אין חוב קודם: הסכום מופיע פעם אחת, בלי שורת "אנחנו על"
-    expect(draft).toContain("יצא לך 55");
+    // (פורמט תקני: מנרמלים — סימן הכיוון של Intl יושב בין "לך" ל־"55")
+    expect(normTxt(draft)).toContain("יצא לך 55 ₪");
     expect(draft).not.toContain("אנחנו על");
     expect(opened).toBeNull();
 
     await page.getByTestId("wa-draft-open").click();
     await expect.poll(() => opened).toBeTruthy();
     const text = textFromWaUrl(opened);
-    expect(text).toContain("יצא לך 55");
+    expect(normTxt(text)).toContain("יצא לך 55 ₪");
     expect(text).not.toContain("אנחנו על");
   });
 
@@ -105,9 +107,9 @@ test.describe("whatsapp-messages", () => {
     expect(out.s.paid).toBe(30);
     expect(out.s.balance).toBe(45);
     expect(out.text).toContain("מספר טעינות: 2");
-    expect(out.text).toContain("סה\"כ חיוב: ₪75");
-    expect(out.text).toContain("שולם החודש: ₪30");
-    expect(out.text).toContain("יתרה נוכחית: ₪45");
+    expect(normTxt(out.text)).toContain("סה\"כ חיוב: 75 ₪");
+    expect(normTxt(out.text)).toContain("שולם החודש: 30 ₪");
+    expect(normTxt(out.text)).toContain("יתרה נוכחית: 45 ₪");
   });
 
   test("מסך דוח: בלוק סיכום חודשי פותח טיוטת סיכום", async ({ page }) => {
@@ -139,6 +141,6 @@ test.describe("whatsapp-messages", () => {
     const draft = await page.getByTestId("wa-draft-text").inputValue();
     expect(draft).toContain("סיכום טעינות");
     expect(draft).toContain("מספר טעינות: 1");
-    expect(draft).toContain("יתרה נוכחית: ₪55");
+    expect(normTxt(draft)).toContain("יתרה נוכחית: 55 ₪");
   });
 });

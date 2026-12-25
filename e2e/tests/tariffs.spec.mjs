@@ -1,4 +1,4 @@
-import { test, expect, openApp, DEFAULT_CONFIG, CLIENT_A, CLIENT_SELF } from "../helpers/app.mjs";
+import { test, expect, openApp, DEFAULT_CONFIG, CLIENT_A, CLIENT_SELF, normTxt } from "../helpers/app.mjs";
 
 async function startOpenAndComplete(page, clientId) {
   await page.getByTestId(`client-card-${clientId}`).click();
@@ -99,8 +99,9 @@ test.describe("tariffs", () => {
     await expect(card).toBeVisible();
     await expect(card).toContainText("16:00");
     await expect(card).toContainText("23:00");
-    await expect(page.getByTestId("cheap-window-month-saving")).toContainText("₪20");
+    // פורמט תקני (גל UI יחידה 3): "20 ₪" אחרי נרמול סימני כיוון/NBSP
+    await expect.poll(async () => normTxt(await page.getByTestId("cheap-window-month-saving").innerText())).toContain("20 ₪");
     await page.getByTestId("bottomnav-report").click();
-    await expect(page.getByTestId("stats-shift-saving")).toContainText("₪20");
+    await expect.poll(async () => normTxt(await page.getByTestId("stats-shift-saving").innerText())).toContain("20 ₪");
   });
 });

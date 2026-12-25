@@ -12,7 +12,10 @@ test.describe("sessions", () => {
     const bal = page.getByTestId(`client-balance-${CLIENT_A.id}`);
     await expect(bal).toBeVisible();
     const text = await bal.innerText();
-    // אחרי טעינה צריך להיות חוב חיובי (לא אפס / לא זכות)
-    expect(text).not.toMatch(/זכות|0\.00|₪0/);
+    // אחרי טעינה צריך להיות חוב חיובי (לא מסולק / לא זכות). בפורמט התקני
+    // (גל UI יחידה 3) סכום אפס היה "0 ₪" וסכום כמו "20.00 ₪" מכיל "0.00" —
+    // הבדיקה הישנה (/0\.00|₪0/) כבר לא מביעה את הכוונה, לכן מנסחים על מצב היתרה.
+    expect(text).toMatch(/חוב/);
+    expect(text).not.toMatch(/זכות|מסולק/);
   });
 });

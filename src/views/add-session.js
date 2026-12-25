@@ -232,7 +232,7 @@ function AddSession({
     style: {
       fontSize: 13
     }
-  }, "₪", ocrParsed.appAmt)), /*#__PURE__*/React.createElement("button", {
+  }, Number.isFinite(parseFloat(ocrParsed.appAmt)) ? ilsFull(parseFloat(ocrParsed.appAmt)) : ocrParsed.appAmt)), /*#__PURE__*/React.createElement("button", {
     style: {
       ...S.btnP,
       marginTop: 8,

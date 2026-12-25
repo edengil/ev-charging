@@ -1,5 +1,11 @@
 import { test as base, expect } from "@playwright/test";
 
+// נרמול פלט Intl להשוואות (גל UI יחידה 3): אותו נרמול כמו
+// tests/helpers/intl-norm.mjs — מסיר סימני כיוון (U+200E/U+200F) ומחליף
+// NBSP ברווח רגיל, כי פלט המטבע התקני נושא אותם ואי אפשר להשוות אליו
+// ליטרלים ידניים כמו "₪88".
+export const normTxt = s => String(s).replace(/[\u200E\u200F]/g, "").replace(/\u00A0/g, " ");
+
 export const CLIENT_A = {
   id: "c-e2e-a",
   name: "בדיקה כהן",

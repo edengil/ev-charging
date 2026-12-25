@@ -445,7 +445,7 @@ function ClientView({
       billEndKey: o.billEndKey || "chargeEnd"
     }), /*#__PURE__*/React.createElement("div", {
       style: S.rMeta
-    }, o.liveKwh != null ? `${Number(o.liveKwh).toFixed(2)} קוט״ש` : "ממתין להשלמה...", liveKw != null ? ` · ${liveKw.toFixed(1)} kW` : "", o.liveWevoCost != null ? ` · עלות ₪${Number(o.liveWevoCost).toFixed(2)}` : "", showBill ? ` · לחיוב ${ils(o.liveBilled != null ? o.liveBilled : est.calc.amountBilled)} (${o.liveRateLabel || est.calc.rateLabel})` : "")), /*#__PURE__*/React.createElement("div", {
+    }, o.liveKwh != null ? `${Number(o.liveKwh).toFixed(2)} קוט״ש` : "ממתין להשלמה...", liveKw != null ? ` · ${liveKw.toFixed(1)} kW` : "", o.liveWevoCost != null ? ` · עלות ${ilsFull(o.liveWevoCost)}` : "", showBill ? ` · לחיוב ${ils(o.liveBilled != null ? o.liveBilled : est.calc.amountBilled)} (${o.liveRateLabel || est.calc.rateLabel})` : "")), /*#__PURE__*/React.createElement("div", {
       style: {
         display: "flex",
         gap: 6
@@ -591,7 +591,7 @@ function ClientView({
       style: S.rMeta
     }, "· ", wevoStopReasonHe(s.stopReason))), /*#__PURE__*/React.createElement("div", {
       style: S.rCost
-    }, selfRow ? "יורד באשראי · ללא חוב" : /*#__PURE__*/React.createElement(React.Fragment, null, "עלות: ₪", (_s$costToOwner = s.costToOwner) === null || _s$costToOwner === void 0 ? void 0 : _s$costToOwner.toFixed(2), s.electricityCost != null ? ` · חשמל ₪${Number(s.electricityCost).toFixed(2)}` : "", " 🔒"))), /*#__PURE__*/React.createElement("div", {
+    }, selfRow ? "יורד באשראי · ללא חוב" : /*#__PURE__*/React.createElement(React.Fragment, null, "עלות: ", s.costToOwner != null ? ilsFull(s.costToOwner) : "", s.electricityCost != null ? ` · חשמל ${ilsFull(s.electricityCost)}` : "", " 🔒"))), /*#__PURE__*/React.createElement("div", {
       style: {
         textAlign: "left",
         marginLeft: 6,

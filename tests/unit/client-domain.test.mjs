@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { normTxt } from "../helpers/intl-norm.mjs";
 
 import {
   isSelfClient, isUnassignedClient, unassignedClientIds,
@@ -71,9 +72,14 @@ function cutDomain(marker, deps, returnName) {
 
 // ── עזרים אמיתיים מ־30-utils (אותם גלובלים שהבלוק קורא בבאנדל) ───────────
 const ils = (() => {
-  const m = readSrc("src/30-utils.js").match(/const ils = (n => [^;]+);/);
-  assert.ok(m, "הגדרת ils נמצאה ב־30-utils");
-  return new Function(`return (${m[1]});`)();
+  // גל UI יחידה 3: ils נשען על קבועי ה־Intl (ILS_FMT_WHOLE/ILS_FMT_FULL) —
+  // חותכים את כל בלוק המעצבים מ־30-utils, לא רק את שורת ils.
+  const src = readSrc("src/30-utils.js");
+  const start = src.indexOf("const ILS_FMT_WHOLE");
+  const anchor = src.indexOf("const ilsFull = ");
+  const end = anchor === -1 ? -1 : src.indexOf(";", anchor) + 1;
+  assert.ok(start !== -1 && end > start, "בלוק מעצבי המטבע נמצא ב־30-utils");
+  return new Function(`${src.slice(start, end)}\nreturn ils;`)();
 })();
 const formatDurMins = cutFunction("src/30-utils.js", "function formatDurMins", {}, "formatDurMins");
 const minsBetweenLocal = cutFunction("src/30-utils.js", "function minsBetweenLocal", {}, "minsBetweenLocal");
@@ -286,8 +292,8 @@ describe("אפיון תחום־לקוח — תצוגה מקדימה, משך, ת�
 describe("אפיון תחום־לקוח — תצוגת יתרה", () => {
   it("formatBalanceText: עצמי/חוב/זכות/מסולק וסף החוב", () => {
     assert.equal(formatBalanceText(500, { isSelf: true }), "אשראי ✓");
-    assert.equal(formatBalanceText(100), "חוב: ₪100");
-    assert.equal(formatBalanceText(-50), "יתרת זכות ₪50");
+    assert.equal(normTxt(formatBalanceText(100)), "חוב: 100 ₪");
+    assert.equal(normTxt(formatBalanceText(-50)), "יתרת זכות 50 ₪");
     assert.equal(formatBalanceText(0), "מסולק ✓");
     assert.equal(formatBalanceText(0.01), "מסולק ✓"); // סף hasDebt הוא מעל 0.01
   });
@@ -318,8 +324,8 @@ describe("אפיון תחום־לקוח — תצוגת יתרה", () => {
     assert.equal(balanceSumLabel(100, false), "יתרת חוב");
     assert.equal(balanceSumLabel(0, false), "יתרה");
     assert.equal(balanceSumVal(0, true), "אשראי ✓");
-    assert.equal(balanceSumVal(-50, false), "₪50");
-    assert.equal(balanceSumVal(100, false), "₪100");
-    assert.equal(balanceSumVal(0, false), "₪0");
+    assert.equal(normTxt(balanceSumVal(-50, false)), "50 ₪");
+    assert.equal(normTxt(balanceSumVal(100, false)), "100 ₪");
+    assert.equal(normTxt(balanceSumVal(0, false)), "0 ₪");
   });
 });

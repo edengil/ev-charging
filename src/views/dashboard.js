@@ -683,7 +683,7 @@ function ArchiveView({
     style: S.cName
   }, e.plugInTime ? fdateDay(e.plugInTime) : "—"), /*#__PURE__*/React.createElement("div", {
     style: S.cMeta
-  }, e.kwh != null ? Number(e.kwh).toFixed(2) + ' קוט״ש' : "", e.cost != null ? " · ₪" + Number(e.cost).toFixed(2) : "", e.transactionId ? " · txn#" + e.transactionId : "")), /*#__PURE__*/React.createElement("button", {
+  }, e.kwh != null ? Number(e.kwh).toFixed(2) + ' קוט״ש' : "", e.cost != null ? " · " + ilsFull(e.cost) : "", e.transactionId ? " · txn#" + e.transactionId : "")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => go("client", e.assignedTo),
     style: {
@@ -717,7 +717,7 @@ function ArchiveView({
     style: S.cName
   }, e.plugInTime ? fdateDay(e.plugInTime) : "—"), /*#__PURE__*/React.createElement("div", {
     style: S.cMeta
-  }, e.kwh != null ? Number(e.kwh).toFixed(2) + ' קוט״ש' : "", e.cost != null ? " · ₪" + Number(e.cost).toFixed(2) : "", e.transactionId ? " · txn#" + e.transactionId : ""))), /*#__PURE__*/React.createElement("div", {
+  }, e.kwh != null ? Number(e.kwh).toFixed(2) + ' קוט״ש' : "", e.cost != null ? " · " + ilsFull(e.cost) : "", e.transactionId ? " · txn#" + e.transactionId : ""))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       gap: 8,

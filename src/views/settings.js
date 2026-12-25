@@ -224,14 +224,14 @@ function SettingsView({
     style: {
       fontWeight: 700
     }
-  }, `${mhMin(r.startMin)}–${r.endMin != null ? mhMin(r.endMin) : "…"}`), /*#__PURE__*/React.createElement("span", null, `₪${r.rate.toFixed(2)}/קוט״ש`)))), live && /*#__PURE__*/React.createElement("div", {
+  }, `${mhMin(r.startMin)}–${r.endMin != null ? mhMin(r.endMin) : "…"}`), /*#__PURE__*/React.createElement("span", null, `${ilsFull(r.rate)}/קוט״ש`)))), live && /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 12.5,
       fontWeight: 700,
       color: "#1d4ed8"
     },
     "data-testid": "settings-wevo-tariff-summary"
-  }, `עלות בעלים כעת: פיק ₪${Number(live.ownerPeak).toFixed(2)} · רגיל ₪${Number(live.ownerOff).toFixed(2)}`), liveErr && /*#__PURE__*/React.createElement("div", {
+  }, `עלות בעלים כעת: פיק ${ilsFull(live.ownerPeak)} · רגיל ${ilsFull(live.ownerOff)}`), liveErr && /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 12,
       color: "#b91c1c",

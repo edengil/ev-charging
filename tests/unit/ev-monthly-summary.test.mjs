@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { clientMonthlySummary, clientBalance, monthlyCollection } from "../../lib/ev-payments.mjs";
 import { waMonthlySummary } from "../../lib/ev-misc.mjs";
 import { monthlyShiftSavings } from "../../lib/ev-pricing.mjs";
+import { normTxt } from "../helpers/intl-norm.mjs";
 
 // סיכום חודשי ללקוח (סקירה שבועית 17.12, פריט 8). רץ תחת TZ=Asia/Jerusalem.
 const Y = 2026, M = 9; // אוקטובר 2026
@@ -109,7 +110,7 @@ describe("clientMonthlySummary — חישוב", () => {
     const s = clientMonthlySummary(A, premiumSessions, [], Y, M, { shiftSaving: entry.saving });
     assert.equal(s.shiftSaving, entry.saving);
     const text = waMonthlySummary(s, { name: A.name, monthLabel: "אוקטובר 2026" });
-    assert.ok(text.includes(`חיסכון אפשרי בטעינה בשעות זולות: ₪${Math.round(entry.saving)}`));
+    assert.ok(normTxt(text).includes(`חיסכון אפשרי בטעינה בשעות זולות: ${Math.round(entry.saving)} ₪`));
   });
 });
 
@@ -118,22 +119,22 @@ describe("waMonthlySummary — טקסט", () => {
 
   it("טקסט מלא — המספרים בטקסט זהים לחישוב", () => {
     const text = waMonthlySummary(oct(), { name: "דנה לוי", monthLabel: "אוקטובר 2026" });
-    assert.equal(text, [
+    assert.equal(normTxt(text), [
       "סיכום טעינות – דנה לוי",
       "חודש: אוקטובר 2026",
       "─────────────────",
       "מספר טעינות: 2",
       "סה\"כ קוט\"ש: 32.1",
-      "סה\"כ חיוב: ₪146",
-      "שולם החודש: ₪140",
+      "סה\"כ חיוב: 146 ₪",
+      "שולם החודש: 140 ₪",
       "─────────────────",
-      "יתרה נוכחית: ₪515"
+      "יתרה נוכחית: 515 ₪"
     ].join("\n"));
   });
 
   it("שורת הסטה רק כשהחיסכון חיובי", () => {
     const withShift = waMonthlySummary({ ...oct(), shiftSaving: 21.6 }, { name: "דנה לוי", monthLabel: "אוקטובר 2026" });
-    assert.ok(withShift.includes("חיסכון אפשרי בטעינה בשעות זולות: ₪22"));
+    assert.ok(normTxt(withShift).includes("חיסכון אפשרי בטעינה בשעות זולות: 22 ₪"));
     const without = waMonthlySummary(oct(), { name: "דנה לוי", monthLabel: "אוקטובר 2026" });
     assert.ok(!without.includes("חיסכון אפשרי"));
   });
@@ -143,13 +144,13 @@ describe("waMonthlySummary — טקסט", () => {
     assert.ok(text.includes("לא היו טעינות החודש"));
     assert.ok(!text.includes("מספר טעינות"));
     assert.ok(!text.includes("שולם החודש"));
-    assert.ok(text.includes("יתרה נוכחית: ₪515"));
+    assert.ok(normTxt(text).includes("יתרה נוכחית: 515 ₪"));
   });
 
   it("חודש שולם־בלבד: שורת השולם מופיעה לצד 'לא היו טעינות'", () => {
     const text = waMonthlySummary(clientMonthlySummary(A, sessions, payments, Y, 10), { name: "דנה לוי", monthLabel: "נובמבר 2026" });
     assert.ok(text.includes("לא היו טעינות החודש"));
-    assert.ok(text.includes("שולם החודש: ₪500"));
+    assert.ok(normTxt(text).includes("שולם החודש: 500 ₪"));
   });
 
   it("יתרת זכות: ניסוח 'יש לך אצלי' כמו בהודעות הקיימות", () => {
@@ -159,7 +160,7 @@ describe("waMonthlySummary — טקסט", () => {
       [{ clientId: "c", date: "2026-10-06T12:00", amount: 180, method: "cash" }], Y, M);
     assert.equal(s.balance, -80);
     const text = waMonthlySummary(s, { name: "רוני", monthLabel: "אוקטובר 2026" });
-    assert.ok(text.includes("יש לך אצלי ₪80"));
+    assert.ok(normTxt(text).includes("יש לך אצלי 80 ₪"));
     assert.ok(!text.includes("יתרה נוכחית"));
   });
 

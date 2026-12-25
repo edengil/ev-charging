@@ -18,6 +18,7 @@ import {
   BILLING_PREMIUM_START_H,
   BILLING_PREMIUM_END_H
 } from "../../lib/ev-money.mjs";
+import { normTxt } from "../helpers/intl-norm.mjs";
 
 describe("שעות ידניות — פענוח HH:MM", () => {
   it("מפענח שעה תקינה", () => {
@@ -268,33 +269,33 @@ describe("הגנה מפני כפילות בשיוך טעינה לא מקוטלג
 describe("הודעת וואטסאפ — בלי כפילות סכום ללקוח חדש", () => {
   it("טעינה ראשונה (אין חוב קודם): הסכום מופיע פעם אחת בלבד", () => {
     const msg = waChargeMessage(50, 50);
-    assert.equal(msg, "היי מה קורה?\nיצא לך 50");
+    assert.equal(normTxt(msg), "היי מה קורה?\nיצא לך 50 ₪");
     assert.equal((msg.match(/50/g) || []).length, 1, `כפילות בהודעה: ${msg}`);
   });
 
   it("חוב קודם מעבר לטעינה: שתי שורות עם סכומים שונים", () => {
-    assert.equal(waChargeMessage(50, 80), "היי מה קורה?\nיצא בטעינה 50\nאנחנו על 80");
+    assert.equal(normTxt(waChargeMessage(50, 80)), "היי מה קורה?\nיצא בטעינה 50 ₪\nאנחנו על 80 ₪");
   });
 
   it("יתרת זכות: שורת זכות", () => {
-    assert.equal(waChargeMessage(50, -20), "היי מה קורה?\nיצא לך 50\nיש לך אצלי 20");
+    assert.equal(normTxt(waChargeMessage(50, -20)), "היי מה קורה?\nיצא לך 50 ₪\nיש לך אצלי 20 ₪");
   });
 
   it("מסולק: שורה אחת", () => {
-    assert.equal(waChargeMessage(50, 0), "היי מה קורה?\nיצא לך 50");
+    assert.equal(normTxt(waChargeMessage(50, 0)), "היי מה קורה?\nיצא לך 50 ₪");
   });
 
   it("לקוח עצמי: שורה אחת", () => {
-    assert.equal(waChargeMessage(50, 999, { isSelf: true }), "היי מה קורה?\nיצא לך 50");
+    assert.equal(normTxt(waChargeMessage(50, 999, { isSelf: true })), "היי מה קורה?\nיצא לך 50 ₪");
   });
 
   it("waDebtPing עם טעינה אחרונה ששווה ליתרה — בלי כפילות", () => {
     const msg = waDebtPing(50, 50);
-    assert.equal(msg, "היי מה קורה?\nיצא לך 50");
+    assert.equal(normTxt(msg), "היי מה קורה?\nיצא לך 50 ₪");
     assert.equal((msg.match(/50/g) || []).length, 1, `כפילות בהודעה: ${msg}`);
   });
 
   it("waDebtPing בלי טעינה אחרונה — תזכורת חוב", () => {
-    assert.equal(waDebtPing(80, 0), "היי מה קורה?\nאנחנו על 80");
+    assert.equal(normTxt(waDebtPing(80, 0)), "היי מה קורה?\nאנחנו על 80 ₪");
   });
 });

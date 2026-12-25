@@ -72,7 +72,7 @@ function SessionFormFields({
     lbl: "תעריף"
   }, /*#__PURE__*/React.createElement("div", {
     style: S.rg
-  }, [["auto", "אוטומטי", "cog"], ["regular", `רגיל ₪${getConfig().rateRegular}`, null], ["premium", `פרימיום ₪${getConfig().ratePremium}`, null], ["custom", "מותאם", "edit"]].map(([v, l, ic]) => /*#__PURE__*/React.createElement("label", {
+  }, [["auto", "אוטומטי", "cog"], ["regular", `רגיל ${ilsFull(getConfig().rateRegular)}`, null], ["premium", `פרימיום ${ilsFull(getConfig().ratePremium)}`, null], ["custom", "מותאם", "edit"]].map(([v, l, ic]) => /*#__PURE__*/React.createElement("label", {
     key: v,
     style: S.rlbl
   }, /*#__PURE__*/React.createElement("input", {
@@ -113,7 +113,7 @@ function SessionFormFields({
   }, parseFloat(adjust) > 0 ? /*#__PURE__*/React.createElement(Icon, {
     n: "plus",
     s: 12
-  }) : null, parseFloat(adjust) > 0 ? ` תוספת ₪${parseFloat(adjust)}` : `הנחה ₪${Math.abs(parseFloat(adjust))}`))), /*#__PURE__*/React.createElement(FG, {
+  }) : null, parseFloat(adjust) > 0 ? ` תוספת ${ilsFull(parseFloat(adjust))}` : `הנחה ${ilsFull(Math.abs(parseFloat(adjust)))}`))), /*#__PURE__*/React.createElement(FG, {
     lbl: "הערות"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
@@ -130,7 +130,7 @@ function SessionFormFields({
   }, /*#__PURE__*/React.createElement(Icon, {
     n: "check",
     s: 12
-  }), " אשראי · ללא חוב"), C.primary]] : [[`קוט״ש מנופח (${inflationPctLabel()})`, `${prev.kwhRaw} → ${prev.kwhInflated}`, null], ["תעריף", `₪${prev.rate} | ${prev.rateLabel}`, null], ["לחיוב (לפני תוספת)", ils(prev.amountBilled - (adjustVal || 0)), null], ...(adjustVal !== 0 ? [["תוספת/הנחה", `${adjustVal > 0 ? "+" : ""}${adjustVal}₪`, adjustVal > 0 ? C.warn : C.ok]] : []), ["סה״כ לחיוב", ils(prev.amountBilled), C.primaryStrong], ["עלות בפועל 🔒", `₪${(_prev$costToOwner = prev.costToOwner) === null || _prev$costToOwner === void 0 ? void 0 : _prev$costToOwner.toFixed(2)}`, C.meta], ["רווח", ilsFull(prev.profit), C.okInk]]).map(([lbl, val, color]) => /*#__PURE__*/React.createElement("div", {
+  }), " אשראי · ללא חוב"), C.primary]] : [[`קוט״ש מנופח (${inflationPctLabel()})`, `${prev.kwhRaw} → ${prev.kwhInflated}`, null], ["תעריף", `${ilsFull(prev.rate)} | ${prev.rateLabel}`, null], ["לחיוב (לפני תוספת)", ils(prev.amountBilled - (adjustVal || 0)), null], ...(adjustVal !== 0 ? [["תוספת/הנחה", `${adjustVal > 0 ? "+" : ""}${ilsFull(adjustVal)}`, adjustVal > 0 ? C.warn : C.ok]] : []), ["סה״כ לחיוב", ils(prev.amountBilled), C.primaryStrong], ["עלות בפועל 🔒", prev.costToOwner != null ? ilsFull(prev.costToOwner) : "", C.meta], ["רווח", ilsFull(prev.profit), C.okInk]]).map(([lbl, val, color]) => /*#__PURE__*/React.createElement("div", {
     key: lbl,
     style: S.pRow,
     "data-testid": lbl === "סה״כ לחיוב" ? "session-preview-billed" : lbl === "עלות בפועל 🔒" ? "session-preview-cost" : undefined

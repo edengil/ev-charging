@@ -148,7 +148,7 @@ async function refreshOwnerCostsFromWevo(force = false) {
       }
       persistConfig(patch);
       const winTxt = winOk ? ` · פיק ${mhMin(norm.ownerPeakStartMin)}–${mhMin(norm.ownerPeakEndMin)}` : "";
-      const msg = `תעריף Wevo עודכן אוטומטית: פיק ₪${norm.ownerPeak.toFixed(2)} · רגיל ₪${norm.ownerOff.toFixed(2)}${winTxt}`;
+      const msg = `תעריף Wevo עודכן אוטומטית: פיק ${ilsFull(norm.ownerPeak)} · רגיל ${ilsFull(norm.ownerOff)}${winTxt}`;
       try {
         pushWevoLog("tariff", msg, true);
       } catch {}

@@ -5,8 +5,14 @@
  * אין import/export — שמות ברמה העליונה משותפים לכל הבאנדל (ארכיטקטורת סקריפט יחיד).
  */
 // ── Utils ──────────────────────────────────────────────────────────────────
-const ils = n => `₪${Number(n).toFixed(0)}`;
-const ilsFull = n => `₪${Number(n).toFixed(2)}`;
+// פורמט מטבע תקני (גל UI יחידה 3, 25.12.2026): Intl.NumberFormat he-IL —
+// הסימן אחרי הסכום, קיבוץ אלפים, וסימני כיוון (RLM) מובנים בפלט.
+// ils = שקלים שלמים (עיגול), ilsFull = שתי עשרוניות. אסור להשוות את הפלט
+// לליטרלים ידניים בטסטים — מנרמלים קודם (tests/helpers/intl-norm.mjs).
+const ILS_FMT_WHOLE = new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS", maximumFractionDigits: 0 });
+const ILS_FMT_FULL = new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS" });
+const ils = n => ILS_FMT_WHOLE.format(Number(n));
+const ilsFull = n => ILS_FMT_FULL.format(Number(n));
 const fdate = d => new Date(d).toLocaleDateString("he-IL", {
   day: "2-digit",
   month: "2-digit",

@@ -648,7 +648,7 @@ function WevoHistoryView({
       fontWeight: 700,
       color: "#6B6B70"
     }
-  }, "₪", allTime.totalCost.toFixed(2))),
+  }, ilsFull(allTime.totalCost))),
   // Progress: orange (premium) on the LEFT visually
   h("div", {
     style: {
@@ -738,7 +738,7 @@ function WevoHistoryView({
       color: WEVO.text,
       fontWeight: 800
     }
-  }, "₪", monthStats.totalCost.toFixed(2)))), h("div", {
+  }, ilsFull(monthStats.totalCost)))), h("div", {
     style: {
       display: "flex",
       gap: 4,
@@ -944,7 +944,7 @@ function WevoHistoryView({
         direction: "ltr",
         textAlign: "left"
       }
-    }, "₪", s.cost.toFixed(2)), h("div", {
+    }, ilsFull(s.cost)), h("div", {
       style: {
         fontSize: 12,
         color: "#6B6B70",
@@ -1040,7 +1040,7 @@ function WevoHistoryView({
     style: {
       direction: "ltr"
     }
-  }, "₪", Number(rate).toFixed(2), '/קוט״ש')))), h("div", {
+  }, ilsFull(Number(rate)), '/קוט״ש')))), h("div", {
     style: {
       textAlign: "right",
       color: WEVO.muted,

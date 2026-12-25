@@ -278,7 +278,7 @@ function UncataloguedView({
         fontWeight: 600,
         whiteSpace: "nowrap"
       }
-    }, Number.isFinite(kwh) ? kwh.toFixed(2) + " קוט״ש" : "", cost != null && Number.isFinite(cost) ? " · ₪" + cost.toFixed(2) : "")), /*#__PURE__*/React.createElement("div", {
+    }, Number.isFinite(kwh) ? kwh.toFixed(2) + " קוט״ש" : "", cost != null && Number.isFinite(cost) ? " · " + ilsFull(cost) : "")), /*#__PURE__*/React.createElement("div", {
       style: {
         display: "flex",
         gap: 8

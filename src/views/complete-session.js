@@ -544,7 +544,7 @@ function CompleteSession({
         color: selected ? "#047857" : "#0f172a",
         whiteSpace: "nowrap"
       }
-    }, `₪${a.amount.toFixed(2)}`));
+    }, ilsFull(a.amount)));
   })), /*#__PURE__*/React.createElement(FG, {
     lbl: "התחלת חיוב"
   }, /*#__PURE__*/React.createElement("select", {
@@ -727,7 +727,7 @@ function CompleteSession({
     lbl: "תעריף"
   }, /*#__PURE__*/React.createElement("div", {
     style: S.rg
-  }, [["auto", "אוטומטי", "cog"], ["regular", `רגיל ₪${getConfig().rateRegular}`, null], ["premium", `פרימיום ₪${getConfig().ratePremium}`, null], ["custom", "מותאם", "edit"]].map(([v, l, ic]) => /*#__PURE__*/React.createElement("label", {
+  }, [["auto", "אוטומטי", "cog"], ["regular", `רגיל ${ilsFull(getConfig().rateRegular)}`, null], ["premium", `פרימיום ${ilsFull(getConfig().ratePremium)}`, null], ["custom", "מותאם", "edit"]].map(([v, l, ic]) => /*#__PURE__*/React.createElement("label", {
     key: v,
     style: S.rlbl
   }, /*#__PURE__*/React.createElement("input", {
@@ -770,7 +770,7 @@ function CompleteSession({
   }, /*#__PURE__*/React.createElement(Icon, {
     n: "check",
     s: 12
-  }), " אשראי · ללא חוב"), C.primary]] : [[`קוט״ש מנופח`, `${prev.kwhRaw} → ${prev.kwhInflated}`, null], ["תעריף", `₪${prev.rate} | ${prev.rateLabel}`, null], ["לחיוב (לפני תוספת)", ils(prev.amountBilled - adjVal), null], ...(adjVal !== 0 ? [["תוספת/הנחה", `${adjVal > 0 ? "+" : ""}${adjVal}₪`, adjVal > 0 ? C.warn : C.ok]] : []), ["סה״כ לחיוב", ils(prev.amountBilled), C.primaryStrong], ["עלות בפועל 🔒", `₪${(_prev$costToOwner2 = prev.costToOwner) === null || _prev$costToOwner2 === void 0 ? void 0 : _prev$costToOwner2.toFixed(2)}`, C.meta], ["רווח", ilsFull(prev.profit), C.okInk]]).map(([lbl, val, color]) => /*#__PURE__*/React.createElement("div", {
+  }), " אשראי · ללא חוב"), C.primary]] : [[`קוט״ש מנופח`, `${prev.kwhRaw} → ${prev.kwhInflated}`, null], ["תעריף", `${ilsFull(prev.rate)} | ${prev.rateLabel}`, null], ["לחיוב (לפני תוספת)", ils(prev.amountBilled - adjVal), null], ...(adjVal !== 0 ? [["תוספת/הנחה", `${adjVal > 0 ? "+" : ""}${ilsFull(adjVal)}`, adjVal > 0 ? C.warn : C.ok]] : []), ["סה״כ לחיוב", ils(prev.amountBilled), C.primaryStrong], ["עלות בפועל 🔒", prev.costToOwner != null ? ilsFull(prev.costToOwner) : "", C.meta], ["רווח", ilsFull(prev.profit), C.okInk]]).map(([lbl, val, color]) => /*#__PURE__*/React.createElement("div", {
     key: lbl,
     style: S.pRow
   }, /*#__PURE__*/React.createElement("span", {

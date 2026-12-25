@@ -1,4 +1,4 @@
-import { test, expect, openApp, CLIENT_A, CLIENT_SELF } from "../helpers/app.mjs";
+import { test, expect, openApp, CLIENT_A, CLIENT_SELF, normTxt } from "../helpers/app.mjs";
 
 // לקוח־הדמה "לא משויך" — נוצר אוטומטית בסנכרון Wevo לשורות־מראה לא־מזוהות.
 // אינו לקוח אמיתי: בלי חוב, בלי כפתורי מחיקה/ארכיון/עריכה, לא בבוחר הפאנל,
@@ -155,9 +155,12 @@ test.describe("unassigned — לקוח־הדמה «לא משויך»", () => {
       ]
     });
     await page.getByTestId("bottomnav-report").click();
-    // הכנסות החודש = רק טעינת השכן (₪140), לא ₪999 של המראה
-    await expect(page.getByText("₪140").first()).toBeVisible();
-    await expect(page.getByText("₪999")).toHaveCount(0);
+    // הכנסות החודש = רק טעינת השכן (140 ₪ בפורמט התקני), לא 999 של המראה.
+    // בפורמט הישן "₪999" לא היה מופיע כטקסט תקין בכלל; בפורמט החדש הסכום
+    // המנופח היה מופיע כ־"999.00 ₪"/"999 ₪" — מוודאים שאין זכר ל־999 עם ₪.
+    await expect.poll(async () => normTxt(await page.locator("body").innerText())).toContain("140 ₪");
+    const bodyTxt = normTxt(await page.locator("body").innerText());
+    expect(bodyTxt).not.toMatch(/999(\.00)? ₪/);
     // שורת הספירה: 1 לקוחות + 1 עצמי + 1 לא משויך
     await expect(page.getByText("+ 1 לא משויך")).toBeVisible();
     // בפירוט לפי לקוח אין שורת "לא משויך" (השם מופיע רק בצ׳יפ הספירה)

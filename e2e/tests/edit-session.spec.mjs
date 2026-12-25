@@ -1,4 +1,4 @@
-import { test, expect, openApp, CLIENT_A, CLIENT_SELF, DEFAULT_CONFIG } from "../helpers/app.mjs";
+import { test, expect, openApp, CLIENT_A, CLIENT_SELF, DEFAULT_CONFIG, normTxt } from "../helpers/app.mjs";
 
 test.describe("edit-session", () => {
   test("פתיחת עריכה לא מקפיצה חיוב ועלות", async ({ page }) => {
@@ -45,7 +45,8 @@ test.describe("edit-session", () => {
     await page.getByTestId(`client-card-${CLIENT_A.id}`).click();
     await page.getByTestId("session-edit-s-edit-1").click();
     await expect(page.getByTestId("session-preview")).toBeVisible();
-    await expect(page.getByTestId("session-preview-billed")).toContainText("₪88");
+    // פורמט תקני (גל UI יחידה 3): הסכום הוא "88 ₪" — מנרמלים סימני כיוון/NBSP
+    await expect.poll(async () => normTxt(await page.getByTestId("session-preview-billed").innerText())).toContain("88 ₪");
     await expect(page.getByTestId("session-preview-cost")).toContainText("17.40");
     await expect(page.getByText(/מוצגים הסכומים השמורים/)).toBeVisible();
   });

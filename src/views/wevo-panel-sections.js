@@ -65,7 +65,7 @@ function LiveMoneyBox({
       fontSize: 16,
       color: "#475569"
     }
-  }, "₪", est.wevoCost.toFixed(2))), !est.isSelf && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+  }, ilsFull(est.wevoCost))), !est.isSelf && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     style: {
       background: C.primarySoft,
       borderRadius: 10,
@@ -89,7 +89,7 @@ function LiveMoneyBox({
       color: C.meta,
       marginTop: 2
     }
-  }, est.calc.kwhInflated, ' קוט״ש מנופח · ₪', est.calc.rate, " · ", est.calc.rateLabel)), /*#__PURE__*/React.createElement("div", {
+  }, est.calc.kwhInflated, ' קוט״ש מנופח · ', ilsFull(est.calc.rate), " · ", est.calc.rateLabel)), /*#__PURE__*/React.createElement("div", {
     style: {
       background: "#ecfdf5",
       borderRadius: 10,
@@ -115,7 +115,7 @@ function LiveMoneyBox({
       display: "grid",
       gap: 2
     }
-  }, est.elec != null && /*#__PURE__*/React.createElement("div", null, "חשמל Wevo: ₪", Number(est.elec).toFixed(2), est.wevoCost != null ? ` · סה״כ Wevo: ₪${Number(est.wevoCost).toFixed(2)}` : ""), st.avgRateKW != null && /*#__PURE__*/React.createElement("div", null, "מהירות ממוצעת: ", Number(st.avgRateKW).toFixed(1), " kW", st.maxRateKW != null ? ` · מקס׳ ${Number(st.maxRateKW).toFixed(1)} kW` : ""), st.origin && /*#__PURE__*/React.createElement("div", null, "מקור: ", wevoOriginHe(st.origin))));
+  }, est.elec != null && /*#__PURE__*/React.createElement("div", null, "חשמל Wevo: ", ilsFull(est.elec), est.wevoCost != null ? ` · סה״כ Wevo: ${ilsFull(est.wevoCost)}` : ""), st.avgRateKW != null && /*#__PURE__*/React.createElement("div", null, "מהירות ממוצעת: ", Number(st.avgRateKW).toFixed(1), " kW", st.maxRateKW != null ? ` · מקס׳ ${Number(st.maxRateKW).toFixed(1)} kW` : ""), st.origin && /*#__PURE__*/React.createElement("div", null, "מקור: ", wevoOriginHe(st.origin))));
 }
 
 // ── WatchBanner: באנרי שומר שרת (באנר פעיל + כפתורי הפעלת שומר) ────
@@ -294,7 +294,7 @@ function PreauthControls({
     checked: preAuthPremium,
     onChange: onPreAuthPremiumChange,
     style: { width: 17, height: 17, accentColor: "#ea580c" }
-  }), `כולל פרימיום (₪${Number((getConfig() || {}).ratePremium || 0).toFixed(2)}/קוט״ש)`), /*#__PURE__*/React.createElement("label", {
+  }), `כולל פרימיום (${ilsFull(Number((getConfig() || {}).ratePremium || 0))}/קוט״ש)`), /*#__PURE__*/React.createElement("label", {
     style: {
       display: "inline-flex",
       alignItems: "center",
