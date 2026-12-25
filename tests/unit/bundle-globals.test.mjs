@@ -334,3 +334,13 @@ test("גופי ה־IIFE של הבאנדל רצים נקי וכל החשיפות 
     assert.deepEqual(undef, [], `${b.tag}: חשיפות שהערכן undefined`);
   }
 });
+
+test("אין קריאות לפונקציית־רפאים setPreAuthIntent ב־src (רגרסיית Honeybadger מ־19.12)", () => {
+  // הדשבורד האזין פעם לאירוע WEVO_AUTH_INTENT_EVENT וקרא ל־setPreAuthIntent —
+  // setter שלא הוגדר מעולם בשום מקום בבאנדל, אז כל שיגור של האירוע כשהדשבורד
+  // מורכב זרק ReferenceError בדפדפן (אובחן סופית מדייג'סט Honeybadger, 25.12).
+  // בעלי המצב האמיתיים: פאנל Wevo החי (setAuthIntentUi מקומי) והאחסון
+  // ב־40-wevo-sync (setWevoAuthIntent). המאזין המת הוסר מהדשבורד.
+  const hits = collectSrc("src").filter(s => s.includes("setPreAuthIntent"));
+  assert.deepEqual(hits, [], "נמצאה קריאה ל־setPreAuthIntent — פונקציה שלא קיימת בבאנדל");
+});

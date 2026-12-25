@@ -26,13 +26,6 @@ function Dashboard({
     return () => window.removeEventListener("ev-live-station", sync);
   }, []);
   useEffect(() => {
-    const sync = ev => {
-      setPreAuthIntent(ev && ev.detail !== undefined ? ev.detail : getWevoAuthIntent());
-    };
-    window.addEventListener(WEVO_AUTH_INTENT_EVENT, sync);
-    return () => window.removeEventListener(WEVO_AUTH_INTENT_EVENT, sync);
-  }, []);
-  useEffect(() => {
     // M20 (ביקורת 30.10): הדגל _alertedUnclosed נקרא כאן שנים אבל שום קוד לא
     // כתב אותו — ההתראה נורתה מחדש בכל כניסה לדשבורד. כעת כותבים אותו
     // כשההתראה נורית, ומנקים אותו מרשומה שכבר אינה מוכנה (שתהיה זכאית
