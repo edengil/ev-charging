@@ -17,7 +17,6 @@ const WEVO = {
   cardBg: "#FFFFFF",
   bg: "#FFFFFF"
 };
-const DAY_HE = ["יום א'", "יום ב'", "יום ג'", "יום ד'", "יום ה'", "יום ו'", "שבת"];
 const MONTH_SHORT = ["ינו'", "פבר'", "מרץ", "אפר'", "מאי", "יונ'", "יול'", "אוג'", "ספט'", "אוק'", "נוב'", "דצמ'"];
 
 function ownerPremRatio(s) {
@@ -34,40 +33,29 @@ function ownerPremRatio(s) {
   return Math.max(0, Math.min(1, peakOwnerMin / totalOwnerMin));
 }
 
+// פורמטי זמן/תאריך/משך מאוחדים למוסכמות האפליקציה (גל UI יחידה 4, 25.12.2026):
+// שעה 24 שעות דרך ftime, תאריך דרך fdate, משך כשעון H:MM דרך formatDurMins —
+// כמו בכל שאר המסכים. הפלט הישן (12 שעות עם לפנה״צ/אחה״צ, תאריך מילולי,
+// "3h 24m") מאופיין ב־tests/unit/wevo-history-formats.test.mjs.
 function fmtWevoTime(d) {
   const dt = new Date(d);
   if (isNaN(dt)) return "";
-  let h = dt.getHours();
-  const m = dt.getMinutes();
-  const ap = h < 12 ? 'לפנה"צ' : 'אחה"צ';
-  let h12 = h % 12;
-  if (h12 === 0) h12 = 12;
-  return `${h12}:${String(m).padStart(2, "0")} ${ap}`;
+  return ftime(dt);
 }
 
 function fmtWevoDate(d) {
   const dt = new Date(d);
   if (isNaN(dt)) return "";
-  const now = new Date();
-  const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const startThat = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
-  const diffDays = Math.round((startToday - startThat) / 86400000);
-  const t = fmtWevoTime(dt);
-  if (diffDays === 0) return `היום ${t}`;
-  if (diffDays === 1) return `אתמול ${t}`;
-  return `${DAY_HE[dt.getDay()]} ${dt.getDate()} ${MONTH_SHORT[dt.getMonth()]}, ${t}`;
+  return `${fdate(dt)} ${ftime(dt)}`;
 }
 
 function fmtDuration(s) {
   const notes = s.notes || "";
   const m1 = notes.match(/(\d+)\s*h\s*(\d+)\s*m/i);
-  if (m1) return `${m1[1]}h ${m1[2]}m`;
+  if (m1) return formatDurMins(Number(m1[1]) * 60 + Number(m1[2]));
   const m2 = notes.match(/(\d+)\s*:\s*(\d+)\s*h/i);
-  if (m2) return `${m2[1]}h ${m2[2]}m`;
-  if (s.durMin > 0) {
-    const mins = Math.round(Number(s.durMin));
-    return `${Math.floor(mins / 60)}h ${mins % 60}m`;
-  }
+  if (m2) return formatDurMins(Number(m2[1]) * 60 + Number(m2[2]));
+  if (s.durMin > 0) return formatDurMins(s.durMin);
   return "";
 }
 

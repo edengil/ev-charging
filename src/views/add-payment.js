@@ -83,6 +83,7 @@ function AddPayment({
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
     type: "number",
+    inputMode: "decimal",
     step: "1",
     value: amt,
     onChange: e => {
@@ -110,6 +111,7 @@ function AddPayment({
     lbl: "הערות"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
+    dir: "auto",
     value: notes,
     onChange: e => setNotes(e.target.value),
     placeholder: bal <= 0.01 ? "למשל: שולם מראש / מזומן מראש" : "אופציונלי"

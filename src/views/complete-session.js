@@ -756,6 +756,7 @@ function CompleteSession({
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
     type: "number",
+    inputMode: "decimal",
     step: "1",
     placeholder: "10 תוספת או -5 הנחה",
     value: adjust,

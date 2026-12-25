@@ -92,6 +92,7 @@ function SessionFormFields({
     type: "number",
     step: "0.01",
     inputMode: "decimal",
+    inputMode: "decimal",
     placeholder: "מחיר לקוט״ש, למשל 2.5",
     value: customRate,
     onChange: e => setCustomRate(e.target.value)
@@ -117,6 +118,7 @@ function SessionFormFields({
     lbl: "הערות"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
+    dir: "auto",
     value: notes,
     onChange: e => setNotes(e.target.value),
     placeholder: "אופציונלי"

@@ -60,6 +60,7 @@ function EditClient({
     lbl: "שם לקוח"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
+    dir: "auto",
     value: name,
     onChange: e => setName(e.target.value),
     placeholder: "שם מלא"
@@ -67,6 +68,8 @@ function EditClient({
     lbl: "מספר טלפון"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
+    type: "tel",
+    dir: "ltr",
     value: phone,
     onChange: e => setPhone(e.target.value),
     placeholder: "050-0000000",
@@ -97,6 +100,7 @@ function EditClient({
     lbl: "דגם רכב"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
+    dir: "auto",
     value: carModel,
     onChange: e => onModelChange(e.target.value),
     placeholder: "לדוגמה: איוניק 5",
@@ -112,6 +116,7 @@ function EditClient({
     lbl: "הערות"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
+    dir: "auto",
     value: notes,
     onChange: e => setNotes(e.target.value),
     placeholder: "אופציונלי"

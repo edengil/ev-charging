@@ -103,14 +103,14 @@ function ClientView({
     }
   }, c.name), /*#__PURE__*/React.createElement("div", {
     style: { ...S.cPhone, color: "rgba(255,255,255,.85)" }
-  }, c.phone || "אין טלפון"), formatClientCarLine(c) && /*#__PURE__*/React.createElement("div", {
+  }, c.phone ? /*#__PURE__*/React.createElement("bdi", null, formatPhoneDisplay(c.phone)) : "אין טלפון"), formatClientCarLine(c) && /*#__PURE__*/React.createElement("div", {
     style: {
       ...S.cPhone,
       marginTop: 2,
       color: "rgba(255,255,255,.85)",
       fontWeight: 600
     }
-  }, formatClientCarLine(c))), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("bdi", null, formatClientCarLine(c)))), /*#__PURE__*/React.createElement("span", {
     style: {
       ...S.pill(balPill.bg, balPill.ink),
       fontSize: 14,

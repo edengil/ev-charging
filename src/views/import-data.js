@@ -372,6 +372,7 @@ function ImportData({
     s: 14
   }), "נטענו " + (json.length / 1024).toFixed(0) + "KB — לחץ \"ייבא נתונים\" לאישור"), /*#__PURE__*/React.createElement("textarea", {
     "data-testid": "restore-textarea",
+    dir: "auto",
     style: {
       ...S.inp,
       height: 120,

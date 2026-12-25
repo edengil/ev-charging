@@ -48,6 +48,7 @@ function EditPayment({
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
     type: "number",
+    inputMode: "decimal",
     step: "1",
     value: amt,
     onChange: e => setAmt(e.target.value)
@@ -68,6 +69,7 @@ function EditPayment({
     lbl: "הערות"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
+    dir: "auto",
     value: notes,
     onChange: e => setNotes(e.target.value),
     placeholder: "אופציונלי"

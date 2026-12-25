@@ -61,6 +61,7 @@ function AddOpenSession({
     lbl: "הערות (אופציונלי)"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
+    dir: "auto",
     value: notes,
     onChange: e => setNotes(e.target.value),
     placeholder: "הערה..."

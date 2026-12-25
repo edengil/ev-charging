@@ -168,6 +168,7 @@ function AddSession({
   }, "ביטול"))), mode === "paste" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(FG, {
     lbl: "הדבק טקסט מאפליקציית Wevo"
   }, /*#__PURE__*/React.createElement("textarea", {
+    dir: "auto",
     style: {
       ...S.inp,
       height: 100,
@@ -209,7 +210,7 @@ function AddSession({
     style: {
       fontSize: 13
     }
-  }, ocrParsed.durMin ? `${Math.floor(ocrParsed.durMin / 60)}h ${ocrParsed.durMin % 60}m` : "לא זוהה")), /*#__PURE__*/React.createElement("div", {
+  }, ocrParsed.durMin ? formatDurMins(ocrParsed.durMin) : "לא זוהה")), /*#__PURE__*/React.createElement("div", {
     style: S.pRow
   }, /*#__PURE__*/React.createElement("span", {
     style: {

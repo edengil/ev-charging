@@ -33,6 +33,10 @@ function Icon(props) {
   const n = props.n;
   const s = props.s || 22;
   const w = props.w || 1.8;
+  // מירור RTL (גל UI יחידה 4): אייקון השליחה הוא אייקון כיווני — ב־RTL כיוון
+  // ה"קדימה" הוא שמאלה, לכן משקפים אותו אופקית. שאר האייקונים אינם כיווניים
+  // (chevR הוא כפתור החזרה ומצביע נכון ב־RTL — לא נוגעים בו).
+  const mirror = n === "send" ? { transform: "scaleX(-1)" } : null;
   return React.createElement("svg", {
     width: s,
     height: s,
@@ -42,7 +46,7 @@ function Icon(props) {
     strokeWidth: w,
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    style: Object.assign({ flexShrink: 0, display: "block" }, props.style),
+    style: Object.assign({ flexShrink: 0, display: "block" }, mirror, props.style),
     "aria-hidden": "true",
     dangerouslySetInnerHTML: { __html: ICON_PATHS[n] || "" }
   });

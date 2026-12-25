@@ -436,7 +436,7 @@ function Dashboard({
     "data-testid": `client-name-${c.id}`
   }, c.name), /*#__PURE__*/React.createElement("div", {
     style: S.cMeta
-  }, c.count, " טעינות", formatClientCarLine(c) ? ` · ${formatClientCarLine(c)}` : "")), /*#__PURE__*/React.createElement("div", {
+  }, c.count, " טעינות", formatClientCarLine(c) ? ` · \u2066${formatClientCarLine(c)}\u2069` : "")), /*#__PURE__*/React.createElement("div", {
     style: {
       marginRight: "auto"
     }
@@ -630,7 +630,7 @@ function ArchiveView({
     style: S.cName
   }, c.name), /*#__PURE__*/React.createElement("div", {
     style: S.cMeta
-  }, c.archived ? "הועבר ידנית לארכיון" : "לא פעיל (מעל חודש)", " · ", c.last ? `טעינה אחרונה ${fdateDay(c.last.date)}` : "בלי טעינות", formatClientCarLine(c) ? ` · ${formatClientCarLine(c)}` : "")), /*#__PURE__*/React.createElement("div", {
+  }, c.archived ? "הועבר ידנית לארכיון" : "לא פעיל (מעל חודש)", " · ", c.last ? `טעינה אחרונה ${fdateDay(c.last.date)}` : "בלי טעינות", formatClientCarLine(c) ? ` · \u2066${formatClientCarLine(c)}\u2069` : "")), /*#__PURE__*/React.createElement("div", {
     style: balanceBadgeStyle(c.balance, false)
   }, formatBalanceText(c.balance))), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -683,7 +683,7 @@ function ArchiveView({
     style: S.cName
   }, e.plugInTime ? fdateDay(e.plugInTime) : "—"), /*#__PURE__*/React.createElement("div", {
     style: S.cMeta
-  }, e.kwh != null ? Number(e.kwh).toFixed(2) + ' קוט״ש' : "", e.cost != null ? " · " + ilsFull(e.cost) : "", e.transactionId ? " · txn#" + e.transactionId : "")), /*#__PURE__*/React.createElement("button", {
+  }, e.kwh != null ? Number(e.kwh).toFixed(2) + ' קוט״ש' : "", e.cost != null ? /*#__PURE__*/React.createElement("bdi", null, " · " + ilsFull(e.cost)) : "", e.transactionId ? /*#__PURE__*/React.createElement("bdi", null, " · txn#" + e.transactionId) : "")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => go("client", e.assignedTo),
     style: {
@@ -717,7 +717,7 @@ function ArchiveView({
     style: S.cName
   }, e.plugInTime ? fdateDay(e.plugInTime) : "—"), /*#__PURE__*/React.createElement("div", {
     style: S.cMeta
-  }, e.kwh != null ? Number(e.kwh).toFixed(2) + ' קוט״ש' : "", e.cost != null ? " · " + ilsFull(e.cost) : "", e.transactionId ? " · txn#" + e.transactionId : ""))), /*#__PURE__*/React.createElement("div", {
+  }, e.kwh != null ? Number(e.kwh).toFixed(2) + ' קוט״ש' : "", e.cost != null ? /*#__PURE__*/React.createElement("bdi", null, " · " + ilsFull(e.cost)) : "", e.transactionId ? /*#__PURE__*/React.createElement("bdi", null, " · txn#" + e.transactionId) : ""))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       gap: 8,

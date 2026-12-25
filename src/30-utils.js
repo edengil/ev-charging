@@ -93,6 +93,15 @@ function carBrandLogoCandidates(brand) {
   return [...new Set(list)];
 }
 
+// פירמוט תצוגה למספר טלפון ישראלי (גל UI יחידה 4): 05X-XXX-XXXX לתצוגה
+// בלבד — האחסון לא משתנה. מספר שלא תואם את הדפוס הנייד (קווי/בינלאומי/חלקי)
+// מוצג כמות שהוא.
+function formatPhoneDisplay(phone) {
+  const digits = String(phone || "").replace(/\D/g, "");
+  if (/^05\d{8}$/.test(digits)) return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+  return phone || "";
+}
+
 function formatClientCarLine(client) {
   if (!client) return "";
   const brand = resolveClientCarBrand(client);
@@ -311,6 +320,7 @@ function WaDraftSheet() {
     style: { fontSize: 13, color: C.meta, lineHeight: 1.45, marginBottom: 10 }
   }, "כלום לא נשלח. אפשר לערוך, להעתיק, ורק אם מחליטים לפתוח וואטסאפ — השליחה נשארת אצלך."), /*#__PURE__*/React.createElement("textarea", {
     "data-testid": "wa-draft-text",
+    dir: "auto",
     value: draft.text,
     onChange: e => setDraft({ ...draft, text: e.target.value }),
     rows: 6,

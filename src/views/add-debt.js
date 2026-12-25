@@ -49,6 +49,7 @@ function AddDebt({
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
     type: "number",
+    inputMode: "decimal",
     step: "1",
     placeholder: "0",
     value: amount,
@@ -57,6 +58,7 @@ function AddDebt({
     lbl: "סיבה / הערה"
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,
+    dir: "auto",
     value: notes,
     onChange: e => setNotes(e.target.value),
     placeholder: "חוב ישן, הסכם מיוחד..."
