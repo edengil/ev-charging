@@ -54,8 +54,8 @@ function CloudGate({
       marginBottom: 14
     }
   }, isSetup
-    ? "בחר PIN אישי (4+ ספרות). הנתונים יישמרו בענן — גם אחרי התקנה מחדש בטלפון."
-    : "הזן את ה-PIN שלך כדי לשחזר לקוחות, טעינות ותשלומים."), /*#__PURE__*/React.createElement("input", {
+    ? "בחירת PIN אישי (4+ ספרות). הנתונים יישמרו בענן — גם אחרי התקנה מחדש בטלפון."
+    : "להזין את ה-PIN כדי לשחזר לקוחות, טעינות ותשלומים."), /*#__PURE__*/React.createElement("input", {
     style: {
       ...S.inp,
       marginBottom: 10,

@@ -318,7 +318,7 @@ function ImportData({
       color: C.body,
       marginBottom: 8
     }
-  }, "בחר קובץ גיבוי מהמכשיר (מומלץ) או הדבק ידנית למטה"), /*#__PURE__*/React.createElement("label", {
+  }, "בחירת קובץ גיבוי מהמכשיר (מומלץ) או הדבקה ידנית למטה"), /*#__PURE__*/React.createElement("label", {
     style: {
       display: "block",
       background: "#0369a1",
@@ -370,7 +370,7 @@ function ImportData({
   }, /*#__PURE__*/React.createElement(Icon, {
     n: "check",
     s: 14
-  }), "נטענו " + (json.length / 1024).toFixed(0) + "KB — לחץ \"ייבא נתונים\" לאישור"), /*#__PURE__*/React.createElement("textarea", {
+  }), "נטענו " + (json.length / 1024).toFixed(0) + "KB — לאישור יש ללחוץ \"ייבא נתונים\""), /*#__PURE__*/React.createElement("textarea", {
     "data-testid": "restore-textarea",
     dir: "auto",
     style: {

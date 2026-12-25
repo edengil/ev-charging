@@ -366,7 +366,7 @@ function ClientView({
         color: deltaColor,
         letterSpacing: -0.3
       }
-    }, selfClient && e.kind === "session" ? ilsFull(e.showAmount) : `${e.delta > 0 ? "+" : e.delta < 0 ? "−" : ""}${ils(Math.abs(e.showAmount))}`), !selfClient && /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("bdi", null, selfClient && e.kind === "session" ? ilsFull(e.showAmount) : `${e.delta > 0 ? "+" : e.delta < 0 ? "−" : ""}${ils(Math.abs(e.showAmount))}`)), !selfClient && /*#__PURE__*/React.createElement("div", {
       style: {
         fontSize: 13,
         fontWeight: 700,
@@ -724,7 +724,7 @@ function ClientView({
         ...S.rAmt,
         color: p.method === "debt" ? C.err : C.ok
       }
-    }, p.method === "debt" ? `+${ils(Math.abs(p.amount))} חוב` : `-${ils(Math.abs(p.amount))}`), /*#__PURE__*/React.createElement("button", {
+    }, p.method === "debt" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("bdi", null, `+${ils(Math.abs(p.amount))}`), " חוב") : /*#__PURE__*/React.createElement("bdi", null, `-${ils(Math.abs(p.amount))}`)), /*#__PURE__*/React.createElement("button", {
       onClick: () => onEditPayment(p.id),
       style: {
         ...S.btnXS(C.primarySoft, C.primaryInk),

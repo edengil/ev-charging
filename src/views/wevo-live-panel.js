@@ -380,7 +380,7 @@ function WevoLivePanel({
         clearAuthIntent("אישור ראשון הושלם · ממתין להוראה לפרימיום או לרגיל");
         setErr("");
         pushWevoLog("authorize", "אישור ראשון (חיבור) הושלם — בלי פרימיום", true);
-        appAlert("חיבור אושר — לאישור פרימיום או המתנה לרגיל לחץ על הכפתור", "ok", 6000);
+        appAlert("חיבור אושר — לאישור פרימיום או המתנה לרגיל יש ללחוץ על הכפתור", "ok", 6000);
         return "first-done";
       }
       if (offPeakMode && isOffPeakPreauthQueuedOk(finalState, isOwnerPeakNow())) {

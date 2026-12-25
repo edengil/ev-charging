@@ -159,7 +159,7 @@ function SettingsView({
       fontWeight: 700,
       color: C.warnInk
     }
-  }, "עלות בעלים (מה שאתה משלם)")), /*#__PURE__*/React.createElement(FG, {
+  }, "עלות בעלים (התשלום בפועל)")), /*#__PURE__*/React.createElement(FG, {
     lbl: `עלות פיק (${mhMin(cfg.ownerPeakStartMin != null ? cfg.ownerPeakStartMin : DEFAULT_CONFIG.ownerPeakStartMin)}–${mhMin(cfg.ownerPeakEndMin != null ? cfg.ownerPeakEndMin : DEFAULT_CONFIG.ownerPeakEndMin)}, ימי חול) ₪/קוט״ש`
   }, /*#__PURE__*/React.createElement("input", {
     style: S.inp,

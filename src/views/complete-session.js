@@ -424,7 +424,7 @@ function CompleteSession({
   }, /*#__PURE__*/React.createElement(Icon, {
     n: "alert",
     s: 16
-  }), "מוצגים נתוני מעקב חי אחרונים — עדיין לא אומתו מול Wevo. לחץ ״רענן מ-Wevo״ לפני שמירה.") : /*#__PURE__*/React.createElement(React.Fragment, null, wevoFetchErr ? /*#__PURE__*/React.createElement("span", {
+  }), "מוצגים נתוני מעקב חי אחרונים — עדיין לא אומתו מול Wevo. לפני שמירה יש לרענן מ-Wevo.") : /*#__PURE__*/React.createElement(React.Fragment, null, wevoFetchErr ? /*#__PURE__*/React.createElement("span", {
     style: {
       color: C.errInk,
       fontWeight: 700
