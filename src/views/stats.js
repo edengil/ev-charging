@@ -152,7 +152,7 @@ function StatsView({
       h("span", { style: S.chip(C.primarySoft, C.primaryInk) },
         h(Icon, { n: "clock", s: 15 }),
         (isCurMonth ? `קצב עד היום (יום ${paceDay})` : `קצב עד יום ${paceDay}`), ": ", ilsFull(profitMTD),
-        paceDelta != null && h("span", { style: { display: "inline-flex", alignItems: "center", gap: 2, marginRight: 6 } },
+        paceDelta != null && h("span", { style: { display: "inline-flex", alignItems: "center", gap: 2, marginInlineStart: 6 } },
           h(Icon, { n: "chevD", s: 12, style: { transform: paceDelta >= 0 ? "rotate(180deg)" : "none" } }),
           Math.abs(paceDelta), "%"))),
     h("div", { style: { fontSize: 13, color: C.meta, marginBottom: 14 } },
@@ -162,8 +162,8 @@ function StatsView({
     h("div", { style: S.statBox },
       h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "טעינות לקוחות"), h("span", { style: { fontWeight: 700 } },
         cur.count,
-        cur.selfCount > 0 ? h("span", { style: { color: C.meta, fontSize: 13, fontWeight: 500, marginRight: 6 } }, "+ ", cur.selfCount, " עצמי") : null,
-        cur.unassignedCount > 0 ? h("span", { style: { color: C.meta, fontSize: 13, fontWeight: 500, marginRight: 6 } }, "+ ", cur.unassignedCount, " לא משויך") : null
+        cur.selfCount > 0 ? h("span", { style: { color: C.meta, fontSize: 13, fontWeight: 500, marginInlineStart: 6 } }, "+ ", cur.selfCount, " עצמי") : null,
+        cur.unassignedCount > 0 ? h("span", { style: { color: C.meta, fontSize: 13, fontWeight: 500, marginInlineStart: 6 } }, "+ ", cur.unassignedCount, " לא משויך") : null
       )),
       h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "סה״כ קוט״ש (לקוחות)"), h("span", { style: { fontWeight: 700 } }, cur.kwh)),
       cur.count > 0 && h(React.Fragment, null,
@@ -187,8 +187,8 @@ function StatsView({
           h("span", { style: { fontWeight: 700, color: c.isSelf ? C.primary : C.primaryStrong } },
             c.isSelf ? `${ilsFull(c.billed)} עלות` : ils(c.billed)
           ),
-          !c.isSelf && h("span", { style: { color: C.ok, fontSize: 13, marginRight: 6 } }, "רווח ", ilsFull(c.profit)),
-          !c.isSelf && shiftByClient[c.id] && h("span", { style: { color: C.ok, fontSize: 13, marginRight: 6 } }, "חיסכון בהסטה ≈ ", ilsFull(shiftByClient[c.id].saving))
+          !c.isSelf && h("span", { style: { color: C.ok, fontSize: 13, marginInlineStart: 6 } }, "רווח ", ilsFull(c.profit)),
+          !c.isSelf && shiftByClient[c.id] && h("span", { style: { color: C.ok, fontSize: 13, marginInlineStart: 6 } }, "חיסכון בהסטה ≈ ", ilsFull(shiftByClient[c.id].saving))
         )
       ))
     ),
@@ -215,7 +215,7 @@ function StatsView({
             }
           })
         ),
-        h("span", { style: { width: 72, fontSize: 13, fontWeight: 700, textAlign: "left", color: C.body } }, ilsFull(gm.profit))
+        h("span", { style: { width: 72, fontSize: 13, fontWeight: 700, textAlign: "end", color: C.body } }, ilsFull(gm.profit))
       ))
     ),
     h("div", { style: { ...S.statBox, borderTop: "3px solid " + C.primaryStrong } },

@@ -497,7 +497,7 @@ function App() {
       } else if (check.reason === "missing_client") {
         toast$("לא ניתן לשמור תשלום — חסר לקוח", "err");
       } else {
-        toast$("לא ניתן לשמור תשלום — הזן סכום גדול מ־0", "err");
+        toast$("לא ניתן לשמור תשלום — נדרש סכום גדול מ־0", "err");
       }
       return false;
     }

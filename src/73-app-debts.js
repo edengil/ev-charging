@@ -34,7 +34,7 @@ function DebtsSendView({
       marginBottom: 12,
       lineHeight: 1.45
     }
-  }, "כל כפתור פותח טיוטה. כלום לא נשלח עד שאתה מחליט."), list.map(c => {
+  }, "כל כפתור פותח טיוטה. כלום לא נשלח לפני החלטה."), list.map(c => {
     const lastAmt = c.last ? c.last.amountBilled : 0;
     return /*#__PURE__*/React.createElement("div", {
       key: c.id,
@@ -77,7 +77,7 @@ function DebtsSendView({
           text: waDebtPing(c.balance, lastAmt)
         });
       },
-      style: { ...S.btnXS("#fff", C.body), border: "1px solid #e2e8f0" }
+      style: { ...S.btnXS("#fff", C.body), border: "1px solid " + C.line }
     }, "תזכורת")));
   }));
 }

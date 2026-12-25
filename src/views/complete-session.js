@@ -418,7 +418,7 @@ function CompleteSession({
       display: "inline-flex",
       alignItems: "center",
       gap: 7,
-      color: "#92400e",
+      color: C.warnInk,
       fontWeight: 700
     }
   }, /*#__PURE__*/React.createElement(Icon, {
@@ -442,7 +442,7 @@ function CompleteSession({
     style: {
       color: C.meta,
       fontSize: 13,
-      marginRight: 6
+      marginInlineStart: 6
     }
   }, "txn#", openSession.wevoTxnId)), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -475,7 +475,7 @@ function CompleteSession({
       marginBottom: 12,
       fontSize: 13,
       fontWeight: 600,
-      color: "#0f172a",
+      color: C.ink,
       cursor: "pointer"
     }
   }, /*#__PURE__*/React.createElement("input", {
@@ -512,11 +512,11 @@ function CompleteSession({
         alignItems: "center",
         gap: 8,
         width: "100%",
-        textAlign: "right",
+        textAlign: "start",
         padding: "9px 11px",
         marginBottom: 6,
         borderRadius: 10,
-        border: selected ? "1.5px solid #059669" : "1.5px solid #e2e8f0",
+        border: selected ? "1.5px solid #059669" : "1.5px solid " + C.line,
         background: selected ? "#ecfdf5" : "#fff",
         cursor: "pointer",
         fontSize: 13
@@ -524,15 +524,15 @@ function CompleteSession({
     }, /*#__PURE__*/React.createElement("span", {
       style: { flex: 1, lineHeight: 1.45 }
     }, /*#__PURE__*/React.createElement("span", {
-      style: { fontWeight: 700, color: "#0f172a" }
+      style: { fontWeight: 700, color: C.ink }
     }, a.label), /*#__PURE__*/React.createElement("span", {
       style: { display: "block", fontSize: 13, color: "#64748b" }
     }, a.range, " · ", formatDurMins(a.mins))), isMax && /*#__PURE__*/React.createElement("span", {
       style: {
         fontSize: 13,
         fontWeight: 800,
-        color: "#047857",
-        background: "#d1fae5",
+        color: C.ok,
+        background: C.okSoft,
         borderRadius: 999,
         padding: "2px 7px",
         whiteSpace: "nowrap"
@@ -541,7 +541,7 @@ function CompleteSession({
       style: {
         fontWeight: 800,
         fontSize: 15,
-        color: selected ? "#047857" : "#0f172a",
+        color: selected ? C.ok : C.ink,
         whiteSpace: "nowrap"
       }
     }, ilsFull(a.amount)));

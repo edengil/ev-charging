@@ -18,7 +18,7 @@ function ActiveChargeCards({ openCards, clients, onComplete, onDelOpen }) {
       key: o.id,
       style: {
         background: "#fff",
-        borderInlineStart: "4px solid #0ea5c6",
+        borderInlineStart: "4px solid " + C.primary,
         borderRadius: 12,
         padding: 14,
         marginBottom: 10,
@@ -28,11 +28,11 @@ function ActiveChargeCards({ openCards, clients, onComplete, onDelOpen }) {
       style: { display: "flex", alignItems: "center", gap: 8 }
     }, /*#__PURE__*/React.createElement("span", {
       className: "ev-live-dot",
-      style: { width: 10, height: 10, borderRadius: "50%", background: "#0ea5c6", display: "inline-block" }
+      style: { width: 10, height: 10, borderRadius: "50%", background: C.primary, display: "inline-block" }
     }), /*#__PURE__*/React.createElement("div", {
       style: { fontSize: 16, fontWeight: 800, color: C.ink }
     }, (cl && cl.name) || "בלי לקוח"), /*#__PURE__*/React.createElement("div", {
-      style: { ...S.num, fontSize: 13, color: C.meta, marginRight: "auto", display: "flex", alignItems: "center", gap: 4 }
+      style: { ...S.num, fontSize: 13, color: C.meta, marginInlineStart: "auto", display: "flex", alignItems: "center", gap: 4 }
     }, /*#__PURE__*/React.createElement(Icon, { n: "clock", s: 14 }), elapsed)), o.liveKwh != null && /*#__PURE__*/React.createElement("div", {
       style: { ...S.num, fontSize: 13, color: C.body, marginTop: 6, fontWeight: 700 }
     }, Number(o.liveKwh).toFixed(2), ' קוט״ש'), /*#__PURE__*/React.createElement("button", {
@@ -56,7 +56,7 @@ function MonthHero({ moKwh, moRev, weekKwh, maxWeekKwh }) {
   const labels = ["לפני 3", "לפני 2", "שבוע שעבר", "השבוע"];
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "linear-gradient(135deg,#0e7490,#0ea5c6)",
+      background: `linear-gradient(135deg,${C.primaryStrong},${C.primary})`,
       borderRadius: 16,
       padding: 18,
       marginBottom: 14,
@@ -160,18 +160,18 @@ function CheapWindowCard({
   }, /*#__PURE__*/React.createElement("div", {
     style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }
   }, /*#__PURE__*/React.createElement(Icon, { n: "zap", s: 18 }), /*#__PURE__*/React.createElement("span", {
-    style: { fontWeight: 700, fontSize: 13, color: "#334155" }
+    style: { fontWeight: 700, fontSize: 13, color: C.body }
   }, "חלונות טעינה זולים"), /*#__PURE__*/React.createElement("span", {
-    style: { ...S.pill(st.premiumNow ? C.warnSoft : C.okSoft, st.premiumNow ? C.warnInk : C.okInk), marginRight: "auto" }
+    style: { ...S.pill(st.premiumNow ? C.warnSoft : C.okSoft, st.premiumNow ? C.warnInk : C.okInk), marginInlineStart: "auto" }
   }, st.premiumNow ? "פרימיום עכשיו" : "זול עכשיו")), /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 13, color: "#334155", marginBottom: 4 }
+    style: { fontSize: 13, color: C.body, marginBottom: 4 }
   }, statusText), /*#__PURE__*/React.createElement("div", {
     style: { fontSize: 12, color: C.meta }
   }, "פרימיום ללקוחות: ", winLbl, " · רגיל ", ilsFull(cfg.rateRegular), " · פרימיום ", /*#__PURE__*/React.createElement("span", {
     style: { whiteSpace: "nowrap" }
   }, ilsFull(cfg.ratePremium), " לקוט״ש")), month.total > 0 && /*#__PURE__*/React.createElement("div", {
     "data-testid": "cheap-window-month-saving",
-    style: { fontSize: 13, color: "#334155", marginTop: 8 }
+    style: { fontSize: 13, color: C.body, marginTop: 8 }
   }, "חיסכון אפשרי החודש: כ־", /*#__PURE__*/React.createElement("span", {
     style: { fontWeight: 800, color: C.ok }
   }, ils(month.total)), /*#__PURE__*/React.createElement("div", {

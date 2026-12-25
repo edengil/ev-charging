@@ -270,7 +270,7 @@ function ImportData({
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       color: C.meta,
-      marginLeft: 6
+      marginInlineEnd: 6
     }
   }, row.at ? ftime(new Date(row.at).toISOString()) : ""), " ", row.ok ? /*#__PURE__*/React.createElement(Icon, {
     n: "check",

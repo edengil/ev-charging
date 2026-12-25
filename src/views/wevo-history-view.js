@@ -539,7 +539,7 @@ function WevoHistoryView({
       fontSize: 22,
       color: WEVO.text,
       direction: "rtl",
-      textAlign: "right",
+      textAlign: "start",
       paddingTop: 4,
       letterSpacing: "-0.01em"
     }
@@ -579,7 +579,7 @@ function WevoHistoryView({
       fontSize: 12.5,
       color: WEVO.muted,
       marginBottom: 12,
-      textAlign: "right",
+      textAlign: "start",
       lineHeight: 1.35
     }
   }, totalLabel, rangeLabel ? ` (${rangeLabel})` : ""), h("div", {
@@ -687,7 +687,7 @@ function WevoHistoryView({
     style: {
       color: "#B0B0B5",
       fontSize: 12,
-      marginRight: 2
+      marginInlineStart: 2
     }
   }, "▾")), circleBtn("›", () => shiftMonth(-1))),
 
@@ -904,7 +904,7 @@ function WevoHistoryView({
     }), h("div", {
       style: {
         flex: 1,
-        textAlign: "right",
+        textAlign: "start",
         minWidth: 0
       }
     }, h("div", {
@@ -921,7 +921,7 @@ function WevoHistoryView({
       }
     }, "בית | ", sessionTypeLabel(s.ratio))), h("div", {
       style: {
-        textAlign: "left",
+        textAlign: "end",
         flexShrink: 0
       }
     }, h("div", {
@@ -939,7 +939,7 @@ function WevoHistoryView({
         marginTop: 3,
         whiteSpace: "nowrap",
         direction: "rtl",
-        textAlign: "left"
+        textAlign: "end"
       }
     }, s.kwh.toFixed(2), ' קוט״ש', dur ? `  ${dur}` : "")));
   }),
@@ -1030,7 +1030,7 @@ function WevoHistoryView({
     }
   }, ilsFull(Number(rate)), '/קוט״ש')))), h("div", {
     style: {
-      textAlign: "right",
+      textAlign: "start",
       color: WEVO.muted,
       fontSize: 13
     }

@@ -134,7 +134,7 @@ function EditPayment({
       padding: "8px 18px",
       fontWeight: 700,
       cursor: "pointer",
-      marginLeft: 8
+      marginInlineEnd: 8
     },
     onClick: () => onDelete(p.id)
   }, "כן, מחק"), /*#__PURE__*/React.createElement("button", {

@@ -41,7 +41,7 @@ const C = {
   el.id = "ev-ds-css";
   el.textContent =
     "button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{" +
-    "outline:2px solid #0ea5c6;outline-offset:2px;border-radius:8px}" +
+    "outline:2px solid " + C.primary + ";outline-offset:2px;border-radius:8px}" +
     "@keyframes evPulse{0%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}100%{transform:scale(1);opacity:1}}" +
     ".ev-live-dot{animation:evPulse 1.6s ease-in-out infinite}" +
     "@keyframes evSpin{to{transform:rotate(360deg)}}" +
@@ -80,7 +80,7 @@ const S = {
     margin: "0 auto"
   },
   header: {
-    background: "linear-gradient(180deg, #ffffff 0%, #f0fafc 100%)",
+    background: `linear-gradient(180deg, ${C.card} 0%, #f0fafc 100%)`,
     borderBottom: "1px solid #d9eef5",
     position: "sticky",
     top: 0,
@@ -169,7 +169,7 @@ const S = {
     flex: "1 1 108px",
     minHeight: 44,
     background: C.card,
-    border: "1px solid #e2e8f0",
+    border: "1px solid " + C.line,
     borderRadius: 12,
     color: C.body,
     fontWeight: 600,
@@ -226,7 +226,7 @@ const S = {
       width: sz,
       height: sz,
       borderRadius: "50%",
-      background: "linear-gradient(135deg,#0ea5c6,#0e7490)",
+      background: `linear-gradient(135deg,${C.primary},${C.primaryStrong})`,
       color: "#fff",
       display: "flex",
       alignItems: "center",
@@ -305,7 +305,7 @@ const S = {
       color: a ? C.primaryStrong : C.meta,
       cursor: "pointer",
       fontWeight: a ? 700 : 500,
-      borderBottom: a ? "2px solid #0ea5c6" : "none",
+      borderBottom: a ? "2px solid " + C.primary : "none",
       marginBottom: a ? -2 : 0,
       fontFamily: "inherit"
     };
@@ -368,7 +368,7 @@ const S = {
     textAlign: "center",
     color: C.meta,
     background: C.card,
-    border: "1px solid #e2e8f0",
+    border: "1px solid " + C.line,
     borderRadius: 12,
     padding: "24px 16px",
     fontSize: 14,
@@ -581,7 +581,7 @@ const S = {
   hero: {
     borderRadius: 16,
     padding: "18px 18px",
-    background: "linear-gradient(135deg,#0e7490,#0278b8)",
+    background: `linear-gradient(135deg,${C.primaryStrong},#0278b8)`,
     color: "#fff",
     boxShadow: C.shadowPop,
     marginBottom: 16,
@@ -591,7 +591,7 @@ const S = {
   heroErr: {
     borderRadius: 16,
     padding: "18px 18px",
-    background: "linear-gradient(135deg,#991b1b,#dc2626)",
+    background: `linear-gradient(135deg,${C.errInk},#dc2626)`,
     color: "#fff",
     boxShadow: C.shadowPop,
     marginBottom: 16,

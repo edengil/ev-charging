@@ -73,7 +73,7 @@ function BottomNav({ view, go }) {
       background: "rgba(255,255,255,0.88)",
       backdropFilter: "blur(14px)",
       WebkitBackdropFilter: "blur(14px)",
-      border: "1px solid #e2e8f0",
+      border: "1px solid " + C.line,
       borderRadius: 22,
       boxShadow: "0 8px 28px rgba(15, 23, 42, 0.14)",
       zIndex: 60,
@@ -106,7 +106,7 @@ function BottomNav({ view, go }) {
         flexDirection: "column",
         alignItems: "center",
         gap: 2,
-        color: active ? "#0e7490" : "#64748b",
+        color: active ? C.primaryStrong : "#64748b",
         fontFamily: "'Heebo', sans-serif",
         fontSize: 13,
         fontWeight: active ? 800 : 600
@@ -149,7 +149,7 @@ function BottomNav({ view, go }) {
         width: 18,
         height: 3,
         borderRadius: 2,
-        background: "#0ea5c6",
+        background: C.primary,
         marginTop: 1
       }
     }));

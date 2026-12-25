@@ -49,7 +49,7 @@ function WevoActionRow({
       padding: "11px 12px",
       fontWeight: 800,
       fontSize: 14,
-      color: "#047857",
+      color: C.ok,
       textAlign: "center"
     }
   }, "✓ בטעינה — מאושר") : intentActive && waitingAuth ? /*#__PURE__*/React.createElement("div", {
@@ -61,7 +61,7 @@ function WevoActionRow({
       padding: "11px 12px",
       fontWeight: 800,
       fontSize: 14,
-      color: isOffPeakIntent || isFirstAuthIntent ? "#047857" : "#c2410c",
+      color: isOffPeakIntent || isFirstAuthIntent ? C.ok : "#c2410c",
       textAlign: "center"
     },
     "data-testid": "wevo-auto-auth-status"
@@ -76,7 +76,7 @@ function WevoActionRow({
         : `ממשיך לנסות כולל פרימיום${authAttemptsUi ? ` · ${authAttemptsUi}` : ""}`) : isSelfSelected || !cid ? /*#__PURE__*/React.createElement("button", {
     style: {
       ...S.btnP,
-      background: authBusy ? "#93c5fd" : peakNow ? "#ea580c" : "#0ea5c6",
+      background: authBusy ? "#93c5fd" : peakNow ? "#ea580c" : C.primary,
       padding: "11px 12px",
       flex: "1 1 160px",
       display: "inline-flex",

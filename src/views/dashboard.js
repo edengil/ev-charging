@@ -200,12 +200,12 @@ function Dashboard({
     style: {
       fontWeight: 700,
       fontSize: 13,
-      color: "#334155"
+      color: C.body
     }
   }, "גבייה החודש"), coll.pct != null && /*#__PURE__*/React.createElement("span", {
     style: {
       background: "#dcfce7",
-      color: "#065f46",
+      color: C.okInk,
       borderRadius: 999,
       padding: "3px 10px",
       fontSize: 12,
@@ -214,14 +214,14 @@ function Dashboard({
   }, coll.pct, "% שולם")), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#334155",
+      color: C.body,
       marginBottom: 8
     }
   }, "נגבה ", ils(coll.collected), " מתוך ", ils(coll.billed), " שחויבו החודש"), coll.pct != null && /*#__PURE__*/React.createElement("div", {
     style: {
       height: 8,
       borderRadius: 999,
-      background: "#e2e8f0",
+      background: C.line,
       overflow: "hidden",
       marginBottom: 8
     }
@@ -241,24 +241,24 @@ function Dashboard({
   }, "חוב פתוח כולל (כל החודשים): ", ils(totBal))), /*#__PURE__*/React.createElement("div", {
     style: {
       background: paceDelta == null ? "#f8fafc" : paceDelta >= 0 ? "#f0fdf4" : "#fef2f2",
-      border: `1px solid ${paceDelta == null ? "#e2e8f0" : paceDelta >= 0 ? "#bbf7d0" : "#fecaca"}`,
+      border: `1px solid ${paceDelta == null ? C.line : paceDelta >= 0 ? "#bbf7d0" : "#fecaca"}`,
       borderRadius: 12,
       padding: "10px 12px",
       marginBottom: 14,
       fontSize: 13,
       lineHeight: 1.45,
-      color: "#334155"
+      color: C.body
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontWeight: 700,
       marginBottom: 4,
-      color: paceDelta == null ? "#475569" : paceDelta >= 0 ? "#065f46" : "#991b1b"
+      color: paceDelta == null ? "#475569" : paceDelta >= 0 ? C.okInk : C.errInk
     }
   }, "קצב רווח עד היום (לקוחות)"), /*#__PURE__*/React.createElement("div", null, ilsFull(profitMTD), " עד יום ", paceDay, " · חודש שעבר עד אותו יום: ", ilsFull(profitPrevMTD), paceDelta != null ? /*#__PURE__*/React.createElement("span", {
     style: {
       fontWeight: 700,
-      marginRight: 6,
+      marginInlineStart: 6,
       color: paceDelta >= 0 ? "#059669" : "#dc2626"
     }
   }, paceDelta >= 0 ? "▲" : "▼", Math.abs(paceDelta), "%") : null), /*#__PURE__*/React.createElement("div", {
@@ -403,7 +403,7 @@ function Dashboard({
   }, sorted.length === 0 && (archivedCount > 0 ? /*#__PURE__*/React.createElement(EmptyState, {
     icon: "archive",
     title: "כל הלקוחות בארכיון",
-    sub: "לחץ «ארכיון» למעלה כדי לצפות בהם או לשחזר.",
+    sub: "אפשר לצפות בהם ולשחזר אותם בלחיצה על «ארכיון» למעלה.",
     actionLabel: "פתח ארכיון",
     onAction: () => go("archive")
   }) : /*#__PURE__*/React.createElement(EmptyState, {
@@ -438,7 +438,7 @@ function Dashboard({
     style: S.cMeta
   }, c.count, " טעינות", formatClientCarLine(c) ? ` · \u2066${formatClientCarLine(c)}\u2069` : "")), /*#__PURE__*/React.createElement("div", {
     style: {
-      marginRight: "auto"
+      marginInlineStart: "auto"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: balanceBadgeStyle(c.balance, c.isSelf),
@@ -517,7 +517,7 @@ function Dashboard({
       flexDirection: "column",
       alignItems: "center",
       gap: 8,
-      borderTop: "1px solid #e2e8f0"
+      borderTop: "1px solid " + C.line
     },
     "aria-label": "סימן מסחרי Eden Gil"
   }, /*#__PURE__*/React.createElement(BrandMark, {
@@ -558,7 +558,7 @@ function ArchiveView({
   const uncatPlain = useMemo(() => (archivedUncat || []).filter(e => e && !e.assignedTo), [archivedUncat]);
   const uncatSectionStyle = {
     background: "#f8fafc",
-    border: "1.5px solid #e2e8f0",
+    border: "1.5px solid " + C.line,
     borderRadius: 12,
     padding: 14,
     marginBottom: 14,
@@ -567,7 +567,7 @@ function ArchiveView({
   const uncatTitleStyle = {
     fontWeight: 800,
     fontSize: 16,
-    color: "#334155",
+    color: C.body,
     marginBottom: 6
   };
   const uncatDescStyle = {
@@ -581,7 +581,7 @@ function ArchiveView({
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       background: "#f8fafc",
-      border: "1.5px solid #e2e8f0",
+      border: "1.5px solid " + C.line,
       borderRadius: 12,
       padding: 14,
       marginBottom: 14
@@ -590,7 +590,7 @@ function ArchiveView({
     style: {
       fontWeight: 800,
       fontSize: 16,
-      color: "#334155",
+      color: C.body,
       marginBottom: 6,
       display: "flex",
       alignItems: "center",
@@ -782,7 +782,7 @@ function WevoMiniLog() {
     key: `${row.at}-${i}`,
     style: {
       fontSize: 13,
-      color: row.ok ? "#57534e" : "#b91c1c",
+      color: row.ok ? "#57534e" : C.err,
       padding: "3px 0",
       borderBottom: i < log.length - 1 ? "1px solid #ffedd5" : "none",
       display: "flex",
@@ -811,7 +811,7 @@ function ReadyToCompleteBanner({ readyCards, clients, onComplete }) {
   if (!readyCards || !readyCards.length) return null;
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)",
+      background: `linear-gradient(135deg, #ecfdf5 0%, ${C.okSoft} 100%)`,
       border: "2px solid #10b981",
       borderRadius: 14,
       padding: "12px 14px",
@@ -845,17 +845,17 @@ function ReadyToCompleteBanner({ readyCards, clients, onComplete }) {
       style: {
         fontWeight: 800,
         fontSize: 15,
-        color: "#065f46"
+        color: C.okInk
       }
     }, "הטעינה של ", (cl && cl.name) || "לקוח", " הסתיימה"), kwh && /*#__PURE__*/React.createElement("div", {
       style: {
         fontSize: 13,
-        color: "#047857"
+        color: C.ok
       }
     }, kwh, " קוט״ש — מוכן לחיוב"), o.endApprox && /*#__PURE__*/React.createElement("div", {
       style: {
         fontSize: 12,
-        color: "#b45309",
+        color: C.warn,
         fontWeight: 700
       }
     }, "⚠ שעת הסיום מקורבת — לא נלכדה חותמת סיום מ־Wevo, בדקו באשף")), /*#__PURE__*/React.createElement("button", {

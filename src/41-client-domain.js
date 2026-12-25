@@ -193,7 +193,7 @@ function formatBalanceText(balance, {
   return "מסולק ✓";
 }
 function balanceColor(balance, isSelf) {
-  if (isSelf) return "#0ea5c6";
+  if (isSelf) return C.primary;
   if (hasDebt(balance)) return "#f59e0b";
   if (hasCredit(balance)) return "#059669";
   return "#10b981";
@@ -215,8 +215,8 @@ function balanceBadgeStyle(balance, isSelf) {
       fontWeight: 700,
       borderRadius: 8,
       padding: "3px 8px",
-      background: "#d1fae5",
-      color: "#047857",
+      background: C.okSoft,
+      color: C.ok,
       border: "1px solid #6ee7b7"
     };
   }

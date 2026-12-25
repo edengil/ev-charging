@@ -47,7 +47,7 @@ function SettingsView({
       } else if (r && r.error === "NO_CREDS") {
         setLiveErr("התחבר תחילה בסנכרון Wevo כדי למשוך את התעריף");
       } else if (r && r.error === "PARSE") {
-        setLiveErr("לא הצלחתי לקרוא את לוח התעריפים מ־Wevo — אפשר לנסות שוב");
+        setLiveErr("קריאת לוח התעריפים מ־Wevo נכשלה — אפשר לנסות שוב");
       } else if (r && r.error) {
         setLiveErr(r.error);
       }
@@ -234,7 +234,7 @@ function SettingsView({
   }, `עלות בעלים כעת: פיק ${ilsFull(live.ownerPeak)} · רגיל ${ilsFull(live.ownerOff)}`), liveErr && /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 12,
-      color: "#b91c1c",
+      color: C.err,
       marginTop: 4
     }
   }, liveErr), /*#__PURE__*/React.createElement("div", {

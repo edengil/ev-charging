@@ -34,13 +34,13 @@ function BrandMark({
     y2: "60",
     gradientUnits: "userSpaceOnUse"
   }, /*#__PURE__*/React.createElement("stop", {
-    stopColor: "#0ea5c6"
+    stopColor: C.primary
   }), /*#__PURE__*/React.createElement("stop", {
     offset: "0.55",
     stopColor: "#0e9dbd"
   }), /*#__PURE__*/React.createElement("stop", {
     offset: "1",
-    stopColor: "#0e7490"
+    stopColor: C.primaryStrong
   }))), /*#__PURE__*/React.createElement("circle", {
     cx: "32",
     cy: "32",
@@ -95,7 +95,7 @@ function BrandLogo({
       fontWeight: 800,
       fontSize: titleSize,
       letterSpacing: "-0.04em",
-      color: "#164e63"
+      color: C.primaryInk
     }
   }, "Eden Gil"), /*#__PURE__*/React.createElement("div", {
     style: {

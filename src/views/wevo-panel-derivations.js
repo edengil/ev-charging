@@ -41,7 +41,7 @@ function deriveWevoPanelView(input) {
     liveWevoCost: st.totalCost,
     plugInTime: st.plugInTime
   }));
-  const color = chargingNow ? "#065f46" : waitingAuth ? "#b45309" : "#334155";
+  const color = chargingNow ? C.okInk : waitingAuth ? C.warn : C.body;
   const bg = chargingNow ? "#ecfdf5" : waitingAuth ? "#fffbeb" : "#f8fafc";
   const border = chargingNow ? "#6ee7b7" : waitingAuth ? "#fcd34d" : "#cbd5e1";
   const peakNow = isOwnerPeakNow(new Date(nowMs));

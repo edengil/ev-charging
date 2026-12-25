@@ -318,7 +318,7 @@ function WaDraftSheet() {
     style: { fontWeight: 800, fontSize: 16, marginBottom: 4, color: C.ink }
   }, "טיוטה", draft.name ? ` · ${draft.name}` : ""), /*#__PURE__*/React.createElement("div", {
     style: { fontSize: 13, color: C.meta, lineHeight: 1.45, marginBottom: 10 }
-  }, "כלום לא נשלח. אפשר לערוך, להעתיק, ורק אם מחליטים לפתוח וואטסאפ — השליחה נשארת אצלך."), /*#__PURE__*/React.createElement("textarea", {
+  }, "כלום לא נשלח. אפשר לערוך ולהעתיק, ורק אם מחליטים לפתוח וואטסאפ — השליחה עצמה נשארת ידנית."), /*#__PURE__*/React.createElement("textarea", {
     "data-testid": "wa-draft-text",
     dir: "auto",
     value: draft.text,

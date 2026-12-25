@@ -88,6 +88,28 @@ function cutFunction(file, marker, deps, returnName) {
   return new Function(...names, `${src.slice(start, end)}\nreturn ${returnName};`)(...names.map(n => deps[n]));
 }
 
+// חיתוך ליטרל אובייקט (const X = { ... }) בהתאמת סוגריים — אותו דפוס כמו
+// wevo-panel-render-block.test.mjs. נדרש מ־25.12.2026 (גל UI יחידה 5):
+// deriveWevoPanelView משתמש בטוקני C אחרי איחוד הטוקנים, אז מזריקים את
+// ה־C האמיתי מהמקור.
+function cutLiteral(file, marker) {
+  const src = readFileSync(join(root, file), "utf8");
+  const start = src.indexOf(marker);
+  assert.notEqual(start, -1, `${marker} לא נמצא ב־${file}`);
+  let depth = 0;
+  let end = -1;
+  for (let i = src.indexOf("{", start); i < src.length; i++) {
+    if (src[i] === "{") depth++;
+    else if (src[i] === "}") {
+      depth--;
+      if (depth === 0) { end = i + 1; break; }
+    }
+  }
+  assert.notEqual(end, -1, `לא נמצא סוף הליטרל ${marker}`);
+  return src.slice(src.indexOf("{", start), end);
+}
+const Creal = new Function(`return (${cutLiteral("src/60-styles.js", "const C =")});`)();
+
 // ── עזרים אמיתיים מה־src (העתקים חיים של מה שהבאנדל מריץ) ─────────────────
 const findActiveWevoOpenReal = cutFunction(
   "src/40-wevo-sync.js", "function findActiveWevoOpen",
@@ -143,13 +165,13 @@ function loadDerivePanelView() {
       "openForLiveStation", "isSelfClient", "isWevoAuthIntentMode",
       "stationStillCharging", "isWaitingForAuthorize", "chargerReportsVehicle",
       "isScheduleBlocked", "idleEndMs", "idleOpenMatchesStation", "savedSessionMatchesCharge",
-      "isOwnerPeakNow", "wevoStateHint",
+      "isOwnerPeakNow", "wevoStateHint", "C",
       `${fileSrc}\nreturn deriveWevoPanelView;`
     )(
       openForLiveStation, isSelfClient, isWevoAuthIntentMode,
       isActuallyCharging, isWaitingForAuthorize, chargerReportsVehicle,
       isScheduleBlocked, idleEndMs, idleOpenMatchesStation, savedSessionMatchesCharge,
-      isOwnerPeakNow, wevoStateHint
+      isOwnerPeakNow, wevoStateHint, Creal
     );
     const view = deriveWevoPanelView({
       state, sessions, openSess, clients, cid, authIntent, authBusy, nowMs: undefined

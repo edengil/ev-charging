@@ -355,7 +355,7 @@ function ClientView({
       }
     }, e.detail, e.notes ? ` · ${e.notes}` : "")), /*#__PURE__*/React.createElement("div", {
       style: {
-        textAlign: "left",
+        textAlign: "end",
         flexShrink: 0,
         minWidth: 88
       }
@@ -593,9 +593,9 @@ function ClientView({
       style: S.rCost
     }, selfRow ? "יורד באשראי · ללא חוב" : /*#__PURE__*/React.createElement(React.Fragment, null, "עלות: ", s.costToOwner != null ? ilsFull(s.costToOwner) : "", s.electricityCost != null ? ` · חשמל ${ilsFull(s.electricityCost)}` : "", " 🔒"))), /*#__PURE__*/React.createElement("div", {
       style: {
-        textAlign: "left",
-        marginLeft: 6,
-        marginRight: 4
+        textAlign: "end",
+        marginInlineEnd: 6,
+        marginInlineStart: 4
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: S.rAmt
@@ -717,7 +717,7 @@ function ClientView({
     }, (_METHODS$p$method = METHODS[p.method]) !== null && _METHODS$p$method !== void 0 ? _METHODS$p$method : p.method), p.notes ? /*#__PURE__*/React.createElement("span", {
       style: {
         ...S.mBadge,
-        marginRight: 4
+        marginInlineStart: 4
       }
     }, p.notes) : null), /*#__PURE__*/React.createElement("div", {
       style: {
@@ -730,7 +730,7 @@ function ClientView({
         ...S.btnXS(C.primarySoft, C.primaryInk),
         minWidth: 44,
         padding: 0,
-        marginRight: 6,
+        marginInlineStart: 6,
         flexShrink: 0
       },
       title: "ערוך"

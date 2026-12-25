@@ -15,7 +15,7 @@ function LiveMoneyBox({
       background: "#fff",
       borderRadius: 12,
       padding: 12,
-      border: "1px solid #e2e8f0",
+      border: "1px solid " + C.line,
       marginBottom: 10
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -23,7 +23,7 @@ function LiveMoneyBox({
       fontWeight: 800,
       fontSize: 13,
       marginBottom: 8,
-      color: "#0f172a"
+      color: C.ink
     }
   }, "חישוב חי", est.isSelf ? " · עלות בלבד" : ` · ${selectedClient ? selectedClient.name : ""}`), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -104,7 +104,7 @@ function LiveMoneyBox({
     style: {
       fontWeight: 800,
       fontSize: 16,
-      color: "#047857"
+      color: C.ok
     }
   }, ilsFull(est.calc.profit))))), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -135,7 +135,7 @@ function WatchBanner({
       flexWrap: "wrap",
       alignItems: "center",
       marginBottom: 10,
-      background: "#fef3c7",
+      background: C.warnSoft,
       border: "1.5px solid #f59e0b",
       borderRadius: 12,
       padding: "10px 12px"
@@ -146,7 +146,7 @@ function WatchBanner({
       flex: "1 1 200px",
       fontWeight: 700,
       fontSize: 13,
-      color: "#92400e"
+      color: C.warnInk
     }
   }, "🛰️ שומר שרת פעיל · ", watchInfo.clientName || "", watchInfo.status && watchInfo.status.lastAction ? ` · פעל לאחרונה: ${watchInfo.status.lastAction.detail}` : watchInfo.notifyOnly ? " · שומר התראות — מתריע על סיום, עצירת פרימיום וניתוק, גם כשהאפליקציה סגורה (בלי אישורי פרימיום)" : watchInfo.persistent ? ` · שומר קבוע — מתריע על חיבור/סיום/ניתוק ומאשר חיבורים אוטומטית (לא בפרימיום)${watchInfo.premiumContinue ? " · כולל המשך פרימיום חמוש" : ""}` : " · יאשר המשך אוטומטית במעבר לפרימיום, גם כשהאפליקציה סגורה"), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -204,7 +204,7 @@ function WatchBanner({
       lineHeight: 1.4,
       flex: "1 1 200px"
     }
-  }, "שומר קבוע: התראה על כל חיבור + אישור ראשון אוטומטי בתעריף רגיל (בשעות פרימיום — אתה מחליט), בלי פקיעת 24 שעות. שומר התראות: התראות בלבד ללקוח הנבחר.")));
+  }, "שומר קבוע: התראה על כל חיבור + אישור ראשון אוטומטי בתעריף רגיל (בשעות פרימיום — נדרשת החלטה), בלי פקיעת 24 שעות. שומר התראות: התראות בלבד ללקוח הנבחר.")));
 }
 
 // ── PreauthControls: בקרי אישור־מראש (באנר פעיל/נסה־עכשיו/בטל + טוגלי פרימיום והמשך־פרימיום + כפתור חימוש) ────
@@ -241,7 +241,7 @@ function PreauthControls({
       padding: "10px 12px",
       fontWeight: 700,
       fontSize: 13,
-      color: isOffPeakIntent ? "#047857" : "#c2410c"
+      color: isOffPeakIntent ? C.ok : "#c2410c"
     },
     "data-testid": isOffPeakIntent ? "wevo-preauth-active" : "wevo-fullauth-active"
   }, isOffPeakIntent ? "✓ אישור מראש פעיל · " : "✓ מאשר עכשיו (כולל פרימיום) · ", selectedClient && selectedClient.name, isOffPeakIntent && (preAuthQueued || authIntentQueued || peakNow) ? " · ממתין לרגיל" : "", authAttemptsUi > 0 ? ` · ניסיון ${authAttemptsUi}` : ""), /*#__PURE__*/React.createElement("button", {
@@ -279,7 +279,7 @@ function PreauthControls({
       gap: 7,
       padding: "10px 12px",
       background: preAuthPremium ? "#fff7ed" : "#f8fafc",
-      border: preAuthPremium ? "1.5px solid #fdba74" : "1.5px solid #e2e8f0",
+      border: preAuthPremium ? "1.5px solid #fdba74" : "1.5px solid " + C.line,
       borderRadius: 12,
       fontWeight: 700,
       fontSize: 13,
@@ -300,12 +300,12 @@ function PreauthControls({
       alignItems: "center",
       gap: 7,
       padding: "10px 12px",
-      background: premiumContinue ? "#fef3c7" : "#f8fafc",
-      border: premiumContinue ? "1.5px solid #f59e0b" : "1.5px solid #e2e8f0",
+      background: premiumContinue ? C.warnSoft : "#f8fafc",
+      border: premiumContinue ? "1.5px solid #f59e0b" : "1.5px solid " + C.line,
       borderRadius: 12,
       fontWeight: 700,
       fontSize: 13,
-      color: premiumContinue ? "#92400e" : "#475569",
+      color: premiumContinue ? C.warnInk : "#475569",
       cursor: "pointer",
       flex: "1 1 180px",
       userSelect: "none"

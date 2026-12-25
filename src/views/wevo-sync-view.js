@@ -123,7 +123,7 @@ function WevoSyncView({
           : report.verdict === "rfid_field_exists_sparse"
             ? "יש שדה RFID ב-Wevo, אבל כמעט תמיד ריק (מעט טעינות עם כרטיס)"
             : report.verdict === "schema_supports_rfid_but_empty"
-              ? "Wevo תומך ב-RFID/לוחית, אבל בכל ההיסטוריה אצלך השדות ריקים"
+              ? "Wevo תומך ב-RFID/לוחית, אבל בכל ההיסטוריה השדות ריקים"
               : "לא נמצא מזהה רכב ברור בנתוני Wevo (רק מצב טעינה/קוט״ש/עלות)"
       );
     } catch (e) {
@@ -207,7 +207,7 @@ function WevoSyncView({
   }, info), /*#__PURE__*/React.createElement("button", {
     style: {
       ...S.btnP,
-      background: busy ? "#93c5fd" : "#0ea5c6",
+      background: busy ? "#93c5fd" : C.primary,
       padding: "12px",
       opacity: busy ? 0.8 : 1,
       display: "inline-flex",
@@ -269,11 +269,11 @@ function WevoSyncView({
     style: {
       marginTop: 12,
       background: "#f8fafc",
-      border: "1px solid #e2e8f0",
+      border: "1px solid " + C.line,
       borderRadius: 12,
       padding: 12,
       fontSize: 12,
-      color: "#334155",
+      color: C.body,
       lineHeight: 1.5,
       direction: "ltr",
       textAlign: "left",

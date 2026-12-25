@@ -74,20 +74,20 @@ function WevoDiagnosticsResults({
     },
     "data-testid": "wevo-probe-results"
   }, /*#__PURE__*/React.createElement("div", {
-    style: { fontWeight: 700, marginBottom: 6, direction: "rtl", textAlign: "right" }
+    style: { fontWeight: 700, marginBottom: 6, direction: "rtl", textAlign: "start" }
   }, "🔍 תוצאות אבחון פקודות (", probeResults.length, "):"), probeResults.map((r, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
     style: {
       padding: "4px 0",
-      borderBottom: i < probeResults.length - 1 ? "1px solid #e2e8f0" : "none",
-      color: r.status === "responded" ? "#047857" : "#92400e"
+      borderBottom: i < probeResults.length - 1 ? "1px solid " + C.line : "none",
+      color: r.status === "responded" ? C.ok : C.warnInk
     }
   }, /*#__PURE__*/React.createElement("code", {
     style: { fontWeight: 700 }
   }, r.command), " → ", r.status === "responded" ? "✅ הגיב" : "❌ נכשל", r.response ? /*#__PURE__*/React.createElement("div", {
     style: { color: "#475569", fontSize: 13, wordBreak: "break-all", marginTop: 2 }
   }, r.response.slice(0, 200)) : null, r.error ? /*#__PURE__*/React.createElement("div", {
-    style: { color: "#92400e", fontSize: 13 }
+    style: { color: C.warnInk, fontSize: 13 }
   }, r.error.slice(0, 150)) : null))));
 }
 

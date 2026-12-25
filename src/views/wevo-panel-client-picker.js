@@ -21,7 +21,7 @@ function ClientPicker({
       background: "#fff",
       borderRadius: 12,
       padding: 12,
-      border: "1px solid #e2e8f0",
+      border: "1px solid " + C.line,
       marginBottom: 10
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -29,7 +29,7 @@ function ClientPicker({
       fontWeight: 700,
       fontSize: 13,
       marginBottom: 8,
-      color: "#0f172a"
+      color: C.ink
     }
   }, linkedOpen ? "טעינה פתוחה משויכת. אפשר להחליף לקוח." : vehicleNow ? "למי שייכת הטעינה?" : "לקוח לטעינה הבאה"), /*#__PURE__*/React.createElement("select", {
     style: {

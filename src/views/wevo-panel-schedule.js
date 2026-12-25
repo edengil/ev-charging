@@ -17,7 +17,7 @@ function ScheduleBlockedBanner({
       padding: "10px 12px",
       marginBottom: 10,
       fontSize: 13,
-      color: "#92400e",
+      color: C.warnInk,
       lineHeight: 1.6
     },
     "data-testid": "wevo-schedule-blocked"

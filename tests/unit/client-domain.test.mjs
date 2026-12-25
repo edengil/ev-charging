@@ -96,9 +96,23 @@ const repairSelfSessions = cutDomain("function repairSelfSessions", { isSelfClie
 const findEdenClient = cutDomain("function findEdenClient", { isSelfClient }, "findEdenClient");
 const applyKnownClientCars = cutDomain("function applyKnownClientCars", { knownCarPatchForName, isSelfClient }, "applyKnownClientCars");
 const formatBalanceText = cutDomain("function formatBalanceText", { ils, hasDebt, hasCredit }, "formatBalanceText");
-const balanceColor = cutDomain("function balanceColor", { hasDebt, hasCredit }, "balanceColor");
+// C האמיתי מהמקור (גל UI יחידה 5): balanceColor/balanceBadgeStyle משתמשים
+// בטוקנים אחרי איחוד הטוקנים — חותכים את ליטרל C מ־60-styles כמו בטסטי הפאנל.
+const Creal = (() => {
+  const src = readSrc("src/60-styles.js");
+  const start = src.indexOf("const C =");
+  assert.notEqual(start, -1, "const C לא נמצא ב־60-styles");
+  let depth = 0, end = -1;
+  for (let i = src.indexOf("{", start); i < src.length; i++) {
+    if (src[i] === "{") depth++;
+    else if (src[i] === "}") { depth--; if (depth === 0) { end = i + 1; break; } }
+  }
+  assert.notEqual(end, -1, "לא נמצא סוף ליטרל C");
+  return new Function(`return (${src.slice(src.indexOf("{", start), end)});`)();
+})();
+const balanceColor = cutDomain("function balanceColor", { hasDebt, hasCredit, C: Creal }, "balanceColor");
 const balanceBadgeStyle = cutDomain("function balanceBadgeStyle",
-  { S: { balBadge: (debt) => ({ fromSBalBadge: debt }) }, hasDebt, hasCredit }, "balanceBadgeStyle");
+  { S: { balBadge: (debt) => ({ fromSBalBadge: debt }) }, hasDebt, hasCredit, C: Creal }, "balanceBadgeStyle");
 const balanceSumLabel = cutDomain("function balanceSumLabel", { hasDebt, hasCredit }, "balanceSumLabel");
 const balanceSumVal = cutDomain("function balanceSumVal", { ils, hasCredit }, "balanceSumVal");
 

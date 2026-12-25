@@ -171,7 +171,7 @@ function loadDerivePanelView() {
       "openForLiveStation", "isSelfClient", "isWevoAuthIntentMode",
       "stationStillCharging", "isWaitingForAuthorize", "chargerReportsVehicle",
       "isScheduleBlocked", "idleEndMs", "idleOpenMatchesStation", "savedSessionMatchesCharge",
-      "isOwnerPeakNow", "wevoStateHint",
+      "isOwnerPeakNow", "wevoStateHint", "C",
       `${fileSrc}\nreturn deriveWevoPanelView;`
     )(
       openForLiveStationReal, isSelfClient, isWevoAuthIntentMode,
@@ -181,7 +181,7 @@ function loadDerivePanelView() {
       st => isScheduleBlockedLib(st, nowMs),
       idleEndMs, idleOpenMatchesStation, savedSessionMatchesCharge,
       () => isOwnerPeakAtReal(new Date(nowMs)),
-      wevoStateHintReal
+      wevoStateHintReal, Creal
     );
     return deriveWevoPanelView({ state, sessions, openSess, clients, cid, authIntent, authBusy, nowMs: undefined });
   };

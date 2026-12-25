@@ -84,7 +84,7 @@ function Report({
   }, /*#__PURE__*/React.createElement("span", { style: { fontWeight: 700, fontSize: 14, color: C.body } }, "יתרה נוכחית"), /*#__PURE__*/React.createElement("span", {
     style: {
       ...S.num,
-      marginRight: "auto",
+      marginInlineStart: "auto",
       fontWeight: 800,
       fontSize: 20,
       color: bal > 0 ? C.err : C.ok
