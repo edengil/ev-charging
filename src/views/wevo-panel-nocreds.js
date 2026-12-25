@@ -44,7 +44,6 @@ function WevoNoCredsPanel({
     "data-testid": "wevo-connect",
     style: {
       ...S.btnP,
-      background: C.primary,
       padding: "10px",
       display: "inline-flex",
       alignItems: "center",

@@ -4,7 +4,10 @@
  * מחובר בסדר קבוע ע״י scripts/inject-app.mjs (ראה src/manifest.json).
  * אין import/export — שמות ברמה העליונה משותפים לכל הבאנדל (ארכיטקטורת סקריפט יחיד).
  */
-// ── WevoHistoryView: שיבוט ויזואלי מדויק של מסך היסטוריית Wevo ───────────────
+// ── WevoHistoryView: שיבוט ויזואלי של מסך היסטוריית Wevo ───────────────
+// חריגת נגישות מכוונת מהשיבוט (גל סיבוב־2 U1, 25.12.2026): muted כהה מהמקור
+// (#8E8E93 ← #6E6E73, ‏5.07:1 על לבן) ותוויות הצירים על אותו muted (היו
+// #B0B0B5, ‏2.16:1) — טקסט אמיתי חייב ≥4.5:1; שאר הפלטה נאמנה למקור.
 const WEVO = {
   blue: "#4EC4E8",
   blueDeep: "#3DB8E0",
@@ -12,7 +15,7 @@ const WEVO = {
   orange: "#F5A623",
   orangeSoft: "#FFF3E0",
   text: "#1A1A1A",
-  muted: "#8E8E93",
+  muted: "#6E6E73",
   line: "#E8E8EA",
   cardBg: "#FFFFFF",
   bg: "#FFFFFF"
@@ -685,7 +688,7 @@ function WevoHistoryView({
     }
   }, h(WevoCalIcon, null), h("span", null, MONTHS[selMo], " ", selYr), h("span", {
     style: {
-      color: "#B0B0B5",
+      color: WEVO.muted,
       fontSize: 12,
       marginInlineStart: 2
     }
@@ -740,7 +743,7 @@ function WevoHistoryView({
       flexDirection: "column",
       justifyContent: "space-between",
       fontSize: 13,
-      color: "#B0B0B5",
+      color: WEVO.muted,
       width: 28,
       textAlign: "right",
       paddingBottom: 2
@@ -810,7 +813,7 @@ function WevoHistoryView({
       marginLeft: 32,
       marginTop: 6,
       fontSize: 13,
-      color: "#B0B0B5",
+      color: WEVO.muted,
       direction: "ltr",
       paddingRight: 2
     }

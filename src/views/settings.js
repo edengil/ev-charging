@@ -201,7 +201,8 @@ function SettingsView({
   }, "תעריף Wevo חי (לוח שעות)"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     style: { ...S.btnS,
-      opacity: liveBusy ? 0.6 : 1
+      opacity: liveBusy ? 0.6 : 1,
+      whiteSpace: "nowrap"
     },
     onClick: () => void pullTariff(true),
     disabled: liveBusy,

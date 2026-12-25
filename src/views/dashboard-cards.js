@@ -56,7 +56,7 @@ function MonthHero({ moKwh, moRev, weekKwh, maxWeekKwh }) {
   const labels = ["לפני 3", "לפני 2", "שבוע שעבר", "השבוע"];
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: `linear-gradient(135deg,${C.primaryStrong},${C.primary})`,
+      background: `linear-gradient(135deg,${C.primaryStrong},#0278b8)`,
       borderRadius: 16,
       padding: 18,
       marginBottom: 14,
@@ -64,17 +64,17 @@ function MonthHero({ moKwh, moRev, weekKwh, maxWeekKwh }) {
       color: "#fff"
     }
   }, /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 12, color: "rgba(255,255,255,.88)", fontWeight: 700, marginBottom: 8, textShadow: "0 1px 2px rgba(0,0,0,.25)" }
+    style: { fontSize: 12, color: "#fff", fontWeight: 700, marginBottom: 8, textShadow: "0 1px 2px rgba(0,0,0,.25)" }
   }, "החודש הזה"), /*#__PURE__*/React.createElement("div", {
     style: { display: "flex", gap: 22, marginBottom: 14 }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: { ...S.num, fontSize: 22, fontWeight: 800 }
   }, Number(moKwh).toFixed(1)), /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 12, color: "rgba(255,255,255,.88)", textShadow: "0 1px 2px rgba(0,0,0,.25)" }
+    style: { fontSize: 12, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,.25)" }
   }, 'קוט״ש')), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: { ...S.num, fontSize: 22, fontWeight: 800 }
   }, ils(moRev)), /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 12, color: "rgba(255,255,255,.88)", textShadow: "0 1px 2px rgba(0,0,0,.25)" }
+    style: { fontSize: 12, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,.25)" }
   }, "הכנסות"))), /*#__PURE__*/React.createElement("div", {
     style: { display: "flex", alignItems: "flex-end", height: 56, gap: 6 }
   }, weekKwh.map((w, i) => {
@@ -91,7 +91,7 @@ function MonthHero({ moKwh, moRev, weekKwh, maxWeekKwh }) {
         background: i === 3 ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.45)"
       }
     }), /*#__PURE__*/React.createElement("div", {
-      style: { fontSize: 13, color: "rgba(255,255,255,.88)", marginTop: 4, textShadow: "0 1px 2px rgba(0,0,0,.25)" }
+      style: { fontSize: 13, color: "#fff", marginTop: 4, textShadow: "0 1px 2px rgba(0,0,0,.25)" }
     }, labels[i]));
   })));
 }
