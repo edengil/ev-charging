@@ -224,7 +224,7 @@ function WevoStatusSection({
     billEndKey: linkedOpen && linkedOpen.billEndKey || "chargeEnd"
   }), st.transactionId && /*#__PURE__*/React.createElement("div", {
     style: {
-      color: "#94a3b8",
+      color: C.meta,
       fontSize: 11
     }
   }, "txn#", st.transactionId)) : /*#__PURE__*/React.createElement("div", {

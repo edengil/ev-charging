@@ -59,7 +59,7 @@ function DebtsSendView({
     }, c.name), /*#__PURE__*/React.createElement("div", {
       style: { ...S.num, fontSize: 22, fontWeight: 800, color: c.balance > 0 ? C.err : C.ok, marginTop: 2 }
     }, ils(c.balance)), c.phone ? null : /*#__PURE__*/React.createElement("div", {
-      style: { fontSize: 12, color: "#94a3b8", marginTop: 2 }
+      style: { fontSize: 12, color: C.meta, marginTop: 2 }
     }, "אין טלפון בכרטיס")), /*#__PURE__*/React.createElement("div", {
       style: { display: "flex", flexDirection: "column", gap: 6 }
     }, /*#__PURE__*/React.createElement("button", {

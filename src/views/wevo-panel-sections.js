@@ -40,7 +40,7 @@ function LiveMoneyBox({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      color: "#94a3b8",
+      color: C.meta,
       marginBottom: 2
     }
   }, ' קוט״ש'), /*#__PURE__*/React.createElement("div", {
@@ -56,7 +56,7 @@ function LiveMoneyBox({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      color: "#94a3b8",
+      color: C.meta,
       marginBottom: 2
     }
   }, "עלות Wevo 🔒"), /*#__PURE__*/React.createElement("div", {

@@ -207,9 +207,9 @@ const statusSectionReal = (() => {
 const actionRowReal = (() => {
   const fileSrc = readFileSync(join(root, "src/views/wevo-panel-actions.js"), "utf8");
   return new Function(
-    "React", "S", "ftime",
+    "React", "S", "C", "ftime",
     `${fileSrc}\nreturn WevoActionRow;`
-  )(ReactStub, Sreal, ftimeReal);
+  )(ReactStub, Sreal, Creal, ftimeReal);
 })();
 const ReactPanelStub = {
   Fragment: ReactStub.Fragment,
@@ -703,11 +703,11 @@ describe("שורת עודכן (lastAt) — סיומות", () => {
     assert.equal(textOf(lastAtDiv(tree)), "עודכן 11:05");
   });
 
-  it("סגנון השורה: גופן 11 בצבע #94a3b8, רוחב מלא", () => {
+  it("סגנון השורה: גופן 11 בצבע C.meta (#62738b — הועבר מ־#94a3b8 בגל הניגודיות), רוחב מלא", () => {
     const tree = renderPanel(
       { state: WAIT_AUTH, clients: CLIENTS, cid: "c-avi" }, { lastAt: "2026-12-20T11:05" });
     const d = lastAtDiv(tree);
     assert.equal(d.props.style.fontSize, 11);
-    assert.equal(d.props.style.color, "#94a3b8");
+    assert.equal(d.props.style.color, "#62738b");
   });
 });

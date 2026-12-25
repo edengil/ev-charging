@@ -20,7 +20,7 @@ const C = {
   primarySoft: "#ecfeff",   // רקע בהיר
   ink: "#0f172a",           // כותרות
   body: "#334155",          // גוף
-  meta: "#64748b",          // טקסט משני (4.76:1 על לבן)
+  meta: "#62738b",          // טקסט משני (4.83:1 על לבן, 4.53:1 על רקע האפליקציה)
   faint: "#94a3b8",         // דקורטיבי בלבד
   line: "#e2e8f0",          // גבולות
   bg: "#f4f8fb",            // רקע אפליקציה
@@ -72,7 +72,7 @@ const S = {
   app: {
     minHeight: "100vh",
     background: C.bg,
-    fontFamily: "'Heebo', sans-serif",
+    fontFamily: "'Heebo', 'Noto Sans Hebrew', Arial, sans-serif",
     direction: "rtl",
     maxWidth: 500,
     margin: "0 auto"
@@ -579,7 +579,7 @@ const S = {
   hero: {
     borderRadius: 16,
     padding: "18px 18px",
-    background: "linear-gradient(135deg,#0e7490,#0ea5c6)",
+    background: "linear-gradient(135deg,#0e7490,#0278b8)",
     color: "#fff",
     boxShadow: C.shadowPop,
     marginBottom: 16,
@@ -605,7 +605,7 @@ const S = {
   },
   heroLabel: {
     fontSize: 13,
-    opacity: 0.92,
+    opacity: 1,
     marginTop: 2
   },
   // צ׳יפ תובנה בסגנון InsightsStrip

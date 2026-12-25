@@ -179,13 +179,16 @@ function SettingsView({
     onChange: e => setOo(e.target.value)
   })), /*#__PURE__*/React.createElement("div", {
     style: { ...S.statusCard("#1d4ed8"),
-      marginBottom: 14
+      marginBottom: 14,
+      flexDirection: "column",
+      alignItems: "stretch"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
+      flexWrap: "wrap",
       gap: 8,
       marginBottom: live ? 8 : 0
     }

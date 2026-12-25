@@ -101,10 +101,10 @@ function BrandLogo({
     style: {
       fontFamily: "'Outfit', 'Heebo', sans-serif",
       fontWeight: 600,
-      fontSize: size >= 40 ? 10.5 : 10,
+      fontSize: 11,
       letterSpacing: "0.16em",
       textTransform: "uppercase",
-      color: "#94a3b8",
+      color: C.meta,
       marginTop: 5,
       whiteSpace: "nowrap",
       overflow: "hidden",

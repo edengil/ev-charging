@@ -209,9 +209,9 @@ const statusSectionReal = (() => {
 const actionRowReal = (() => {
   const fileSrc = readFileSync(join(root, "src/views/wevo-panel-actions.js"), "utf8");
   return new Function(
-    "React", "S", "ftime",
+    "React", "S", "C", "ftime",
     `${fileSrc}\nreturn WevoActionRow;`
-  )(ReactStub, Sreal, ftimeReal);
+  )(ReactStub, Sreal, Creal, ftimeReal);
 })();
 // React לקטע הפאנל: כשסוג הרכיב הוא WevoStatusSection האמיתי — מרנדר אותו
 // ומחזיר את ילדי ה־Fragment שלו כמערך, שנספג בילדי השורש; כשסוג הרכיב הוא

@@ -507,7 +507,7 @@ function WevoHistoryView({
       minHeight: "100vh",
       maxWidth: 430,
       margin: "0 auto",
-      fontFamily: "'Heebo', -apple-system, BlinkMacSystemFont, sans-serif",
+      fontFamily: "'Heebo', 'Noto Sans Hebrew', Arial, -apple-system, BlinkMacSystemFont, sans-serif",
       color: WEVO.text,
       paddingBottom: 92,
       direction: "rtl",

@@ -440,7 +440,7 @@ function CompleteSession({
     s: 16
   }), "מושך נתוני סיום מ-Wevo…"), openSession.wevoTxnId && /*#__PURE__*/React.createElement("span", {
     style: {
-      color: C.faint,
+      color: C.meta,
       fontSize: 11,
       marginRight: 6
     }

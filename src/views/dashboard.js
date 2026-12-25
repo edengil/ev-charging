@@ -236,7 +236,7 @@ function Dashboard({
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 11,
-      color: "#94a3b8"
+      color: C.meta
     }
   }, "חוב פתוח כולל (כל החודשים): ", ils(totBal))), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -264,7 +264,7 @@ function Dashboard({
   }, paceDelta >= 0 ? "▲" : "▼", Math.abs(paceDelta), "%") : null), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 11,
-      color: "#94a3b8",
+      color: C.meta,
       marginTop: 4
     }
   }, paceDelta == null ? "אין מספיק נתונים להשוואה" : paceDelta >= 0 ? "בקצב טוב לעומת התקופה המקבילה בחודש שעבר" : "מאחורי החודש שעבר — שווה להציע ליותר אנשים להטעין")), /*#__PURE__*/React.createElement(WevoMiniLog, null), /*#__PURE__*/React.createElement("div", {
@@ -415,7 +415,7 @@ function Dashboard({
   })), sorted.length > 0 && visibleSorted.length === 0 && /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 13,
-      color: "#94a3b8",
+      color: C.meta,
       margin: "4px 0 0"
     },
     "data-testid": "clients-filter-empty"
@@ -533,9 +533,8 @@ function Dashboard({
   }, "Eden Gil"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 11,
-      color: "#94a3b8",
-      fontWeight: 500,
-      letterSpacing: "0.04em"
+      color: C.meta,
+      fontWeight: 500
     }
   }, "® סימן מסחרי"))));
 }

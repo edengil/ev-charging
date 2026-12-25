@@ -42,7 +42,7 @@ function ActiveChargeCards({ openCards, clients, onComplete, onDelOpen }) {
     }, "השלם טעינה"), /*#__PURE__*/React.createElement("button", {
       onClick: () => onDelOpen(o.id),
       style: {
-        background: "none", border: "none", color: "#94a3b8",
+        background: "none", border: "none", color: C.meta,
         fontSize: 12, fontWeight: 600, cursor: "pointer",
         padding: "8px 2px", marginTop: 2, minHeight: 44
       },
@@ -167,13 +167,15 @@ function CheapWindowCard({
     style: { fontSize: 13, color: "#334155", marginBottom: 4 }
   }, statusText), /*#__PURE__*/React.createElement("div", {
     style: { fontSize: 12, color: C.meta }
-  }, "פרימיום ללקוחות: ", winLbl, " · רגיל ", ilsFull(cfg.rateRegular), " · פרימיום ", ilsFull(cfg.ratePremium), " לקוט״ש"), month.total > 0 && /*#__PURE__*/React.createElement("div", {
+  }, "פרימיום ללקוחות: ", winLbl, " · רגיל ", ilsFull(cfg.rateRegular), " · פרימיום ", /*#__PURE__*/React.createElement("span", {
+    style: { whiteSpace: "nowrap" }
+  }, ilsFull(cfg.ratePremium), " לקוט״ש")), month.total > 0 && /*#__PURE__*/React.createElement("div", {
     "data-testid": "cheap-window-month-saving",
     style: { fontSize: 13, color: "#334155", marginTop: 8 }
   }, "חיסכון אפשרי החודש: כ־", /*#__PURE__*/React.createElement("span", {
     style: { fontWeight: 800, color: C.ok }
   }, ils(month.total)), /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 11, color: "#94a3b8", marginTop: 2 }
+    style: { fontSize: 11, color: C.meta, marginTop: 2 }
   }, "תוספת פרימיום ששולמה ב־", month.sessions, " טעינות · הערכה לפי התעריפים הנוכחיים")));
 }
 
