@@ -878,7 +878,7 @@ function CompleteSession({
   }, saving ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Spinner, {
     s: 16,
     style: {
-      borderTopColor: "#fff",
+      borderTopColor: C.onColor,
       borderColor: "rgba(255,255,255,0.35)"
     }
   }), " שומר…") : !(Number(kwh) > 0) ? "אין קוט״ש — לא לשמור" : isSelf ? "שמור עלות אשראי" : filledOk ? "אשר ושמור טעינה" : "שמור טעינה"), !(Number(kwh) > 0) && onDelete && /*#__PURE__*/React.createElement("button", {

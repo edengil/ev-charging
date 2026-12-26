@@ -99,7 +99,7 @@ function ClientView({
     style: {
       ...S.cNameLg,
       fontSize: 22,
-      color: "#fff"
+      color: C.onColor
     }
   }, c.name), /*#__PURE__*/React.createElement("div", {
     style: { ...S.cPhone, color: "rgba(255,255,255,.85)" }
@@ -137,7 +137,7 @@ function ClientView({
         ...S.num,
         fontSize: 15,
         fontWeight: 800,
-        color: "#fff"
+        color: C.onColor
       }
     }, kv[1]), /*#__PURE__*/React.createElement("div", {
       style: {
@@ -201,7 +201,7 @@ function ClientView({
     onClick: () => onDelClient(cid),
     "data-testid": "client-delete-confirm",
     style: {
-      ...S.pill(C.err, "#fff"),
+      ...S.pill(C.err, C.onColor),
       minHeight: 44,
       border: "none",
       cursor: "pointer",
@@ -454,7 +454,7 @@ function ClientView({
       onClick: () => onComplete(o.id),
       style: {
         background: ended ? C.ok : C.primaryBtn,
-        color: "#fff",
+        color: C.onColor,
         border: "none",
         borderRadius: 10,
         padding: "10px 14px",
@@ -494,7 +494,7 @@ function ClientView({
         setDelO(null);
       },
       style: {
-        ...S.pill(C.err, "#fff"),
+        ...S.pill(C.err, C.onColor),
         minHeight: 44,
         border: "none",
         cursor: "pointer",
@@ -619,7 +619,7 @@ function ClientView({
         setDelS(null);
       },
       style: {
-        ...S.pill(C.err, "#fff"),
+        ...S.pill(C.err, C.onColor),
         minHeight: 44,
         border: "none",
         cursor: "pointer",

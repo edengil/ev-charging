@@ -66,7 +66,7 @@ function DebtsSendView({
       type: "button",
       "data-testid": `debt-pay-${c.id}`,
       onClick: () => go("add-p", c.id),
-      style: S.btnXS(C.primaryStrong, "#fff")
+      style: S.btnXS(C.primaryStrong, C.onColor)
     }, "רשום תשלום"), /*#__PURE__*/React.createElement("button", {
       type: "button",
       "data-testid": `debt-send-${c.id}`,

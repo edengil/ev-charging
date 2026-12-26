@@ -125,7 +125,7 @@ function ImportData({
   }), " שגיאה אחרונה: ", lastErrTxt)), /*#__PURE__*/React.createElement("button", {
     style: {
       ...S.btnP,
-      background: "#0f766e",
+      background: C.tealBtn,
       padding: "11px",
       width: "100%",
       marginBottom: 8,
@@ -185,7 +185,7 @@ function ImportData({
   }, "הורדה מהירה לקובץ JSON — הכי בטוח לגיבוי ידני. אפשר גם להעתיק ללוח."), /*#__PURE__*/React.createElement("button", {
     style: {
       ...S.btnP,
-      background: "#10b981",
+      background: C.emeraldFill,
       padding: "11px"
     },
     onClick: onDownload,
@@ -321,8 +321,8 @@ function ImportData({
   }, "בחירת קובץ גיבוי מהמכשיר (מומלץ) או הדבקה ידנית למטה"), /*#__PURE__*/React.createElement("label", {
     style: {
       display: "block",
-      background: "#0369a1",
-      color: "#fff",
+      background: C.skyBtn,
+      color: C.onColor,
       textAlign: "center",
       padding: "12px",
       borderRadius: 10,
@@ -414,7 +414,7 @@ function ImportData({
   }, importing ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Spinner, {
     s: 16,
     style: {
-      borderTopColor: "#fff",
+      borderTopColor: C.onColor,
       borderColor: "rgba(255,255,255,0.35)"
     }
   }), " מייבא…") : "ייבא נתונים")), /*#__PURE__*/React.createElement("button", {

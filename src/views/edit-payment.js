@@ -128,7 +128,7 @@ function EditPayment({
   }, "למחוק את הרישום הזה?"), /*#__PURE__*/React.createElement("button", {
     style: {
       background: C.errInk,
-      color: "#fff",
+      color: C.onColor,
       border: "none",
       borderRadius: 8,
       padding: "8px 18px",

@@ -317,7 +317,7 @@ function UncataloguedView({
     }, assignBusy[tid] ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Spinner, {
       s: 14,
       style: {
-        borderTopColor: "#fff",
+        borderTopColor: C.onColor,
         borderColor: "rgba(255,255,255,0.35)"
       }
     }), " שומר…") : "שייך וחייב"), onArchive && /*#__PURE__*/React.createElement("button", {

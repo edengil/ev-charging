@@ -230,7 +230,7 @@ function Dashboard({
     style: {
       height: "100%",
       width: coll.pct + "%",
-      background: "#10b981",
+      background: C.emeraldFill,
       borderRadius: 999
     }
   })), /*#__PURE__*/React.createElement("div", {
@@ -303,7 +303,7 @@ function Dashboard({
       height: 22,
       borderRadius: 999,
       background: C.err,
-      color: "#fff",
+      color: C.onColor,
       fontSize: 13,
       fontWeight: 800,
       display: "flex",
@@ -654,7 +654,7 @@ function ArchiveView({
     },
     style: {
       ...S.btnP,
-      background: "#0ea5e9",
+      background: C.skyFill,
       padding: "8px",
       fontSize: 13,
       flex: 1.2
@@ -862,7 +862,7 @@ function ReadyToCompleteBanner({ readyCards, clients, onComplete }) {
       onClick: () => onComplete(o.id, o.clientId),
       style: {
         ...S.btnP,
-        background: "#059669",
+        background: C.emeraldBtn,
         minHeight: 48,
         padding: "0 20px",
         fontSize: 15,

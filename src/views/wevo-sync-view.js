@@ -207,7 +207,7 @@ function WevoSyncView({
   }, info), /*#__PURE__*/React.createElement("button", {
     style: {
       ...S.btnP,
-      background: busy ? "#93c5fd" : C.primary,
+      background: busy ? C.busyBlue : C.primary,
       padding: "12px",
       opacity: busy ? 0.8 : 1,
       display: "inline-flex",
@@ -221,7 +221,7 @@ function WevoSyncView({
   }, busy ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Spinner, {
     s: 16,
     style: {
-      borderTopColor: "#fff",
+      borderTopColor: C.onColor,
       borderColor: "rgba(255,255,255,0.35)"
     }
   }), " מתחבר ומושך...") : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icon, {
@@ -230,7 +230,7 @@ function WevoSyncView({
   }), " התחבר וסנכרן")), /*#__PURE__*/React.createElement("button", {
     style: {
       ...S.btnP,
-      background: busy ? "#cbd5e1" : "#0f766e",
+      background: busy ? C.busyGray : C.tealBtn,
       padding: "12px",
       marginTop: 8,
       display: "inline-flex",
@@ -244,7 +244,7 @@ function WevoSyncView({
   }, busy ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Spinner, {
     s: 16,
     style: {
-      borderTopColor: "#fff",
+      borderTopColor: C.onColor,
       borderColor: "rgba(255,255,255,0.35)"
     }
   }), " בודק...") : "בדוק זיהוי רכב / RFID"), busy && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("style", null, "@keyframes evIndBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}"), /*#__PURE__*/React.createElement("div", {

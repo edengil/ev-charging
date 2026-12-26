@@ -76,7 +76,7 @@ function WevoActionRow({
         : `ממשיך לנסות כולל פרימיום${authAttemptsUi ? ` · ${authAttemptsUi}` : ""}`) : isSelfSelected || !cid ? /*#__PURE__*/React.createElement("button", {
     style: {
       ...S.btnP,
-      background: authBusy ? "#93c5fd" : peakNow ? "#ea580c" : C.primary,
+      background: authBusy ? C.busyBlue : peakNow ? C.orangeBtn : C.primary,
       padding: "11px 12px",
       flex: "1 1 160px",
       display: "inline-flex",
@@ -103,7 +103,7 @@ function WevoActionRow({
   }, waitingAuth ? "ממתין ללחיצה על כפתור אישור למעלה" : "לחץ ׳אשר מראש׳ למעלה (עם אופציה לפרימיום)"), /*#__PURE__*/React.createElement("button", {
     style: {
       ...S.btnP,
-      background: "#f59e0b",
+      background: C.amberBtn,
       padding: "11px 12px",
       flex: "1 1 140px",
       opacity: assignReady ? 1 : 0.5

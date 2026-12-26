@@ -1003,7 +1003,7 @@ function App() {
     className: "ev-press",
     style: {
       marginTop: 9, background: "rgba(255,255,255,0.20)", border: "1px solid rgba(255,255,255,0.55)",
-      color: "#fff", borderRadius: 999, padding: "7px 18px", fontSize: 13, fontWeight: 700,
+      color: C.onColor, borderRadius: 999, padding: "7px 18px", fontSize: 13, fontWeight: 700,
       cursor: "pointer", fontFamily: "inherit", minHeight: 38
     }
   }, toast.action.label)), /*#__PURE__*/React.createElement("div", {

@@ -106,7 +106,7 @@ function SettingsView({
       fontSize: 14,
       fontWeight: 700,
       background: themePref === v ? C.primaryBtn : "transparent",
-      color: themePref === v ? "#fff" : C.body
+      color: themePref === v ? C.onColor : C.body
     }
   }, label)))), /*#__PURE__*/React.createElement("div", {
     style: S.form
@@ -224,7 +224,7 @@ function SettingsView({
     value: oo,
     onChange: e => setOo(e.target.value)
   })), /*#__PURE__*/React.createElement("div", {
-    style: { ...S.statusCard("#1d4ed8"),
+    style: { ...S.statusCard(C.statusAccent),
       marginBottom: 14,
       flexDirection: "column",
       alignItems: "stretch"

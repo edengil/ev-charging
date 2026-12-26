@@ -776,7 +776,7 @@ function WevoLivePanel({
     ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Spinner, {
       s: 15,
       style: {
-        borderTopColor: "#fff",
+        borderTopColor: C.onColor,
         borderColor: "rgba(255,255,255,0.35)"
       }
     }), authBtnKind.premium ? " מאשר פרימיום ב-Wevo..." : " מאשר...")

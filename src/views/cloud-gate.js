@@ -91,7 +91,7 @@ function CloudGate({
   }, err), /*#__PURE__*/React.createElement("button", {
     style: {
       ...S.btnP,
-      background: "#0f766e",
+      background: C.tealBtn,
       width: "100%",
       marginBottom: 8,
       opacity: busy ? 0.7 : 1

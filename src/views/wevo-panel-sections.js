@@ -293,7 +293,7 @@ function PreauthControls({
     type: "checkbox",
     checked: preAuthPremium,
     onChange: onPreAuthPremiumChange,
-    style: { width: 17, height: 17, accentColor: "#ea580c" }
+    style: { width: 17, height: 17, accentColor: C.orangeBtn }
   }), `כולל פרימיום (${ilsFull(Number((getConfig() || {}).ratePremium || 0))}/קוט״ש)`), /*#__PURE__*/React.createElement("label", {
     style: {
       display: "inline-flex",
@@ -316,13 +316,13 @@ function PreauthControls({
     type: "checkbox",
     checked: premiumContinue,
     onChange: onPremiumContinueChange,
-    style: { width: 17, height: 17, accentColor: "#f59e0b" }
+    style: { width: 17, height: 17, accentColor: C.amberBtn }
   }), "המשך אוטומטי בפרימיום"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     style: {
       ...S.btnP,
-      background: preAuthPremium ? "#ea580c" : "#059669",
-      color: "#fff",
+      background: preAuthPremium ? C.orangeBtn : C.emeraldBtn,
+      color: C.onColor,
       padding: "11px 12px",
       flex: "1 1 180px"
     },

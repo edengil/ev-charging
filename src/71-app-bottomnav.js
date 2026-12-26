@@ -130,7 +130,7 @@ function BottomNav({ view, go }) {
         height: 18,
         borderRadius: 999,
         background: C.err,
-        color: "#fff",
+        color: C.onColor,
         fontSize: 11,
         fontWeight: 800,
         display: "flex",
