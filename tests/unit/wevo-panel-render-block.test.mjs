@@ -136,7 +136,7 @@ const ftimeReal = (() => {
 })();
 // סגנונות אמיתיים: C ואז S (שמפנה ל־C בערכיו).
 const Creal = new Function(`return (${cutLiteral("src/60-styles.js", "const C =")});`)();
-const Sreal = new Function("C", `return (${cutLiteral("src/60-styles.js", "const S =")});`)(Creal);
+const Sreal = new Function("C", `return (${cutLiteral("src/60-styles.js", "const S_FACTORY =")});`)(Creal);
 
 // ── React מדומה + רכיבי־משנה מזוהים־בשם ────────────────────────────────────
 const ReactStub = {
@@ -553,7 +553,7 @@ describe("תיבת אין־רכב (הענף השלילי של מכל המדדי�
     const b = noVehicleBox(renderPanel({ state: null, clients: CLIENTS }));
     assert.ok(isEl(b));
     assert.equal(textOf(b), "אין רכב בעמדה. התחברות עם המשתמש לא מסמנת רכב מחובר.");
-    assert.equal(b.props.style.background, "#fff");
+    assert.equal(b.props.style.background, "#ffffff");
     assert.equal(b.props.style.color, "#334155");
   });
 

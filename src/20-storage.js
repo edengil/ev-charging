@@ -11,6 +11,7 @@ const CLOUD_STATUS_KEY = "ev_cloud_status";
 const WEVO_LOG_KEY = "ev_wevo_action_log";
 // B2 (ביקורת 30.10): מפתחות localStorage נוספים — קבוע אחד לכל מפתח.
 const CONFIG_KEY = "ev_config";
+const THEME_KEY = "ev_theme";
 const WEVO_CREDS_KEY = "ev_wevo_creds";
 const UNCAT_COUNT_KEY = "ev_uncat_count";
 let _cloudSaveTimer = null;

@@ -31,16 +31,90 @@ const C = {
   warn: "#b45309", warnSoft: "#fef3c7", warnInk: "#92400e",
   err: "#b91c1c", errSoft: "#fee2e2", errInk: "#991b1b",
   wa: "#128c4b", waSoft: "#e8f7ee", waInk: "#0d6b38",
+  // ── טוקני מצב־כהה (גל מצב כהה): ערכי האור כאן זהים לליטרלים שהוחלפו בהם,
+  // כדי שמצב האור יישאר זהה בייטית; הערכים הכהים חיים ב־C_DARK למטה.
+  primaryBtn: "#0e7490",    // רקע כפתור ראשי (טקסט לבן) — תפקיד־רקע של primaryStrong
+  heroFrom: "#0e7490", heroGradTo: "#0278b8", heroErrFrom: "#991b1b",
+  okText: "#047857", errText: "#b91c1c", warnText: "#b45309", // תפקיד־טקסט של ok/err/warn
+  emeraldText: "#059669", redText: "#dc2626", orangeText: "#c2410c", emerald: "#10b981",
+  fillPanel: "#f8fafc", fillSoft: "#f3f4f6",
+  lineSoft: "#e5e7eb", lineFaint: "#f3f4f6", lineDash: "#cbd5e1", dashGray: "#9ca3af",
+  inpBg: "#fafafa", inpInk: "#111827", prevBg: "#f9fafb",
+  headerGrad: "#f0fafc", headerLine: "#d9eef5", dangerLine: "#ef4444", skel: "#e8eef3",
+  navBg: "rgba(255,255,255,0.88)",
+  inkSoft: "#475569", grayText: "#6b7280", headText: "#374151", tealInk: "#134e4a",
+  warmText: "#57534e", warmFaint: "#a8a29e", stoneText: "#78716c",
+  tintOk: "#ecfdf5", tintOk2: "#f0fdf4", tintGreen: "#dcfce7",
+  tintOkLine: "#a7f3d0", tintOkLine2: "#6ee7b7", okLine: "#bbf7d0", okDeep: "#166534",
+  tintErr: "#fef2f2", errLine: "#fecaca",
+  tintWarn: "#fff7ed", warnLine: "#fdba74", warnLineSoft: "#fed7aa", lineWarm: "#ffedd5", warnDeep: "#9a3412",
+  tintAmber: "#fffbeb", amberLine: "#fcd34d", amber: "#f59e0b",
+  tintSky: "#e0f2fe", skyLine: "#7dd3fc", skyInk: "#0369a1", tintSky2: "#f0f9ff", skyLine2: "#bae6fd",
+  tintIndigo: "#eef2ff", indigoLine: "#c7d2fe", indigoInk: "#4338ca",
+  tintBlue: "#eff6ff", blueInk: "#1d4ed8", tintPurple: "#faf5ff", purpleInk: "#7e22ce",
+  pillNeutral: "#f1f5f9",
   shadowCard: "0 1px 3px rgba(15,23,42,0.07)",
   shadowPop: "0 8px 24px rgba(15,23,42,0.13)"
 };
 
+// תמונת מצב של פלטת האור (לפני כל החלפת ערכה) — applyTheme חוזר אליה במצב בהיר.
+const C_LIGHT = Object.assign({}, C);
+
+// פלטת מצב כהה: אותם מפתחות בדיוק כמו C. יחסי ניגודיות אומתו חישובית מול
+// המשטחים בפועל (טקסט גוף ≥4.5:1, טקסט גדול ≥3:1) — ראה tests/unit/theme.test.mjs.
+// תפקידי־הרקע של ok/warn/err/primaryBtn נשארים כהים גם בכהה (טקסט לבן עליהם),
+// ותפקידי־הטקסט עברו לטוקנים נפרדים (okText/errText/warnText/primaryStrong).
+const C_DARK = {
+  primary: "#0ea5c6",
+  primaryStrong: "#38bdf8",
+  primaryInk: "#67e8f9",
+  primarySoft: "#082f3d",
+  ink: "#f1f5f9",
+  body: "#cbd5e1",
+  meta: "#94a3b8",
+  faint: "#64748b",
+  line: "#334155",
+  bg: "#0f172a",
+  card: "#1e293b",
+  ok: "#047857", okSoft: "#052e22", okInk: "#6ee7b7",
+  warn: "#b45309", warnSoft: "#2e230a", warnInk: "#fcd34d",
+  err: "#b91c1c", errSoft: "#331417", errInk: "#fca5a5",
+  wa: "#128c4b", waSoft: "#0a2e1f", waInk: "#4ade80",
+  primaryBtn: "#0e7490",
+  heroFrom: "#0e7490", heroGradTo: "#075985", heroErrFrom: "#b91c1c",
+  okText: "#34d399", errText: "#f87171", warnText: "#fbbf24",
+  emeraldText: "#4ade80", redText: "#f87171", orangeText: "#fb923c", emerald: "#34d399",
+  fillPanel: "#1b2740", fillSoft: "#2b3a55",
+  lineSoft: "#334155", lineFaint: "#2a3a56", lineDash: "#475569", dashGray: "#64748b",
+  inpBg: "#0f172a", inpInk: "#f1f5f9", prevBg: "#141f36",
+  headerGrad: "#1e293b", headerLine: "#263650", dangerLine: "#ef4444", skel: "#263449",
+  navBg: "rgba(15,23,42,0.88)",
+  inkSoft: "#a3b3c9", grayText: "#9aa9bd", headText: "#dbe4f0", tealInk: "#5eead4",
+  warmText: "#d6d3d1", warmFaint: "#a8a29e", stoneText: "#b3aa9f",
+  tintOk: "#0a2e23", tintOk2: "#0a2e23", tintGreen: "#0a2e23",
+  tintOkLine: "#14532d", tintOkLine2: "#15803d", okLine: "#14532d", okDeep: "#4ade80",
+  tintErr: "#331417", errLine: "#7f1d1d",
+  tintWarn: "#2e1c0c", warnLine: "#9a3412", warnLineSoft: "#7c2d12", lineWarm: "#4a3220", warnDeep: "#fdba74",
+  tintAmber: "#2e230a", amberLine: "#b45309", amber: "#fbbf24",
+  tintSky: "#0a2436", skyLine: "#0369a1", skyInk: "#38bdf8", tintSky2: "#0a2436", skyLine2: "#075985",
+  tintIndigo: "#1c1b3a", indigoLine: "#4338ca", indigoInk: "#a5b4fc",
+  tintBlue: "#12263f", blueInk: "#60a5fa", tintPurple: "#271233", purpleInk: "#d8b4fe",
+  pillNeutral: "#24334f",
+  shadowCard: "0 1px 3px rgba(0,0,0,0.4)",
+  shadowPop: "0 8px 24px rgba(0,0,0,0.55)"
+};
+
 // CSS גלובלי זעיר: חיווי פוקוס למקלדת + אנימציית פעימה לנקודת "חי".
-// מוזרק בזמן ריצה כדי לשרוד את תהליך ה־inject.
-(function () {
-  if (typeof document === "undefined" || document.getElementById("ev-ds-css")) return;
-  const el = document.createElement("style");
-  el.id = "ev-ds-css";
+// מוזרק בזמן ריצה כדי לשרוד את תהליך ה־inject. נקרא שוב בכל החלפת ערכה
+// (צבע השלד תלוי־ערכה), לכן זו פונקציה ולא IIFE חד־פעמי.
+function renderDsCss() {
+  if (typeof document === "undefined") return;
+  let el = document.getElementById("ev-ds-css");
+  if (!el) {
+    el = document.createElement("style");
+    el.id = "ev-ds-css";
+    document.head.appendChild(el);
+  }
   el.textContent =
     "button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{" +
     "outline:2px solid " + C.primary + ";outline-offset:2px;border-radius:8px}" +
@@ -52,15 +126,15 @@ const C = {
     ".ev-view{animation:evFadeUp .18s ease-out}" +
     ".ev-stagger{animation:evFadeUp .24s ease-out backwards}" +
     "@keyframes evSkel{0%,100%{opacity:.5}50%{opacity:1}}" +
-    ".ev-skel{animation:evSkel 1.4s ease-in-out infinite;background:#e8eef3;border-radius:8px}" +
+    ".ev-skel{animation:evSkel 1.4s ease-in-out infinite;background:" + C.skel + ";border-radius:8px}" +
     ".ev-press{transition:transform .08s ease}" +
     ".ev-press:active{transform:scale(.97)}" +
     "@keyframes evToastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}" +
     ".ev-toast-in{animation:evToastIn .18s ease-out}" +
     "@keyframes evBadgePop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}" +
     ".ev-badge-pop{animation:evBadgePop .45s ease-out}";
-  document.head.appendChild(el);
-})();
+}
+renderDsCss();
 
 // משכי טוסט אחידים (ms)
 const TOAST_MS = {
@@ -70,7 +144,9 @@ const TOAST_MS = {
 };
 
 // ── Styles ─────────────────────────────────────────────────────────────────
-const S = {
+// S נבנה מפונקציה (S_FACTORY) כדי שהחלפת ערכה תוכל לבנות אותו מחדש מול C
+// המעודכן; S עצמו הוא תוצאת הבנייה הנוכחית ומתחלף בשלמותו ב־applyTheme.
+const S_FACTORY = () => ({
   app: {
     minHeight: "100vh",
     background: C.bg,
@@ -82,8 +158,8 @@ const S = {
     margin: "0 auto"
   },
   header: {
-    background: `linear-gradient(180deg, ${C.card} 0%, #f0fafc 100%)`,
-    borderBottom: "1px solid #d9eef5",
+    background: `linear-gradient(180deg, ${C.card} 0%, ${C.headerGrad} 100%)`,
+    borderBottom: "1px solid " + C.headerLine,
     position: "sticky",
     top: 0,
     zIndex: 100,
@@ -228,7 +304,7 @@ const S = {
       width: sz,
       height: sz,
       borderRadius: "50%",
-      background: `linear-gradient(135deg,${C.primary},${C.primaryStrong})`,
+      background: `linear-gradient(135deg,${C.primary},${C.primaryBtn})`,
       color: "#fff",
       display: "flex",
       alignItems: "center",
@@ -294,7 +370,7 @@ const S = {
   tabs: {
     display: "flex",
     marginBottom: 12,
-    borderBottom: "2px solid #e5e7eb"
+    borderBottom: "2px solid " + C.lineSoft
   },
   tab(a) {
     return {
@@ -345,7 +421,7 @@ const S = {
   rPft: {
     fontSize: 13,
     fontWeight: 600,
-    color: C.ok
+    color: C.okText
   },
   rbadge(c) {
     return {
@@ -359,8 +435,8 @@ const S = {
   },
   mBadge: {
     fontSize: 13,
-    background: "#f3f4f6",
-    color: "#475569",
+    background: C.fillSoft,
+    color: C.inkSoft,
     padding: "3px 8px",
     borderRadius: 8,
     marginTop: 3,
@@ -396,12 +472,12 @@ const S = {
   inp: {
     width: "100%",
     boxSizing: "border-box",
-    border: "1.5px solid #e5e7eb",
+    border: "1.5px solid " + C.lineSoft,
     borderRadius: 8,
     padding: "10px 12px",
     fontSize: 16,
-    color: "#111827",
-    background: "#fafafa",
+    color: C.inpInk,
+    background: C.inpBg,
     outline: "none",
     fontFamily: "inherit"
   },
@@ -418,13 +494,13 @@ const S = {
     cursor: "pointer"
   },
   errMsg: {
-    color: C.err,
+    color: C.errText,
     fontSize: 13,
     marginTop: 6
   },
   prev: {
-    background: "#f9fafb",
-    border: "1.5px solid #e5e7eb",
+    background: C.prevBg,
+    border: "1.5px solid " + C.lineSoft,
     borderRadius: 12,
     padding: "12px 14px",
     marginBottom: 14
@@ -439,7 +515,7 @@ const S = {
     display: "flex",
     justifyContent: "space-between",
     padding: "4px 0",
-    borderBottom: "1px solid #f3f4f6"
+    borderBottom: "1px solid " + C.lineFaint
   },
   acts: {
     display: "flex",
@@ -449,7 +525,7 @@ const S = {
   btnP: {
     flex: 1,
     minHeight: 48,
-    background: C.primaryStrong,
+    background: C.primaryBtn,
     color: "#fff",
     border: "none",
     borderRadius: 12,
@@ -462,7 +538,7 @@ const S = {
   btnS: {
     flex: 1,
     minHeight: 48,
-    background: "#f3f4f6",
+    background: C.fillSoft,
     color: C.body,
     border: "none",
     borderRadius: 12,
@@ -505,7 +581,7 @@ const S = {
     fontWeight: 700,
     fontSize: 14,
     color: C.body,
-    borderBottom: "1px solid #e5e7eb",
+    borderBottom: "1px solid " + C.lineSoft,
     paddingBottom: 10,
     marginBottom: 10
   },
@@ -514,14 +590,14 @@ const S = {
     justifyContent: "space-between",
     fontSize: 13,
     padding: "6px 0",
-    borderBottom: "1px solid #f3f4f6"
+    borderBottom: "1px solid " + C.lineFaint
   },
   confirmBar: {
     display: "flex",
     alignItems: "center",
     gap: 8,
     background: C.errSoft,
-    border: "1.5px solid #ef4444",
+    border: "1.5px solid " + C.dangerLine,
     borderRadius: 12,
     padding: "8px 12px"
   },
@@ -534,7 +610,7 @@ const S = {
     alignItems: "center",
     gap: 8,
     padding: "0 12px",
-    border: "1.5px solid #ef4444",
+    border: "1.5px solid " + C.dangerLine,
     zIndex: 10
   },
   statBox: {
@@ -583,7 +659,7 @@ const S = {
   hero: {
     borderRadius: 16,
     padding: "18px 18px",
-    background: `linear-gradient(135deg,${C.primaryStrong},#0278b8)`,
+    background: `linear-gradient(135deg,${C.heroFrom},${C.heroGradTo})`,
     color: "#fff",
     boxShadow: C.shadowPop,
     marginBottom: 16,
@@ -593,7 +669,7 @@ const S = {
   heroErr: {
     borderRadius: 16,
     padding: "18px 18px",
-    background: `linear-gradient(135deg,${C.errInk},#dc2626)`,
+    background: `linear-gradient(135deg,${C.heroErrFrom},#dc2626)`,
     color: "#fff",
     boxShadow: C.shadowPop,
     marginBottom: 16,
@@ -632,7 +708,65 @@ const S = {
       lineHeight: 1.3
     };
   }
-};
+});
+let S = S_FACTORY();
+
+// ── ערכת נושא (גל מצב כהה) ─────────────────────────────────────────────────
+// ההעדפה נשמרת מקומית במכשיר בלבד (THEME_KEY) — לא חלק מבלוב הענן:
+// config מסונכרן לענן, והערכה היא העדפת מכשיר. ברירת מחדל בריצה ראשונה:
+// "auto" — לפי מערכת ההפעלה (prefers-color-scheme).
+const THEME_PREFS = ["light", "dark", "auto"];
+function normalizeThemePref(v) {
+  return THEME_PREFS.indexOf(v) >= 0 ? v : "auto";
+}
+function resolveTheme(pref, systemDark) {
+  const p = normalizeThemePref(pref);
+  return p === "auto" ? (systemDark ? "dark" : "light") : p;
+}
+function systemPrefersDark() {
+  try {
+    return typeof window !== "undefined" && !!window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch { return false; }
+}
+function getThemePref() {
+  try { return normalizeThemePref(localStorage.getItem(THEME_KEY)); } catch { return "auto"; }
+}
+function currentTheme() {
+  return resolveTheme(getThemePref(), systemPrefersDark());
+}
+const themeListeners = [];
+// מחיל את הערכה הנוכחית: מחליף את ערכי C, בונה את S מחדש, ומעדכן את
+// מסגרת הדפדפן (color-scheme + רקע המסמך). רינדור מחדש נעשה ע״י המאזינים
+// (App נרשם ב־themeListeners) — בלי reload.
+function applyTheme() {
+  const resolved = currentTheme();
+  Object.assign(C, resolved === "dark" ? C_DARK : C_LIGHT);
+  S = S_FACTORY();
+  if (typeof document !== "undefined") {
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.style.colorScheme = resolved;
+    document.documentElement.style.background = C.bg;
+    if (document.body) document.body.style.background = C.bg;
+    // כתיבה מחדש של כלל ה־prepaint של המעטפת (body !important) — אחרת הוא נועל את רקע הגוף לערכת הטעינה הראשונה
+    const pre = document.getElementById("ev-theme-prepaint");
+    if (pre) pre.textContent = "body{background:" + C.bg + "!important;color:" + C.ink + "}";
+    renderDsCss();
+  }
+  for (const fn of themeListeners) { try { fn(resolved); } catch {} }
+  return resolved;
+}
+function setThemePref(pref) {
+  try { localStorage.setItem(THEME_KEY, normalizeThemePref(pref)); } catch {}
+  return applyTheme();
+}
+applyTheme();
+if (typeof window !== "undefined" && window.matchMedia) {
+  const themeMq = window.matchMedia("(prefers-color-scheme: dark)");
+  const onThemeMq = () => { if (getThemePref() === "auto") applyTheme(); };
+  if (themeMq.addEventListener) themeMq.addEventListener("change", onThemeMq);
+  else if (themeMq.addListener) themeMq.addListener(onThemeMq);
+}
 
 // ── רכיבי עיצוב משותפים (סבב 2) ──────────────────────────────────────────
 // ספינר SVG ציאני

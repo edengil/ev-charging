@@ -136,7 +136,7 @@ const ftimeReal = (() => {
   return new Function(`return (${expr});`)();
 })();
 const Creal = new Function(`return (${cutLiteral("src/60-styles.js", "const C =")});`)();
-const Sreal = new Function("C", `return (${cutLiteral("src/60-styles.js", "const S =")});`)(Creal);
+const Sreal = new Function("C", `return (${cutLiteral("src/60-styles.js", "const S_FACTORY =")});`)(Creal);
 
 // ── React מדומה + רכיבי־משנה מזוהים־בשם ────────────────────────────────────
 const ReactStub = {

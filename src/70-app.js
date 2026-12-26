@@ -12,8 +12,14 @@ function App() {
   const [archivedUncat, setArchivedUncat] = useState([]);
   const [ready, setReady] = useState(false);
   const [, bump] = useState(0);
+  const [themePref, setThemePrefState] = useState(() => getThemePref());
+  const changeTheme = p => {
+    setThemePref(p);
+    setThemePrefState(getThemePref());
+  };
   useEffect(() => {
     _configListeners.push(() => bump(v => v + 1));
+    themeListeners.push(() => bump(v => v + 1));
     (async () => {
       installAppServiceWorker();
       const [c, s, p, o, au] = await Promise.all([
@@ -934,7 +940,7 @@ function App() {
   return /*#__PURE__*/React.createElement("div", {
     style: hideAppChrome ? {
       ...S.app,
-      background: "#fff",
+      background: C.card,
       padding: 0,
       maxWidth: "100%"
     } : { ...S.app,
@@ -1046,7 +1052,9 @@ function App() {
       toast$("תעריפים נשמרו");
       go("dash");
     },
-    onCancel: goBack
+    onCancel: goBack,
+    themePref: themePref,
+    onThemeChange: changeTheme
   }), view === "client" && /*#__PURE__*/React.createElement(ClientView, {
     cid: cid,
     clients: clients,
