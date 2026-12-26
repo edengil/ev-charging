@@ -54,7 +54,24 @@ const C = {
   tintBlue: "#eff6ff", blueInk: "#1d4ed8", tintPurple: "#faf5ff", purpleInk: "#7e22ce",
   pillNeutral: "#f1f5f9",
   shadowCard: "0 1px 3px rgba(15,23,42,0.07)",
-  shadowPop: "0 8px 24px rgba(15,23,42,0.13)"
+  shadowPop: "0 8px 24px rgba(15,23,42,0.13)",
+  // ── טוקנים קבועי־ערכה (גל היגיינת טוקנים): משטחים רוויים וטקסט עליהם.
+  // ערכם זהה בשתי הפלטות במכוון — המשטחים צבעוניים ואינם מתהפכים בין
+  // ערכות (כמו תפקידי־הרקע של ok/err/warn), וערך־האור הוא הליטרל שהוחלף בדיוק.
+  // אסור לנתב אליהם אתרי רקע־כרטיס/טקסט־גוף: onColor הוא לבן קבוע, לא C.card.
+  onColor: "#ffffff",       // טקסט/אייקון/ספינר על משטח רווי — לא רקע כרטיס (לזה C.card)
+  logoDisc: "#ffffff",      // דיסק לוגו יצרן־רכב — לבן תמיד (לוגואים נאמנים לרקע בהיר)
+  tealBtn: "#0f766e",       // כפתור פעולה טיל (העתק־קישור / PIN / ייבוא / סנכרון)
+  emeraldBtn: "#059669",    // כפתור פעולה ירוק רווי (השלם טעינה / חמש שומר)
+  emeraldFill: "#10b981",   // מילוי פס־גבייה + כפתור הורדת גיבוי
+  skyBtn: "#0369a1",        // כפתור בחירת קובץ בייבוא
+  skyFill: "#0ea5e9",       // כפתור שחזור מארכיון
+  orangeBtn: "#ea580c",     // כפתורי פרימיום + accentColor של צ'קבוקס "כולל פרימיום"
+  amberBtn: "#f59e0b",      // כפתור שיוך + accentColor של "המשך בפרימיום"
+  busyBlue: "#93c5fd",      // רקע כפתור במצב busy (ספינר לבן עליו)
+  busyGray: "#cbd5e1",      // רקע כפתור busy משני
+  statusAccent: "#1d4ed8",  // פס־הדגשה של כרטיס סטטוס בהגדרות
+  heroErrTo: "#dc2626"      // קצה גרדיאנט heroErr (ההתחלה: heroErrFrom)
 };
 
 // תמונת מצב של פלטת האור (לפני כל החלפת ערכה) — applyTheme חוזר אליה במצב בהיר.
@@ -101,7 +118,21 @@ const C_DARK = {
   tintBlue: "#12263f", blueInk: "#60a5fa", tintPurple: "#271233", purpleInk: "#d8b4fe",
   pillNeutral: "#24334f",
   shadowCard: "0 1px 3px rgba(0,0,0,0.4)",
-  shadowPop: "0 8px 24px rgba(0,0,0,0.55)"
+  shadowPop: "0 8px 24px rgba(0,0,0,0.55)",
+  // טוקנים קבועי־ערכה (גל היגיינת טוקנים) — זהים לפלטת האור במכוון, ראה C.
+  onColor: "#ffffff",
+  logoDisc: "#ffffff",
+  tealBtn: "#0f766e",
+  emeraldBtn: "#059669",
+  emeraldFill: "#10b981",
+  skyBtn: "#0369a1",
+  skyFill: "#0ea5e9",
+  orangeBtn: "#ea580c",
+  amberBtn: "#f59e0b",
+  busyBlue: "#93c5fd",
+  busyGray: "#cbd5e1",
+  statusAccent: "#1d4ed8",
+  heroErrTo: "#dc2626"
 };
 
 // CSS גלובלי זעיר: חיווי פוקוס למקלדת + אנימציית פעימה לנקודת "חי".
@@ -669,7 +700,7 @@ const S_FACTORY = () => ({
   heroErr: {
     borderRadius: 16,
     padding: "18px 18px",
-    background: `linear-gradient(135deg,${C.heroErrFrom},#dc2626)`,
+    background: `linear-gradient(135deg,${C.heroErrFrom},${C.heroErrTo})`,
     color: "#fff",
     boxShadow: C.shadowPop,
     marginBottom: 16,
