@@ -7,7 +7,7 @@ import { storeGetJson, storePutJson, storeDelete } from "../_shared/watch-store.
 // התראות), שומר התראות בלבד, וחימוש המשך־פרימיום במעבר לתעריף פרימיום.
 // המשתמש נרשם מהאפליקציה (opt-in) מהפאנל החי.
 // פרטי ההתחברות נשמרים מוצפנים ב־AES-GCM (מפתח ב־env.EV_WATCH_KEY) במאגר
-// השומר (watch-store: ‏D1 אם כרוך, אחרת KV).
+// השומר (watch-store: ‏D1 בלבד, מאז גל 5 שלב 4).
 // טריגר חיצוני (קרון) קורא action=tick עם env.EV_WATCH_TICK_SECRET כל דקה.
 
 const CFG_KEY = "watch:cfg";
@@ -121,8 +121,8 @@ function peakKey(cfg, parts, now) {
 }
 
 async function loadCfg(env) {
-  if (!env.EV_BACKUP && !env.EV_WATCH_DB) {
-    const err = new Error("KV לא מוגדר בשרת");
+  if (!env.EV_WATCH_DB) {
+    const err = new Error("מאגר השומר לא מוגדר בשרת");
     err.status = 503;
     throw err;
   }
@@ -451,9 +451,19 @@ async function handleDeregister(env, body) {
   if (scope === "intent" && !cfg) {
     return { ok: true, action: "deregister", scope, armed: false };
   }
-  await storeDelete(env, CFG_KEY);
-  await storeDelete(env, STATUS_KEY);
-  await storeDelete(env, EVENTS_KEY);
+  // שלב 4: ל־storeDelete יש חוזה החזרה — כשל מחיקה ב־deregister מפורש
+  // הוא גלוי: 503 (כמו כשל שמירה ב־register), במקום לרשום "נמחקו" בשקר.
+  // מחיקה חלקית אפשרית בכשל; הלקוח יכול לנסות שוב בבטחה.
+  const deleted = await Promise.all([
+    storeDelete(env, CFG_KEY),
+    storeDelete(env, STATUS_KEY),
+    storeDelete(env, EVENTS_KEY)
+  ]);
+  if (deleted.some((ok) => !ok)) {
+    const err = new Error("מחיקת פרטי השומר נכשלה");
+    err.status = 503;
+    throw err;
+  }
   await pushLog(env, { kind: "deregister", detail: "שומר כובה והפרטים נמחקו מהשרת" });
   return { ok: true, action: "deregister", scope, armed: false };
 }
@@ -550,9 +560,18 @@ async function handleTick(env, body) {
   // פקיעה: רישום חולף פג כולו אחרי 24 שעות. שומר קבוע לא פג — רק חימוש
   // המשך־הפרימיום שבתוכו מתבטל אחרי 24 שעות, והשומר ממשיך כהתראות + אישור ראשון.
   if (!cfg.persistent && Date.now() - Number(cfg.armedAt || 0) > EXPIRY_MS) {
-    await storeDelete(env, CFG_KEY);
-    await storeDelete(env, STATUS_KEY);
-    await storeDelete(env, EVENTS_KEY);
+    // שלב 4: גם כאן בודקים את חוזה המחיקה. כשל לא נבלע בשקט — נרשם
+    // ליומן ומדווח בתשובה, בלי לשלוח "השומר כובה" שגוי; הרישום נשאר
+    // פג־תוקף והפקיעה תנוסה שוב בטיק הבא (ריפוי עצמי).
+    const deleted = await Promise.all([
+      storeDelete(env, CFG_KEY),
+      storeDelete(env, STATUS_KEY),
+      storeDelete(env, EVENTS_KEY)
+    ]);
+    if (deleted.some((ok) => !ok)) {
+      await pushLog(env, { kind: "expire-delete-failed", detail: "מחיקת רישום שפג אחרי 24 שעות נכשלה — הפקיעה תנוסה שוב בטיק הבא" });
+      return { ok: true, action: "tick", armed: true, deleteFailed: true };
+    }
     await pushLog(env, { kind: "expire", detail: "שומר כובה אוטומטית אחרי 24 שעות" });
     try {
       await pushAndLog({
@@ -801,9 +820,9 @@ async function handleTick(env, body) {
   cfg.lastTickAt = Date.now();
   // תיקון מכסת KV (19.10.2026): כותבים את cfg רק אם שדה מהותי השתנה בטיק הזה,
   // וכשל כתיבה (למשל מכסה יומית שנוצלה) לא מפיל את הטיק — השומר ממשיך לפעול.
-  let kvWriteFailed = false;
+  let storeWriteFailed = false;
   if (stableCfgJson(cfg) !== cfgBefore) {
-    if (!await storePutJson(env, CFG_KEY, cfg)) kvWriteFailed = true;
+    if (!await storePutJson(env, CFG_KEY, cfg)) storeWriteFailed = true;
   }
 
   const status = {
@@ -825,9 +844,12 @@ async function handleTick(env, body) {
     || JSON.stringify(prevStatus.lastAction || null) !== JSON.stringify(status.lastAction || null)
     || Date.now() - Number(prevStatus.lastTickAt || 0) >= HEARTBEAT_MS;
   if (statusChanged) {
-    if (!await storePutJson(env, STATUS_KEY, status)) kvWriteFailed = true;
+    if (!await storePutJson(env, STATUS_KEY, status)) storeWriteFailed = true;
   }
-  return { ok: true, action: "tick", armed: true, ...(kvWriteFailed ? { kvWriteFailed: true } : {}), ...status };
+  // שם שדה התשובה kvWriteFailed נשמר כמות שהוא — חוזה payload חיצוני
+  // (מלאי שלב 4, פריט 1.4); רק המשתנה הפנימי שונה ל־storeWriteFailed,
+  // כי מאז שלב 3 משמעות הדגל היא "כתיבת D1 נכשלה", לא כשל KV.
+  return { ok: true, action: "tick", armed: true, ...(storeWriteFailed ? { kvWriteFailed: true } : {}), ...status };
 }
 
 export async function onRequestPost(context) {
