@@ -70,7 +70,7 @@ function BottomNav({ view, go }) {
       transform: "translateX(-50%)",
       width: "calc(100% - 24px)",
       maxWidth: 476,
-      background: "rgba(255,255,255,0.88)",
+      background: C.navBg,
       backdropFilter: "blur(14px)",
       WebkitBackdropFilter: "blur(14px)",
       border: "1px solid " + C.line,
