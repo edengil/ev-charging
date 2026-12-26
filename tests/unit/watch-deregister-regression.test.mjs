@@ -343,6 +343,65 @@ describe("רגרסיית deregister — שומר קבוע שורד סנכרון 
   });
 });
 
+// ── שלב 4, אינווריאנט 6 ברמת נקודת הקצה: כשל מחיקת D1 לא נבלע ──
+// fake D1 שקריאותיו עובדות אך כתיבותיו (INSERT — כולל טומבסטון המחיקה)
+// נכשלות; ה־DDL עובר. מחליפים את הכריכה אחרי שהרישום נוצר ב־D1 תקין.
+// (נוסף בסגירת הגל כהמלצת ה־QA העצמאי — נעילת ההתנהגות שאומתה בפרוב חד־פעמי.)
+function makeWriteFailingD1(shared) {
+  const rows = shared || new Map();
+  return {
+    _rows: rows,
+    prepare(sql) {
+      const q = String(sql).trim();
+      let bindings = [];
+      const stmt = {
+        bind(...args) { bindings = args; return stmt; },
+        async run() {
+          if (q.startsWith("CREATE TABLE")) return { success: true };
+          throw new Error("D1 מדומה: כתיבה נכשלה");
+        },
+        async first() {
+          if (q.startsWith("SELECT value FROM watch_state")) {
+            return rows.has(bindings[0]) ? { value: rows.get(bindings[0]) } : null;
+          }
+          throw new Error(`SQL לא נתמך ב־fake D1: ${q.slice(0, 48)}`);
+        }
+      };
+      return stmt;
+    }
+  };
+}
+
+describe("שלב 4 — כשל מחיקה ברמת נקודת הקצה (אינווריאנט 6)", () => {
+  it("deregister מלא עם D1 שנכשל בכתיבה → 503 גלוי והרישום נשאר חי", async () => {
+    const env = makeEnv();
+    assert.equal((await call(env, GUARD_REGISTER)).status, 200);
+    env.EV_WATCH_DB = makeWriteFailingD1(env.EV_BACKUP._map);
+    const r = await fullDeregister(env);
+    assert.equal(r.status, 503, "כשל מחיקה ב־deregister מפורש הוא שגיאה גלויה, לא הצלחה שקרית");
+    assert.match(JSON.stringify(r.body), /מחיקת פרטי השומר נכשלה/);
+    const cfg = rawCfg(env);
+    assert.ok(cfg && !cfg.__watchTombstone, "הרישום לא נמחק — נשאר חי אחרי הכשל");
+    const st = await call(env, { action: "status", ...CREDS });
+    assert.equal(st.body.armed, true, "הסטטוס עדיין מדווח שומר חמוש");
+  });
+
+  it("פקיעת טיק עם D1 שנכשל בכתיבה → deleteFailed:true, בלי כיבוי שגוי, הרישום שורד", async () => {
+    const env = makeEnv();
+    assert.equal((await call(env, PREMIUM_REGISTER)).status, 200);
+    const cfg = rawCfg(env);
+    cfg.armedAt = Date.now() - 25 * 3600 * 1000;
+    env.EV_BACKUP._map.set("watch:cfg", JSON.stringify(cfg));
+    env.EV_WATCH_DB = makeWriteFailingD1(env.EV_BACKUP._map);
+    const r = await call(env, { action: "tick", secret: "tick-secret-1" });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.deleteFailed, true, "הכשל מדווח בתשובת הטיק");
+    assert.equal(r.body.armed, true, "התשובה לא טוענת שהשומר כובה");
+    const after = rawCfg(env);
+    assert.ok(after && !after.__watchTombstone, "הרישום הפג נשאר — הפקיעה תנוסה שוב בטיק הבא");
+  });
+});
+
 describe("רגרסיית deregister — גשר הפאנל (נתיב הכוונה לא שולח מחיקה מלאה)", () => {
   // בונה את הגשר באותו דפוס כמו בדיקות הגשר ב־wevo-watch.test.mjs:
   // פונקציית המפעל עם תלויות מוזרקות ו־fetch לוכד.
