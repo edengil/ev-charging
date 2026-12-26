@@ -33,8 +33,8 @@ const watch = await import(pathToFileURL(join(dir, "api/wevo-watch.mjs")).href);
 const workerMod = await import(pathToFileURL(join(dir, "worker.mjs")).href);
 rmSync(dir, { recursive: true, force: true });
 
-function makeKv() {
-  const m = new Map();
+function makeKv(shared) {
+  const m = shared || new Map();
   return {
     _map: m,
     async get(k, opts) {
@@ -47,9 +47,47 @@ function makeKv() {
   };
 }
 
-function makeEnv() {
+// שלב 4: מתאם השומר קורא רק D1. ה־fake D1 יושב על אותה Map של ה־KV
+// המדומה (השורות הן מחרוזות ה־JSON עצמן), כך שטענות הטסטים הוותיקות
+// על env.EV_BACKUP._map רואות כעת את תוכן ה־D1 — המאגר הסמכותי.
+function makeFakeD1(shared) {
+  const rows = shared || new Map();
   return {
-    EV_BACKUP: makeKv(),
+    _rows: rows,
+    prepare(sql) {
+      const q = String(sql).trim();
+      let bindings = [];
+      const stmt = {
+        bind(...args) { bindings = args; return stmt; },
+        async run() {
+          if (q.startsWith("CREATE TABLE")) return { success: true };
+          if (q.startsWith("INSERT INTO watch_state")) {
+            rows.set(bindings[0], String(bindings[1]));
+            return { success: true };
+          }
+          if (q.startsWith("DELETE FROM watch_state")) {
+            rows.delete(bindings[0]);
+            return { success: true };
+          }
+          throw new Error(`SQL לא נתמך ב־fake D1: ${q.slice(0, 48)}`);
+        },
+        async first() {
+          if (q.startsWith("SELECT value FROM watch_state")) {
+            return rows.has(bindings[0]) ? { value: rows.get(bindings[0]) } : null;
+          }
+          throw new Error(`SQL לא נתמך ב־fake D1: ${q.slice(0, 48)}`);
+        }
+      };
+      return stmt;
+    }
+  };
+}
+
+function makeEnv() {
+  const backing = new Map();
+  return {
+    EV_BACKUP: makeKv(backing),
+    EV_WATCH_DB: makeFakeD1(backing),
     EV_WATCH_KEY: Buffer.alloc(32, 9).toString("base64"),
     EV_WATCH_TICK_SECRET: "tick-secret-1"
   };
@@ -148,7 +186,8 @@ describe("wevo-watch — שומר צד־שרת", () => {
     assert.equal(r.status, 200);
     assert.equal(r.body.expired, true);
     assert.equal(r.body.armed, false);
-    assert.equal(env.EV_BACKUP._map.has("watch:cfg"), false);
+    // שלב 4: פקיעה מוחקת בטומבסטון ב־D1 (המפה המשותפת) — לא נשאר רישום חי
+    assert.equal(JSON.parse(env.EV_BACKUP._map.get("watch:cfg")).__watchTombstone, true);
   });
 });
 

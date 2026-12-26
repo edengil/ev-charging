@@ -16,17 +16,22 @@ writeFileSync(
 const store = await import(pathToFileURL(join(dir, "_shared/watch-store.mjs")).href);
 rmSync(dir, { recursive: true, force: true });
 
+// סטאב KV עם מוני קריאות — בשלב 4 המתאם לא אמור לגעת בו בכלל.
+// הערכים ששותלים בו הם "עותקים קפואים" היסטוריים: אסור שהם ייקראו.
 function makeKv() {
   const m = new Map();
+  const counts = { get: 0, put: 0, delete: 0 };
   return {
     _map: m,
+    _counts: counts,
     async get(k, opts) {
+      counts.get++;
       const v = m.get(k);
       if (v == null) return null;
       return opts && opts.type === "json" ? JSON.parse(v) : v;
     },
-    async put(k, v) { m.set(k, String(v)); },
-    async delete(k) { m.delete(k); }
+    async put(k, v) { counts.put++; m.set(k, String(v)); },
+    async delete(k) { counts.delete++; m.delete(k); }
   };
 }
 
@@ -72,8 +77,8 @@ function makeThrowingD1() {
   };
 }
 
-describe("watch-store — מתאם אחסון השומר (D1 + KV)", () => {
-  it("roundtrip על D1: put/get/delete", async () => {
+describe("watch-store — מתאם אחסון השומר (שלב 4: D1 בלבד)", () => {
+  it("roundtrip על D1: put/get/delete, ומחיקה היא טומבסטון עם חוזה החזרה", async () => {
     const d1 = makeFakeD1();
     const env = { EV_WATCH_DB: d1, EV_BACKUP: makeKv() };
     assert.equal(await store.storePutJson(env, "watch:cfg", { armed: true, n: 1 }), true);
@@ -82,113 +87,85 @@ describe("watch-store — מתאם אחסון השומר (D1 + KV)", () => {
     assert.ok(row, "השורה קיימת ב־D1");
     assert.equal(JSON.parse(row.value).armed, true);
     assert.equal(typeof row.updated_at, "number");
-    await store.storeDelete(env, "watch:cfg");
+    // חוזה שלב 4: delete מחזיר true, והמחיקה היא טומבסטון (לא DELETE פיזי)
+    assert.equal(await store.storeDelete(env, "watch:cfg"), true);
     assert.equal(await store.storeGetJson(env, "watch:cfg"), null);
-    // שלב 3: המחיקה היא טומבסטון ב־D1, לא DELETE פיזי (מונע תחייה מה־KV הקפוא)
     const tomb = d1._rows.get("watch:cfg");
     assert.ok(tomb, "אחרי מחיקה נשארת שורת טומבסטון ב־D1");
     assert.equal(JSON.parse(tomb.value).__watchTombstone, true);
   });
 
-  it("miss ב־D1 נופל ל־KV וכותב־דרך ל־D1", async () => {
+  it("רגרסיית שלב 4: אין נתיב תחייה — ערך מיושן בסטאב KV לא נקרא לעולם, ו־put אחרי מחיקה עובד", async () => {
     const d1 = makeFakeD1();
     const kv = makeKv();
+    // עותק קפוא היסטורי ב־KV + ערך חי ב־D1
+    await kv.put("watch:cfg", JSON.stringify({ armed: true, stale: true }));
+    const env = { EV_WATCH_DB: d1, EV_BACKUP: kv };
+    await store.storePutJson(env, "watch:cfg", { armed: true, fresh: false });
+    // מחיקה (כמו deregister) ואז קריאה: null — העותק המיושן לא קם לתחייה
+    assert.equal(await store.storeDelete(env, "watch:cfg"), true);
+    assert.equal(await store.storeGetJson(env, "watch:cfg"), null);
+    assert.equal(await store.storeGetJson(env, "watch:cfg"), null, "גם קריאה שנייה לא מחייתה");
+    // חימוש־מחדש אחרי deregister: put דורס את הטומבסטון
+    assert.equal(await store.storePutJson(env, "watch:cfg", { armed: true, fresh: true }), true);
+    assert.deepEqual(await store.storeGetJson(env, "watch:cfg"), { armed: true, fresh: true });
+    // ומפתח שקיים רק ב־KV (מעולם לא ב־D1) — בלתי נראה למתאם
     await kv.put("watch:status", JSON.stringify({ lastTickAt: 123 }));
-    const env = { EV_WATCH_DB: d1, EV_BACKUP: kv };
-    assert.deepEqual(await store.storeGetJson(env, "watch:status"), { lastTickAt: 123 });
-    assert.ok(d1._rows.has("watch:status"), "הערך הועבר ל־D1 בכתיבה־דרך");
-    // קריאה שנייה באה מ־D1 גם אם ה־KV התרוקן
-    kv._map.clear();
-    assert.deepEqual(await store.storeGetJson(env, "watch:status"), { lastTickAt: 123 });
+    assert.equal(await store.storeGetJson(env, "watch:status"), null, "אין קריאת fallback ל־KV");
   });
 
-  it("שלב 3: עם כריכת D1 — כתיבה ל־D1 בלבד, ה־KV קפוא גם במחיקה", async () => {
+  it("שלב 4: אפס נגיעות KV בכל פעולות המתאם (get/put/delete)", async () => {
     const d1 = makeFakeD1();
     const kv = makeKv();
-    const env = { EV_WATCH_DB: d1, EV_BACKUP: kv };
-    await store.storePutJson(env, "watch:log", [{ kind: "register" }]);
-    assert.equal(kv._map.has("watch:log"), false, "put לא כותב ל־KV כשיש כריכת D1");
-    assert.equal(JSON.parse(d1._rows.get("watch:log").value)[0].kind, "register");
-    // מחיקה: טומבסטון ב־D1; עותק קפוא שזרענו ב־KV נשאר במקומו (עתודת rollback)
-    await kv.put("watch:log", JSON.stringify([{ kind: "frozen" }]));
-    await store.storeDelete(env, "watch:log");
-    assert.equal(JSON.parse(kv._map.get("watch:log"))[0].kind, "frozen", "delete לא נוגע ב־KV");
-    assert.equal(JSON.parse(d1._rows.get("watch:log").value).__watchTombstone, true);
-    assert.equal(await store.storeGetJson(env, "watch:log"), null, "הטומבסטון גובר על העותק הקפוא");
-  });
-
-  it("שלב 3: אפס כתיבות/מחיקות KV בכל פעולות המתאם כשיש כריכת D1", async () => {
-    const d1 = makeFakeD1();
-    const kv = makeKv();
-    let kvPuts = 0, kvDeletes = 0;
-    const origPut = kv.put.bind(kv), origDelete = kv.delete.bind(kv);
-    kv.put = async (...a) => { kvPuts++; return origPut(...a); };
-    kv.delete = async (...a) => { kvDeletes++; return origDelete(...a); };
+    await kv.put("watch:cfg", JSON.stringify({ armed: true, stale: true }));
+    kv._counts.get = 0; kv._counts.put = 0; kv._counts.delete = 0;
     const env = { EV_WATCH_DB: d1, EV_BACKUP: kv };
     await store.storePutJson(env, "watch:cfg", { armed: true });
     await store.storeGetJson(env, "watch:cfg");
     await store.storeDelete(env, "watch:cfg");
     await store.storeGetJson(env, "watch:cfg");
-    assert.equal(kvPuts, 0);
-    assert.equal(kvDeletes, 0);
+    assert.deepEqual(kv._counts, { get: 0, put: 0, delete: 0 }, "המתאם לא נגע ב־KV כלל");
+    assert.equal(JSON.parse(kv._map.get("watch:cfg")).stale, true, "העותק הקפוא נשאר במקומו (rollback חיצוני למתאם)");
   });
 
-  it("שלב 3: אין resurrection — ערך קפוא ב־KV לא קם לתחייה אחרי מחיקה, ו־put חדש דורס טומבסטון", async () => {
+  it("שורת טומבסטון מורשת משלב 3: get מחזיר null, put דורס, delete מחזיר true", async () => {
     const d1 = makeFakeD1();
-    const kv = makeKv();
-    await kv.put("watch:cfg", JSON.stringify({ armed: true, stale: true }));
-    const env = { EV_WATCH_DB: d1, EV_BACKUP: kv };
-    await store.storeDelete(env, "watch:cfg");
+    d1._rows.set("watch:cfg", { value: JSON.stringify({ __watchTombstone: true }), updated_at: 1 });
+    const env = { EV_WATCH_DB: d1 };
     assert.equal(await store.storeGetJson(env, "watch:cfg"), null);
-    assert.equal(await store.storeGetJson(env, "watch:cfg"), null, "גם קריאה שנייה לא מחייתה");
-    assert.equal(d1._rows.has("watch:cfg"), true, "הטומבסטון נשאר ולא נדרס בערך הקפוא");
-    assert.equal(JSON.parse(d1._rows.get("watch:cfg").value).__watchTombstone, true);
-    // רישום־מחדש אחרי deregister: put דורס את הטומבסטון
-    assert.equal(await store.storePutJson(env, "watch:cfg", { armed: true, fresh: true }), true);
-    assert.deepEqual(await store.storeGetJson(env, "watch:cfg"), { armed: true, fresh: true });
+    assert.equal(await store.storeDelete(env, "watch:cfg"), true);
+    assert.equal(await store.storeGetJson(env, "watch:cfg"), null);
+    assert.equal(await store.storePutJson(env, "watch:cfg", { armed: true }), true);
+    assert.deepEqual(await store.storeGetJson(env, "watch:cfg"), { armed: true });
   });
 
-  it("ערך ב־D1 קודם לערך ישן יותר ב־KV", async () => {
-    const d1 = makeFakeD1();
-    const kv = makeKv();
-    const env = { EV_WATCH_DB: d1, EV_BACKUP: kv };
-    await store.storePutJson(env, "watch:cfg", { v: "d1" });
-    await kv.put("watch:cfg", JSON.stringify({ v: "kv-stale" }));
-    assert.deepEqual(await store.storeGetJson(env, "watch:cfg"), { v: "d1" });
-  });
-
-  it("D1 שזורק — המתאם לא זורק; קריאה נופלת ל־KV, כתיבה/מחיקה לא נוגעות ב־KV (שלב 3)", async () => {
+  it("D1 שזורק — המתאם לא זורק; get→null, put→false, delete→false", async () => {
     const kv = makeKv();
     const env = { EV_WATCH_DB: makeThrowingD1(), EV_BACKUP: kv };
-    // כתיבה: כשל D1 מדווח כ־false ולא מוסווה ע"י כתיבת KV (אין מצב מפוצל שקט)
+    assert.equal(await store.storeGetJson(env, "watch:cfg"), null);
     assert.equal(await store.storePutJson(env, "watch:cfg", { ok: 1 }), false);
-    assert.equal(kv._map.has("watch:cfg"), false, "בכשל D1 ה־KV לא נכתב");
-    // קריאה: נפילה ל־KV ממשיכה לעבוד (עתודת rollback קריאה)
-    await kv.put("watch:cfg", JSON.stringify({ ok: 2 }));
-    assert.deepEqual(await store.storeGetJson(env, "watch:cfg"), { ok: 2 });
-    // מחיקה: הטומבסטון נכשל ב־D1 הזורק — ה־KV לא נמחק
-    await store.storeDelete(env, "watch:cfg");
-    assert.equal(kv._map.has("watch:cfg"), true, "delete עם D1 זורק לא נוגע ב־KV");
+    assert.equal(await store.storeDelete(env, "watch:cfg"), false, "כשל מחיקה מדווח בחוזה, לא נבלע");
+    assert.deepEqual(kv._counts, { get: 0, put: 0, delete: 0 }, "גם בכשל D1 אין נפילה ל־KV");
   });
 
-  it("בלי כריכת D1 — KV בלבד, זהה להיום", async () => {
+  it("בלי כריכת D1 — מאגר ריק מוגדר: get→null, put→false, delete→false (גם אם KV קיים ומלא)", async () => {
     const kv = makeKv();
+    await kv.put("watch:cfg", JSON.stringify({ a: [1, 2] }));
     const env = { EV_BACKUP: kv };
     assert.equal(await store.storeGetJson(env, "watch:cfg"), null);
-    assert.equal(await store.storePutJson(env, "watch:cfg", { a: [1, 2] }), true);
-    assert.deepEqual(await store.storeGetJson(env, "watch:cfg"), { a: [1, 2] });
-    assert.equal(kv._map.get("watch:cfg"), JSON.stringify({ a: [1, 2] }));
-    await store.storeDelete(env, "watch:cfg");
-    assert.equal(await store.storeGetJson(env, "watch:cfg"), null);
-  });
-
-  it("רק D1 בלי KV — עובד מהמסד בלבד; בלי שום מאגר — כשל שקט", async () => {
-    const env = { EV_WATCH_DB: makeFakeD1() };
-    assert.equal(await store.storePutJson(env, "watch:events", { t1: {} }), true);
-    assert.deepEqual(await store.storeGetJson(env, "watch:events"), { t1: {} });
+    assert.equal(await store.storePutJson(env, "watch:cfg", { a: 1 }), false);
+    assert.equal(await store.storeDelete(env, "watch:cfg"), false);
     const empty = {};
     assert.equal(await store.storeGetJson(empty, "watch:cfg"), null);
     assert.equal(await store.storePutJson(empty, "watch:cfg", {}), false);
-    await store.storeDelete(empty, "watch:cfg");
+    assert.equal(await store.storeDelete(empty, "watch:cfg"), false);
+  });
+
+  it("רק D1 בלי KV — עובד מהמסד בלבד", async () => {
+    const env = { EV_WATCH_DB: makeFakeD1() };
+    assert.equal(await store.storePutJson(env, "watch:events", { t1: {} }), true);
+    assert.deepEqual(await store.storeGetJson(env, "watch:events"), { t1: {} });
+    assert.equal(await store.storeDelete(env, "watch:events"), true);
+    assert.equal(await store.storeGetJson(env, "watch:events"), null);
   });
 });

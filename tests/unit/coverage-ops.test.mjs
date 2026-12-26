@@ -85,8 +85,8 @@ const watch = await import(pathToFileURL(join(dir, "api/wevo-watch.mjs")).href);
 const pushApi = await import(pathToFileURL(join(dir, "api/push.mjs")).href);
 rmSync(dir, { recursive: true, force: true });
 
-function makeKv() {
-  const m = new Map();
+function makeKv(shared) {
+  const m = shared || new Map();
   return {
     _map: m,
     async get(k, opts) {
@@ -96,6 +96,41 @@ function makeKv() {
     },
     async put(k, v) { m.set(k, String(v)); },
     async delete(k) { m.delete(k); }
+  };
+}
+
+// שלב 4: מתאם השומר קורא רק D1 — fake D1 על אותה Map של ה־KV המדומה,
+// כדי שטענות _map של טסט השומר יראו את תוכן ה־D1 (המאגר הסמכותי).
+function makeFakeD1(shared) {
+  const rows = shared || new Map();
+  return {
+    _rows: rows,
+    prepare(sql) {
+      const q = String(sql).trim();
+      let bindings = [];
+      const stmt = {
+        bind(...args) { bindings = args; return stmt; },
+        async run() {
+          if (q.startsWith("CREATE TABLE")) return { success: true };
+          if (q.startsWith("INSERT INTO watch_state")) {
+            rows.set(bindings[0], String(bindings[1]));
+            return { success: true };
+          }
+          if (q.startsWith("DELETE FROM watch_state")) {
+            rows.delete(bindings[0]);
+            return { success: true };
+          }
+          throw new Error(`SQL לא נתמך ב־fake D1: ${q.slice(0, 48)}`);
+        },
+        async first() {
+          if (q.startsWith("SELECT value FROM watch_state")) {
+            return rows.has(bindings[0]) ? { value: rows.get(bindings[0]) } : null;
+          }
+          throw new Error(`SQL לא נתמך ב־fake D1: ${q.slice(0, 48)}`);
+        }
+      };
+      return stmt;
+    }
   };
 }
 
@@ -173,8 +208,10 @@ describe("Push — מחזור חיי מנויים", () => {
 
 describe("שומר — טיק חמוש כשה־Wevo לא נגיש", () => {
   it("אין אישור פרימיום ואין סימון actedKey בלי קריאת מצב מוצלחת", async () => {
+    const backing = new Map();
     const env = {
-      EV_BACKUP: makeKv(),
+      EV_BACKUP: makeKv(backing),
+      EV_WATCH_DB: makeFakeD1(backing),
       EV_WATCH_KEY: Buffer.alloc(32, 9).toString("base64"),
       EV_WATCH_TICK_SECRET: "tick-secret-1"
     };

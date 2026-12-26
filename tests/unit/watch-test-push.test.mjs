@@ -78,9 +78,46 @@ function makeKv() {
   };
 }
 
+// שלב 4: שער loadCfg דורש כריכת D1 — fake D1 מינימלי (הטסטים כאן לא
+// נוגעים במצב השומר עצמו; מנויי ה־push נשארים ב־KV כבייצור).
+function makeFakeD1() {
+  const rows = new Map();
+  return {
+    _rows: rows,
+    prepare(sql) {
+      const q = String(sql).trim();
+      let bindings = [];
+      const stmt = {
+        bind(...args) { bindings = args; return stmt; },
+        async run() {
+          if (q.startsWith("CREATE TABLE")) return { success: true };
+          if (q.startsWith("INSERT INTO watch_state")) {
+            rows.set(bindings[0], { value: bindings[1], updated_at: bindings[2] });
+            return { success: true };
+          }
+          if (q.startsWith("DELETE FROM watch_state")) {
+            rows.delete(bindings[0]);
+            return { success: true };
+          }
+          throw new Error(`SQL לא נתמך ב־fake D1: ${q.slice(0, 48)}`);
+        },
+        async first() {
+          if (q.startsWith("SELECT value FROM watch_state")) {
+            const r = rows.get(bindings[0]);
+            return r ? { value: r.value } : null;
+          }
+          throw new Error(`SQL לא נתמך ב־fake D1: ${q.slice(0, 48)}`);
+        }
+      };
+      return stmt;
+    }
+  };
+}
+
 function makeEnv() {
   return {
     EV_BACKUP: makeKv(),
+    EV_WATCH_DB: makeFakeD1(),
     EV_WATCH_KEY: Buffer.alloc(32, 9).toString("base64"),
     EV_WATCH_TICK_SECRET: "tick-secret-1",
     VAPID_PRIVATE_JWK: VAPID_JWK_B64
