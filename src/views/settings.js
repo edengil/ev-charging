@@ -23,7 +23,9 @@ function appVersionLabel() {
 
 function SettingsView({
   onSaved,
-  onCancel
+  onCancel,
+  themePref,
+  onThemeChange
 }) {
   const cfg = getConfig();
   const [rp, setRp] = useState(String(cfg.ratePremium));
@@ -63,6 +65,50 @@ function SettingsView({
   return /*#__PURE__*/React.createElement("main", {
     style: S.main
   }, /*#__PURE__*/React.createElement("div", {
+    style: S.form,
+    "data-testid": "theme-card"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontWeight: 800,
+      fontSize: 17,
+      marginBottom: 4,
+      color: C.ink
+    }
+  }, "מראה"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      color: C.meta,
+      marginBottom: 12
+    }
+  }, "בחירת ערכת תצוגה — נכנסת לתוקף מיד, וההעדפה נשמרת במכשיר זה בלבד"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 6,
+      background: C.fillSoft,
+      borderRadius: 999,
+      padding: 4
+    },
+    role: "group",
+    "aria-label": "ערכת תצוגה"
+  }, [["light", "בהיר"], ["dark", "כהה"], ["auto", "לפי מערכת"]].map(([v, label]) => /*#__PURE__*/React.createElement("button", {
+    key: v,
+    type: "button",
+    onClick: () => onThemeChange && onThemeChange(v),
+    "aria-pressed": themePref === v,
+    "data-testid": "theme-opt-" + v,
+    style: {
+      flex: 1,
+      minHeight: 44,
+      border: "none",
+      borderRadius: 999,
+      cursor: "pointer",
+      fontFamily: "inherit",
+      fontSize: 14,
+      fontWeight: 700,
+      background: themePref === v ? C.primaryBtn : "transparent",
+      color: themePref === v ? "#fff" : C.body
+    }
+  }, label)))), /*#__PURE__*/React.createElement("div", {
     style: S.form
   }, /*#__PURE__*/React.createElement("div", {
     style: {
