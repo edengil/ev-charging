@@ -39,7 +39,7 @@ function DebtsSendView({
     return /*#__PURE__*/React.createElement("div", {
       key: c.id,
       style: {
-        background: "#fff",
+        background: C.card,
         borderRadius: 12,
         padding: 14,
         marginBottom: 10,
@@ -57,7 +57,7 @@ function DebtsSendView({
       onClick: () => go("client", c.id),
       style: { fontSize: 15, fontWeight: 800, color: C.primaryStrong, cursor: "pointer" }
     }, c.name), /*#__PURE__*/React.createElement("div", {
-      style: { ...S.num, fontSize: 22, fontWeight: 800, color: c.balance > 0 ? C.err : C.ok, marginTop: 2 }
+      style: { ...S.num, fontSize: 22, fontWeight: 800, color: c.balance > 0 ? C.errText : C.okText, marginTop: 2 }
     }, ils(c.balance)), c.phone ? null : /*#__PURE__*/React.createElement("div", {
       style: { fontSize: 13, color: C.meta, marginTop: 2 }
     }, "אין טלפון בכרטיס")), /*#__PURE__*/React.createElement("div", {
@@ -77,7 +77,7 @@ function DebtsSendView({
           text: waDebtPing(c.balance, lastAmt)
         });
       },
-      style: { ...S.btnXS("#fff", C.body), border: "1px solid " + C.line }
+      style: { ...S.btnXS(C.card, C.body), border: "1px solid " + C.line }
     }, "תזכורת")));
   }));
 }

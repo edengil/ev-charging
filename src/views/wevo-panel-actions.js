@@ -43,25 +43,25 @@ function WevoActionRow({
   }, alreadyAuthorized ? /*#__PURE__*/React.createElement("div", {
     style: {
       flex: "1 1 160px",
-      background: "#ecfdf5",
-      border: "1.5px solid #a7f3d0",
+      background: C.tintOk,
+      border: "1.5px solid " + C.tintOkLine,
       borderRadius: 12,
       padding: "11px 12px",
       fontWeight: 800,
       fontSize: 14,
-      color: C.ok,
+      color: C.okText,
       textAlign: "center"
     }
   }, "✓ בטעינה — מאושר") : intentActive && waitingAuth ? /*#__PURE__*/React.createElement("div", {
     style: {
       flex: "1 1 160px",
-      background: isOffPeakIntent || isFirstAuthIntent ? "#ecfdf5" : "#fff7ed",
-      border: isOffPeakIntent || isFirstAuthIntent ? "1.5px solid #6ee7b7" : "1.5px solid #fdba74",
+      background: isOffPeakIntent || isFirstAuthIntent ? C.tintOk : C.tintWarn,
+      border: isOffPeakIntent || isFirstAuthIntent ? "1.5px solid " + C.tintOkLine2 : "1.5px solid " + C.warnLine,
       borderRadius: 12,
       padding: "11px 12px",
       fontWeight: 800,
       fontSize: 14,
-      color: isOffPeakIntent || isFirstAuthIntent ? C.ok : "#c2410c",
+      color: isOffPeakIntent || isFirstAuthIntent ? C.okText : C.orangeText,
       textAlign: "center"
     },
     "data-testid": "wevo-auto-auth-status"
@@ -90,8 +90,8 @@ function WevoActionRow({
   }, authBtnLabel) : /*#__PURE__*/React.createElement("div", {
     style: {
       flex: "1 1 160px",
-      background: "#f8fafc",
-      border: "1.5px dashed #cbd5e1",
+      background: C.fillPanel,
+      border: "1.5px dashed " + C.lineDash,
       borderRadius: 12,
       padding: "11px 12px",
       fontWeight: 700,

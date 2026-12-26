@@ -91,7 +91,7 @@ function ImportData({
     style: {
       fontSize: 13,
       background: lastErrTxt ? C.errSoft : C.okSoft,
-      border: `1px solid ${lastErrTxt ? "#fecaca" : "#bbf7d0"}`,
+      border: `1px solid ${lastErrTxt ? C.errLine : C.okLine}`,
       borderRadius: 8,
       padding: "8px 10px",
       marginBottom: 10,
@@ -232,7 +232,7 @@ function ImportData({
   }, "יומן Wevo (קצר)")), /*#__PURE__*/React.createElement("button", {
     style: {
       background: "none",
-      border: "1px solid #fdba74",
+      border: "1px solid " + C.warnLine,
       borderRadius: 8,
       padding: "4px 8px",
       fontSize: 13,
@@ -256,14 +256,14 @@ function ImportData({
   }, "פעולות אחרונות (אישור / סנכרון / שגיאות) — עוזר כשנתקעים"), wevoLog.length === 0 ? /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#78716c"
+      color: C.stoneText
     }
   }, "עדיין אין רשומות") : wevoLog.slice(0, 8).map((row, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
     style: {
       fontSize: 13,
       padding: "6px 0",
-      borderBottom: i < Math.min(wevoLog.length, 8) - 1 ? "1px solid #ffedd5" : "none",
+      borderBottom: i < Math.min(wevoLog.length, 8) - 1 ? "1px solid " + C.lineWarm : "none",
       color: row.ok ? C.body : C.errInk,
       lineHeight: 1.35
     }
@@ -358,7 +358,7 @@ function ImportData({
       fontSize: 13,
       color: C.okInk,
       background: C.okSoft,
-      border: "1px solid #bbf7d0",
+      border: "1px solid " + C.okLine,
       borderRadius: 8,
       padding: "8px 10px",
       marginBottom: 8,

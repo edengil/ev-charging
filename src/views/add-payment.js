@@ -137,7 +137,7 @@ function AddPayment({
     style: { ...S.chip(C.okSoft, C.okInk), marginTop: 6 }
   }, /*#__PURE__*/React.createElement(Icon, { n: "check", s: 13 }), "שולם מראש — הטעינות הבאות ינוכו מיתרת הזכות"))) : null, dupWarn && /*#__PURE__*/React.createElement("div", {
       style: {
-        background: "#fffbeb",
+        background: C.tintAmber,
         border: `1.5px solid ${C.warn}`,
         borderRadius: 10,
         padding: "10px 12px",

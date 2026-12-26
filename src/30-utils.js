@@ -134,7 +134,7 @@ function ClientAvatar({
         height: size,
         borderRadius: "50%",
         background: "#fff",
-        border: "1.5px solid #e5e7eb",
+        border: "1.5px solid " + C.lineSoft,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -300,7 +300,7 @@ function WaDraftSheet() {
     style: {
       width: "100%",
       maxWidth: 480,
-      background: "#fff",
+      background: C.card,
       borderRadius: 16,
       padding: 16,
       boxShadow: "0 12px 40px rgba(15,23,42,0.2)"
@@ -367,7 +367,7 @@ function WaDraftSheet() {
       flex: 1,
       background: hasPhone ? C.okSoft : C.bg,
       color: hasPhone ? C.okInk : C.meta,
-      border: hasPhone ? "1.5px solid #6ee7b7" : "1.5px solid " + C.line,
+      border: hasPhone ? "1.5px solid " + C.tintOkLine2 : "1.5px solid " + C.line,
       borderRadius: 10,
       padding: "11px",
       fontWeight: 800,

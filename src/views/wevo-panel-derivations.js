@@ -42,8 +42,8 @@ function deriveWevoPanelView(input) {
     plugInTime: st.plugInTime
   }));
   const color = chargingNow ? C.okInk : waitingAuth ? C.warn : C.body;
-  const bg = chargingNow ? "#ecfdf5" : waitingAuth ? "#fffbeb" : "#f8fafc";
-  const border = chargingNow ? "#6ee7b7" : waitingAuth ? "#fcd34d" : "#cbd5e1";
+  const bg = chargingNow ? C.tintOk : waitingAuth ? C.tintAmber : C.fillPanel;
+  const border = chargingNow ? C.tintOkLine2 : waitingAuth ? C.amberLine : C.lineDash;
   const peakNow = isOwnerPeakNow(new Date(nowMs));
   const hint = vehicleNow ? wevoStateHint(st) : "";
   const powerKw = st.rateKw != null ? Number(st.rateKw) : 0;

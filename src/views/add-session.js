@@ -143,7 +143,7 @@ function AddSession({
     }
   }, "רווח"), /*#__PURE__*/React.createElement("span", {
     style: {
-      color: C.ok,
+      color: C.okText,
       fontWeight: 600
     }
   }, ilsFull(qPrev.profit)))), /*#__PURE__*/React.createElement("div", {

@@ -18,12 +18,12 @@ function WevoDiagnosticsButtons({
     title: "אבחון: בודק איזו פקודת פרימיום Wevo מקבלת",
     style: {
       background: "none",
-      border: "1px dashed #9ca3af",
+      border: "1px dashed " + C.dashGray,
       borderRadius: 8,
       padding: "5px 10px",
       fontSize: 13,
       cursor: "pointer",
-      color: "#6b7280",
+      color: C.grayText,
       fontWeight: 600
     }
   }, probeBusy ? "מאבחן…" : "🔍 אבחון פרימיום"), /*#__PURE__*/React.createElement("button", {
@@ -33,12 +33,12 @@ function WevoDiagnosticsButtons({
     title: "אבחון: בודק אם אפשר לעדכן מחיר בשרת Wevo (בלי לשנות כלום)",
     style: {
       background: "none",
-      border: "1px dashed #9ca3af",
+      border: "1px dashed " + C.dashGray,
       borderRadius: 8,
       padding: "5px 10px",
       fontSize: 13,
       cursor: "pointer",
-      color: "#6b7280",
+      color: C.grayText,
       fontWeight: 600
     }
   }, tariffProbeBusy ? "בודק…" : "💰 אבחון מחיר"));
@@ -51,8 +51,8 @@ function WevoDiagnosticsResults({
   return /*#__PURE__*/React.createElement(React.Fragment, null, tariffProbeResults && tariffProbeResults.map((r, i) => /*#__PURE__*/React.createElement("div", {
     key: "tp" + i,
     style: {
-      background: "#fffbeb",
-      border: "1px solid #fcd34d",
+      background: C.tintAmber,
+      border: "1px solid " + C.amberLine,
       borderRadius: 8,
       padding: "6px 10px",
       marginBottom: 6,
@@ -63,8 +63,8 @@ function WevoDiagnosticsResults({
     "data-testid": "wevo-tariff-probe-results"
   }, /*#__PURE__*/React.createElement("code", { style: { fontWeight: 700 } }, r.path), " → ", r.error ? "❌ " + String(r.error).slice(0, 80) : "סטטוס " + r.status)), probeResults && /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#f8fafc",
-      border: "1.5px solid #cbd5e1",
+      background: C.fillPanel,
+      border: "1.5px solid " + C.lineDash,
       borderRadius: 12,
       padding: "10px 12px",
       marginBottom: 10,
@@ -85,7 +85,7 @@ function WevoDiagnosticsResults({
   }, /*#__PURE__*/React.createElement("code", {
     style: { fontWeight: 700 }
   }, r.command), " → ", r.status === "responded" ? "✅ הגיב" : "❌ נכשל", r.response ? /*#__PURE__*/React.createElement("div", {
-    style: { color: "#475569", fontSize: 13, wordBreak: "break-all", marginTop: 2 }
+    style: { color: C.inkSoft, fontSize: 13, wordBreak: "break-all", marginTop: 2 }
   }, r.response.slice(0, 200)) : null, r.error ? /*#__PURE__*/React.createElement("div", {
     style: { color: C.warnInk, fontSize: 13 }
   }, r.error.slice(0, 150)) : null))));

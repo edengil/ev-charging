@@ -87,12 +87,12 @@ function Report({
       marginInlineStart: "auto",
       fontWeight: 800,
       fontSize: 20,
-      color: bal > 0 ? C.err : C.ok
+      color: bal > 0 ? C.errText : C.okText
     }
   }, ils(bal))), summary.hasActivity && /*#__PURE__*/React.createElement("div", {
     "data-testid": "report-summary",
     style: {
-      background: "#fff",
+      background: C.card,
       borderRadius: 12,
       padding: 14,
       marginTop: 12,

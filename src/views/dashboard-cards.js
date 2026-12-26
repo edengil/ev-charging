@@ -9,7 +9,7 @@ function ActiveChargeCards({ openCards, clients, onComplete, onDelOpen }) {
   return /*#__PURE__*/React.createElement("div", {
     style: { marginBottom: 14 }
   }, /*#__PURE__*/React.createElement("p", {
-    style: { ...S.secTitle, color: "#374151" }
+    style: { ...S.secTitle, color: C.headText }
   }, "טעינות פתוחות (", openCards.length, ")"), openCards.map(o => {
     const cl = clients.find(c => c.id === o.clientId);
     const startMs = new Date(o.startDate).getTime();
@@ -17,7 +17,7 @@ function ActiveChargeCards({ openCards, clients, onComplete, onDelOpen }) {
     return /*#__PURE__*/React.createElement("div", {
       key: o.id,
       style: {
-        background: "#fff",
+        background: C.card,
         borderInlineStart: "4px solid " + C.primary,
         borderRadius: 12,
         padding: 14,
@@ -56,7 +56,7 @@ function MonthHero({ moKwh, moRev, weekKwh, maxWeekKwh }) {
   const labels = ["לפני 3", "לפני 2", "שבוע שעבר", "השבוע"];
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: `linear-gradient(135deg,${C.primaryStrong},#0278b8)`,
+      background: `linear-gradient(135deg,${C.heroFrom},${C.heroGradTo})`,
       borderRadius: 16,
       padding: 18,
       marginBottom: 14,
@@ -151,7 +151,7 @@ function CheapWindowCard({
   return /*#__PURE__*/React.createElement("div", {
     "data-testid": "cheap-window-card",
     style: {
-      background: "#fff",
+      background: C.card,
       border: "1px solid " + C.line,
       borderRadius: 12,
       padding: "12px 14px",
@@ -173,7 +173,7 @@ function CheapWindowCard({
     "data-testid": "cheap-window-month-saving",
     style: { fontSize: 13, color: C.body, marginTop: 8 }
   }, "חיסכון אפשרי החודש: כ־", /*#__PURE__*/React.createElement("span", {
-    style: { fontWeight: 800, color: C.ok }
+    style: { fontWeight: 800, color: C.okText }
   }, ils(month.total)), /*#__PURE__*/React.createElement("div", {
     style: { fontSize: 13, color: C.meta, marginTop: 2 }
   }, "תוספת פרימיום ששולמה ב־", month.sessions, " טעינות · הערכה לפי התעריפים הנוכחיים")));

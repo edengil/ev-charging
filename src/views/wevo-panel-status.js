@@ -69,12 +69,12 @@ function WevoStatusSection({
     "data-testid": "wevo-refresh",
     style: {
       background: "none",
-      border: "1px solid #cbd5e1",
+      border: "1px solid " + C.lineDash,
       borderRadius: 8,
       padding: "5px 10px",
       fontSize: 13,
       cursor: "pointer",
-      color: "#475569",
+      color: C.inkSoft,
       fontWeight: 600,
       display: "inline-flex",
       alignItems: "center",
@@ -100,8 +100,8 @@ function WevoStatusSection({
     style: {
       fontSize: 13,
       fontWeight: 600,
-      color: waitingAuth ? C.warnInk : chargingNow ? C.okInk : "#475569",
-      background: waitingAuth ? C.warnSoft : chargingNow ? C.okSoft : "#f1f5f9",
+      color: waitingAuth ? C.warnInk : chargingNow ? C.okInk : C.inkSoft,
+      background: waitingAuth ? C.warnSoft : chargingNow ? C.okSoft : C.pillNeutral,
       borderRadius: 8,
       padding: "8px 10px",
       marginBottom: 8,
@@ -131,7 +131,7 @@ function WevoStatusSection({
     }
   }, st.totalEnergyKwh != null && /*#__PURE__*/React.createElement("span", {
     style: {
-      background: "#fff",
+      background: C.card,
       border: "1px solid " + C.line,
       borderRadius: 8,
       padding: "4px 8px",
@@ -139,41 +139,41 @@ function WevoStatusSection({
     }
   }, Number(st.totalEnergyKwh).toFixed(2), ' קוט״ש'), st.rateKw != null && /*#__PURE__*/React.createElement("span", {
     style: {
-      background: "#fff",
+      background: C.card,
       border: "1px solid " + C.line,
       borderRadius: 8,
       padding: "4px 8px",
       fontWeight: 700,
-      color: Number(st.rateKw) < 1.5 ? C.warn : C.ink
+      color: Number(st.rateKw) < 1.5 ? C.warnText : C.ink
     }
   }, Number(st.rateKw).toFixed(1), " kW"), st.avgRateKW != null && /*#__PURE__*/React.createElement("span", {
     style: {
-      background: "#fff",
+      background: C.card,
       border: "1px solid " + C.line,
       borderRadius: 8,
       padding: "4px 8px",
       fontWeight: 600,
       fontSize: 13,
-      color: "#475569"
+      color: C.inkSoft
     }
   }, "ממוצע ", Number(st.avgRateKW).toFixed(1), " kW"), st.maxRateKW != null && /*#__PURE__*/React.createElement("span", {
     style: {
-      background: "#fff",
+      background: C.card,
       border: "1px solid " + C.line,
       borderRadius: 8,
       padding: "4px 8px",
       fontWeight: 600,
       fontSize: 13,
-      color: "#475569"
+      color: C.inkSoft
     }
   }, "מקס׳ ", Number(st.maxRateKW).toFixed(1), " kW"), assignName && /*#__PURE__*/React.createElement("span", {
     style: {
-      background: "#eef2ff",
-      border: "1px solid #c7d2fe",
+      background: C.tintIndigo,
+      border: "1px solid " + C.indigoLine,
       borderRadius: 8,
       padding: "4px 8px",
       fontWeight: 700,
-      color: "#4338ca"
+      color: C.indigoInk
     }
   }, "לקוח: ", assignName)), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -183,21 +183,21 @@ function WevoStatusSection({
       marginBottom: 6
     }
   }, st.inWindow === true && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#ecfdf5", C.ok)
+    style: S.pill(C.tintOk, C.okText)
   }, "בחלון תעריף"), st.inWindow === false && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#fff7ed", "#c2410c")
+    style: S.pill(C.tintWarn, C.orangeText)
   }, "מחוץ לחלון"), st.offPeakStartTime != null && st.offPeakEndTime != null && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#f8fafc", C.meta)
+    style: S.pill(C.fillPanel, C.meta)
   }, "Off-peak ", secsToHm(st.offPeakStartTime), "–", secsToHm(st.offPeakEndTime)), st.delayCharge && /*#__PURE__*/React.createElement("span", {
     style: S.pill(C.warnSoft, C.warnInk)
   }, st.delayCharge ? powerKw < 0.2 && (phase === "suspended" || phase === "preparing" || phase === "finishing") ? "מושהה כרגע" : "תזמון Wevo" : null), st.manageCharge && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#eff6ff", "#1d4ed8")
+    style: S.pill(C.tintBlue, C.blueInk)
   }, "ניהול טעינה"), st.isWaitingAllocation && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#fef2f2", C.err)
+    style: S.pill(C.tintErr, C.errText)
   }, "ממתין להקצאה"), st.isBoost && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#faf5ff", "#7e22ce")
+    style: S.pill(C.tintPurple, C.purpleInk)
   }, "Boost"), st.solarChargingType && /*#__PURE__*/React.createElement("span", {
-    style: S.pill("#f0fdf4", "#166534")
+    style: S.pill(C.tintOk2, C.okDeep)
   }, wevoSolarHe(st.solarChargingType)), st.didCompleteFull && /*#__PURE__*/React.createElement("span", {
     style: S.pill(C.primarySoft, C.primaryStrong)
   }, "טעינה מלאה")), (st.plugInTime || linkedOpen) && isChargeTimelineRelevant({
@@ -229,9 +229,9 @@ function WevoStatusSection({
     }
   }, "txn#", st.transactionId)) : /*#__PURE__*/React.createElement("div", {
     style: {
-      color: savedEcho ? C.ok : C.body,
-      background: savedEcho ? "#ecfdf5" : "#fff",
-      border: savedEcho ? "1px solid #a7f3d0" : "1px solid " + C.line,
+      color: savedEcho ? C.okText : C.body,
+      background: savedEcho ? C.tintOk : C.card,
+      border: savedEcho ? "1px solid " + C.tintOkLine : "1px solid " + C.line,
       borderRadius: 10,
       padding: "10px 12px",
       fontSize: 14,
@@ -248,7 +248,7 @@ function WevoStatusSection({
       ...S.btnS,
       marginTop: 8,
       background: C.warnSoft,
-      border: "1.5px dashed #f59e0b",
+      border: "1.5px dashed " + C.amber,
       color: C.warnInk,
       fontWeight: 700
     }

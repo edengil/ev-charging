@@ -11,8 +11,8 @@ function ScheduleBlockedBanner({
 }) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#fffbeb",
-      border: "1.5px solid #f59e0b",
+      background: C.tintAmber,
+      border: "1.5px solid " + C.amber,
       borderRadius: 12,
       padding: "10px 12px",
       marginBottom: 10,

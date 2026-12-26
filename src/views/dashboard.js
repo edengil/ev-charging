@@ -163,17 +163,17 @@ function Dashboard({
   }, /*#__PURE__*/React.createElement(SumCard, {
     lbl: "חובות פתוחים",
     val: ils(totBal),
-    color: C.warn,
+    color: C.warnText,
     icon: "card"
   }), totCredit > 0.01 && /*#__PURE__*/React.createElement(SumCard, {
     lbl: "יתרות זכות",
     val: ils(totCredit),
-    color: C.ok,
+    color: C.okText,
     icon: "check"
   }), /*#__PURE__*/React.createElement(SumCard, {
     lbl: "רווח החודש",
     val: ilsFull(totMoP),
-    color: C.ok,
+    color: C.okText,
     icon: "chart"
   }), /*#__PURE__*/React.createElement(SumCard, {
     lbl: "רווח כולל",
@@ -183,7 +183,7 @@ function Dashboard({
   })), (coll.billed > 0 || coll.collected > 0) && /*#__PURE__*/React.createElement("div", {
     "data-testid": "collection-card",
     style: {
-      background: "#fff",
+      background: C.card,
       border: "1px solid " + C.line,
       borderRadius: 12,
       padding: "12px 14px",
@@ -204,7 +204,7 @@ function Dashboard({
     }
   }, "גבייה החודש"), coll.pct != null && /*#__PURE__*/React.createElement("span", {
     style: {
-      background: "#dcfce7",
+      background: C.tintGreen,
       color: C.okInk,
       borderRadius: 999,
       padding: "3px 10px",
@@ -240,8 +240,8 @@ function Dashboard({
     }
   }, "חוב פתוח כולל (כל החודשים): ", ils(totBal))), /*#__PURE__*/React.createElement("div", {
     style: {
-      background: paceDelta == null ? "#f8fafc" : paceDelta >= 0 ? "#f0fdf4" : "#fef2f2",
-      border: `1px solid ${paceDelta == null ? C.line : paceDelta >= 0 ? "#bbf7d0" : "#fecaca"}`,
+      background: paceDelta == null ? C.fillPanel : paceDelta >= 0 ? C.tintOk2 : C.tintErr,
+      border: `1px solid ${paceDelta == null ? C.line : paceDelta >= 0 ? C.okLine : C.errLine}`,
       borderRadius: 12,
       padding: "10px 12px",
       marginBottom: 14,
@@ -253,13 +253,13 @@ function Dashboard({
     style: {
       fontWeight: 700,
       marginBottom: 4,
-      color: paceDelta == null ? "#475569" : paceDelta >= 0 ? C.okInk : C.errInk
+      color: paceDelta == null ? C.inkSoft : paceDelta >= 0 ? C.okInk : C.errInk
     }
   }, "קצב רווח עד היום (לקוחות)"), /*#__PURE__*/React.createElement("div", null, ilsFull(profitMTD), " עד יום ", paceDay, " · חודש שעבר עד אותו יום: ", ilsFull(profitPrevMTD), paceDelta != null ? /*#__PURE__*/React.createElement("span", {
     style: {
       fontWeight: 700,
       marginInlineStart: 6,
-      color: paceDelta >= 0 ? "#059669" : "#dc2626"
+      color: paceDelta >= 0 ? C.emeraldText : C.redText
     }
   }, paceDelta >= 0 ? "▲" : "▼", Math.abs(paceDelta), "%") : null), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -338,7 +338,7 @@ function Dashboard({
       borderRadius: 8,
       padding: "8px 12px",
       fontSize: 13,
-      background: archivedCount ? C.bg : "#fff",
+      background: archivedCount ? C.bg : C.card,
       color: C.meta,
       cursor: "pointer",
       fontWeight: 600,
@@ -355,7 +355,7 @@ function Dashboard({
       borderRadius: 8,
       padding: "8px 10px",
       fontSize: 13,
-      background: "#fff",
+      background: C.card,
       color: C.meta,
       minHeight: 44,
       fontFamily: "inherit"
@@ -388,7 +388,7 @@ function Dashboard({
     "aria-pressed": clientFilter === fKey,
     style: {
       border: "1.5px solid " + (clientFilter === fKey ? C.primary : C.line),
-      background: clientFilter === fKey ? C.primarySoft : "#fff",
+      background: clientFilter === fKey ? C.primarySoft : C.card,
       color: clientFilter === fKey ? C.primaryInk : C.meta,
       borderRadius: 999,
       padding: "8px 14px",
@@ -454,7 +454,7 @@ function Dashboard({
   }, "רווח החודש"), /*#__PURE__*/React.createElement("span", {
     style: {
       ...S.mVal,
-      color: "#10b981"
+      color: C.emerald
     }
   }, ilsFull(c.monthP))), /*#__PURE__*/React.createElement("div", {
     style: S.mStat
@@ -463,7 +463,7 @@ function Dashboard({
   }, "עלות החודש 🔒"), /*#__PURE__*/React.createElement("span", {
     style: {
       ...S.mVal,
-      color: "#6b7280"
+      color: C.grayText
     }
   }, ils(c.monthCost))), /*#__PURE__*/React.createElement("div", {
     style: S.mStat
@@ -478,7 +478,7 @@ function Dashboard({
   }, "עלות כולל 🔒"), /*#__PURE__*/React.createElement("span", {
     style: {
       ...S.mVal,
-      color: "#6b7280"
+      color: C.grayText
     }
   }, ils(c.totalCost))), /*#__PURE__*/React.createElement("div", {
     style: S.mStat
@@ -493,8 +493,8 @@ function Dashboard({
       width: "100%",
       marginTop: 8,
       marginBottom: 8,
-      background: "#f8fafc",
-      border: "1.5px dashed #cbd5e1",
+      background: C.fillPanel,
+      border: "1.5px dashed " + C.lineDash,
       borderRadius: 10,
       padding: "10px",
       fontSize: 13,
@@ -528,7 +528,7 @@ function Dashboard({
       fontWeight: 800,
       fontSize: 14,
       letterSpacing: "-0.03em",
-      color: "#134e4a"
+      color: C.tealInk
     }
   }, "Eden Gil"), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -557,7 +557,7 @@ function ArchiveView({
   const uncatAssigned = useMemo(() => (archivedUncat || []).filter(e => e && e.assignedTo), [archivedUncat]);
   const uncatPlain = useMemo(() => (archivedUncat || []).filter(e => e && !e.assignedTo), [archivedUncat]);
   const uncatSectionStyle = {
-    background: "#f8fafc",
+    background: C.fillPanel,
     border: "1.5px solid " + C.line,
     borderRadius: 12,
     padding: 14,
@@ -580,7 +580,7 @@ function ArchiveView({
     style: S.main
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#f8fafc",
+      background: C.fillPanel,
       border: "1.5px solid " + C.line,
       borderRadius: 12,
       padding: 14,
@@ -765,8 +765,8 @@ function WevoMiniLog() {
   }
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#fff7ed",
-      border: "1px solid #fed7aa",
+      background: C.tintWarn,
+      border: "1px solid " + C.warnLineSoft,
       borderRadius: 12,
       padding: "10px 12px",
       marginBottom: 14
@@ -775,23 +775,23 @@ function WevoMiniLog() {
     style: {
       fontWeight: 800,
       fontSize: 13,
-      color: "#9a3412",
+      color: C.warnDeep,
       marginBottom: 6
     }
   }, "יומן מטען Wevo"), log.map((row, i) => /*#__PURE__*/React.createElement("div", {
     key: `${row.at}-${i}`,
     style: {
       fontSize: 13,
-      color: row.ok ? "#57534e" : C.err,
+      color: row.ok ? C.warmText : C.errText,
       padding: "3px 0",
-      borderBottom: i < log.length - 1 ? "1px solid #ffedd5" : "none",
+      borderBottom: i < log.length - 1 ? "1px solid " + C.lineWarm : "none",
       display: "flex",
       justifyContent: "space-between",
       gap: 8
     }
   }, /*#__PURE__*/React.createElement("span", null, row.ok ? "●" : "!", " ", row.msg), /*#__PURE__*/React.createElement("span", {
     style: {
-      color: "#a8a29e",
+      color: C.warmFaint,
       flexShrink: 0
     }
   }, ftime(new Date(row.at))))));
@@ -811,8 +811,8 @@ function ReadyToCompleteBanner({ readyCards, clients, onComplete }) {
   if (!readyCards || !readyCards.length) return null;
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: `linear-gradient(135deg, #ecfdf5 0%, ${C.okSoft} 100%)`,
-      border: "2px solid #10b981",
+      background: `linear-gradient(135deg, ${C.tintOk} 0%, ${C.okSoft} 100%)`,
+      border: "2px solid " + C.emerald,
       borderRadius: 14,
       padding: "12px 14px",
       marginBottom: 12
@@ -833,7 +833,7 @@ function ReadyToCompleteBanner({ readyCards, clients, onComplete }) {
       n: "check",
       s: 24,
       style: {
-        color: "#059669",
+        color: C.emeraldText,
         flexShrink: 0
       }
     }), /*#__PURE__*/React.createElement("div", {
@@ -850,12 +850,12 @@ function ReadyToCompleteBanner({ readyCards, clients, onComplete }) {
     }, "הטעינה של ", (cl && cl.name) || "לקוח", " הסתיימה"), kwh && /*#__PURE__*/React.createElement("div", {
       style: {
         fontSize: 13,
-        color: C.ok
+        color: C.okText
       }
     }, kwh, " קוט״ש — מוכן לחיוב"), o.endApprox && /*#__PURE__*/React.createElement("div", {
       style: {
         fontSize: 13,
-        color: C.warn,
+        color: C.warnText,
         fontWeight: 700
       }
     }, "⚠ שעת הסיום מקורבת — לא נלכדה חותמת סיום מ־Wevo, בדקו באשף")), /*#__PURE__*/React.createElement("button", {

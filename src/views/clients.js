@@ -238,7 +238,7 @@ function ClientView({
   }), /*#__PURE__*/React.createElement(SumCard, {
     lbl: "רווח החודש",
     val: ilsFull(st.monthP),
-    color: C.ok,
+    color: C.okText,
     icon: "chart"
   }), /*#__PURE__*/React.createElement(SumCard, {
     lbl: "עלות החודש",
@@ -316,7 +316,7 @@ function ClientView({
   }, ledger.map(e => {
     const isCredit = e.kind === "payment";
     const isCharge = e.kind === "session" || e.kind === "debt";
-    const deltaColor = selfClient ? C.primary : isCredit ? C.ok : isCharge ? C.err : C.meta;
+    const deltaColor = selfClient ? C.primary : isCredit ? C.okText : isCharge ? C.errText : C.meta;
     const bal = e.balanceAfter;
     return /*#__PURE__*/React.createElement("div", {
       key: e.id,
@@ -453,7 +453,7 @@ function ClientView({
     }, /*#__PURE__*/React.createElement("button", {
       onClick: () => onComplete(o.id),
       style: {
-        background: ended ? C.ok : C.primaryStrong,
+        background: ended ? C.ok : C.primaryBtn,
         color: "#fff",
         border: "none",
         borderRadius: 10,
@@ -722,7 +722,7 @@ function ClientView({
     }, p.notes) : null), /*#__PURE__*/React.createElement("div", {
       style: {
         ...S.rAmt,
-        color: p.method === "debt" ? C.err : C.ok
+        color: p.method === "debt" ? C.errText : C.okText
       }
     }, p.method === "debt" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("bdi", null, `+${ils(Math.abs(p.amount))}`), " חוב") : /*#__PURE__*/React.createElement("bdi", null, `-${ils(Math.abs(p.amount))}`)), /*#__PURE__*/React.createElement("button", {
       onClick: () => onEditPayment(p.id),

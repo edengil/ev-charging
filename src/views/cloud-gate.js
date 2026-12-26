@@ -32,7 +32,7 @@ function CloudGate({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#fff",
+      background: C.card,
       borderRadius: 16,
       padding: 22,
       width: "100%",
@@ -43,7 +43,7 @@ function CloudGate({
     style: {
       fontWeight: 800,
       fontSize: 18,
-      color: "#134e4a",
+      color: C.tealInk,
       marginBottom: 8
     }
   }, isSetup ? "הגדרת גיבוי ענן" : "שחזור נתונים"), /*#__PURE__*/React.createElement("div", {

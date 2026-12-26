@@ -492,7 +492,7 @@ function CompleteSession({
     style: {
       fontSize: 13,
       fontWeight: 700,
-      color: "#475569",
+      color: C.inkSoft,
       marginBottom: 6
     }
   }, "חלונות חיוב — בחר חלון:"), billAlternatives.map(a => {
@@ -516,8 +516,8 @@ function CompleteSession({
         padding: "9px 11px",
         marginBottom: 6,
         borderRadius: 10,
-        border: selected ? "1.5px solid #059669" : "1.5px solid " + C.line,
-        background: selected ? "#ecfdf5" : "#fff",
+        border: selected ? "1.5px solid " + C.emeraldText : "1.5px solid " + C.line,
+        background: selected ? C.tintOk : C.card,
         cursor: "pointer",
         fontSize: 13
       }
@@ -531,7 +531,7 @@ function CompleteSession({
       style: {
         fontSize: 13,
         fontWeight: 800,
-        color: C.ok,
+        color: C.okText,
         background: C.okSoft,
         borderRadius: 999,
         padding: "2px 7px",
@@ -541,7 +541,7 @@ function CompleteSession({
       style: {
         fontWeight: 800,
         fontSize: 15,
-        color: selected ? C.ok : C.ink,
+        color: selected ? C.okText : C.ink,
         whiteSpace: "nowrap"
       }
     }, ilsFull(a.amount)));
@@ -594,7 +594,7 @@ function CompleteSession({
   }), billStartKey === "manual" && manualStart && !parseManualTimeHHMM(manualStart) && /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: C.err,
+      color: C.errText,
       marginTop: 4,
       fontWeight: 600
     }
@@ -622,7 +622,7 @@ function CompleteSession({
   }), billEndKey === "manual" && manualEnd && !parseManualTimeHHMM(manualEnd) && /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: C.err,
+      color: C.errText,
       marginTop: 4,
       fontWeight: 600
     }
@@ -885,8 +885,8 @@ function CompleteSession({
     type: "button",
     style: {
       ...S.btnS,
-      color: C.err,
-      borderColor: "#fecaca"
+      color: C.errText,
+      borderColor: C.errLine
     },
     "data-testid": "complete-delete-empty",
     onClick: () => onDelete(openSession.id)

@@ -12,7 +12,7 @@ function LiveMoneyBox({
 }) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#fff",
+      background: C.card,
       borderRadius: 12,
       padding: 12,
       border: "1px solid " + C.line,
@@ -34,7 +34,7 @@ function LiveMoneyBox({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#f8fafc",
+      background: C.fillPanel,
       borderRadius: 10,
       padding: "8px 10px"
     }
@@ -50,7 +50,7 @@ function LiveMoneyBox({
     }
   }, est.kwh.toFixed(2))), /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#f8fafc",
+      background: C.fillPanel,
       borderRadius: 10,
       padding: "8px 10px"
     }
@@ -63,7 +63,7 @@ function LiveMoneyBox({
     style: {
       fontWeight: 800,
       fontSize: 16,
-      color: "#475569"
+      color: C.inkSoft
     }
   }, ilsFull(est.wevoCost))), !est.isSelf && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -91,20 +91,20 @@ function LiveMoneyBox({
     }
   }, est.calc.kwhInflated, ' קוט״ש מנופח · ', ilsFull(est.calc.rate), " · ", est.calc.rateLabel)), /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#ecfdf5",
+      background: C.tintOk,
       borderRadius: 10,
       padding: "8px 10px"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      color: "#059669",
+      color: C.emeraldText,
       marginBottom: 2
     }
   }, "רווח משוער"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontWeight: 800,
       fontSize: 16,
-      color: C.ok
+      color: C.okText
     }
   }, ilsFull(est.calc.profit))))), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -136,7 +136,7 @@ function WatchBanner({
       alignItems: "center",
       marginBottom: 10,
       background: C.warnSoft,
-      border: "1.5px solid #f59e0b",
+      border: "1.5px solid " + C.amber,
       borderRadius: 12,
       padding: "10px 12px"
     },
@@ -235,13 +235,13 @@ function PreauthControls({
   }, isOffPeakIntent || isFullIntent ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     style: {
       flex: "1 1 200px",
-      background: isOffPeakIntent ? "#ecfdf5" : "#fff7ed",
-      border: isOffPeakIntent ? "1.5px solid #6ee7b7" : "1.5px solid #fdba74",
+      background: isOffPeakIntent ? C.tintOk : C.tintWarn,
+      border: isOffPeakIntent ? "1.5px solid " + C.tintOkLine2 : "1.5px solid " + C.warnLine,
       borderRadius: 12,
       padding: "10px 12px",
       fontWeight: 700,
       fontSize: 13,
-      color: isOffPeakIntent ? C.ok : "#c2410c"
+      color: isOffPeakIntent ? C.okText : C.orangeText
     },
     "data-testid": isOffPeakIntent ? "wevo-preauth-active" : "wevo-fullauth-active"
   }, isOffPeakIntent ? "✓ אישור מראש פעיל · " : "✓ מאשר עכשיו (כולל פרימיום) · ", selectedClient && selectedClient.name, isOffPeakIntent && (preAuthQueued || authIntentQueued || peakNow) ? " · ממתין לרגיל" : "", authAttemptsUi > 0 ? ` · ניסיון ${authAttemptsUi}` : ""), /*#__PURE__*/React.createElement("button", {
@@ -263,13 +263,13 @@ function PreauthControls({
   }, "בטל אישור")) : /*#__PURE__*/React.createElement(React.Fragment, null, isFirstAuthIntent && /*#__PURE__*/React.createElement("div", {
     style: {
       flex: "1 1 100%",
-      background: "#e0f2fe",
-      border: "1.5px solid #7dd3fc",
+      background: C.tintSky,
+      border: "1.5px solid " + C.skyLine,
       borderRadius: 12,
       padding: "10px 12px",
       fontWeight: 700,
       fontSize: 13,
-      color: "#0369a1"
+      color: C.skyInk
     },
     "data-testid": "wevo-firstauth-active"
   }, "✓ מאשר חיבור אוטומטית · ", selectedClient && selectedClient.name, authAttemptsUi > 0 ? ` · ניסיון ${authAttemptsUi}` : ""), /*#__PURE__*/React.createElement("label", {
@@ -278,12 +278,12 @@ function PreauthControls({
       alignItems: "center",
       gap: 7,
       padding: "10px 12px",
-      background: preAuthPremium ? "#fff7ed" : "#f8fafc",
-      border: preAuthPremium ? "1.5px solid #fdba74" : "1.5px solid " + C.line,
+      background: preAuthPremium ? C.tintWarn : C.fillPanel,
+      border: preAuthPremium ? "1.5px solid " + C.warnLine : "1.5px solid " + C.line,
       borderRadius: 12,
       fontWeight: 700,
       fontSize: 13,
-      color: preAuthPremium ? "#c2410c" : "#475569",
+      color: preAuthPremium ? C.orangeText : C.inkSoft,
       cursor: "pointer",
       flex: "1 1 180px",
       userSelect: "none"
@@ -300,12 +300,12 @@ function PreauthControls({
       alignItems: "center",
       gap: 7,
       padding: "10px 12px",
-      background: premiumContinue ? C.warnSoft : "#f8fafc",
-      border: premiumContinue ? "1.5px solid #f59e0b" : "1.5px solid " + C.line,
+      background: premiumContinue ? C.warnSoft : C.fillPanel,
+      border: premiumContinue ? "1.5px solid " + C.amber : "1.5px solid " + C.line,
       borderRadius: 12,
       fontWeight: 700,
       fontSize: 13,
-      color: premiumContinue ? C.warnInk : "#475569",
+      color: premiumContinue ? C.warnInk : C.inkSoft,
       cursor: "pointer",
       flex: "1 1 180px",
       userSelect: "none"

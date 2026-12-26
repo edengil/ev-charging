@@ -18,7 +18,7 @@ function ClientPicker({
 }) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#fff",
+      background: C.card,
       borderRadius: 12,
       padding: 12,
       border: "1px solid " + C.line,

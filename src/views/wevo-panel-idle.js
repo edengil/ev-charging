@@ -11,8 +11,8 @@ function IdleBanner({
 }) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#fff7ed",
-      border: "1.5px solid #fdba74",
+      background: C.tintWarn,
+      border: "1.5px solid " + C.warnLine,
       borderRadius: 10,
       padding: "10px 12px",
       marginBottom: 8,
@@ -37,7 +37,7 @@ function IdleBanner({
         flex: 1,
         fontSize: 13,
         fontWeight: 700,
-        color: "#9a3412",
+        color: C.warnDeep,
         lineHeight: 1.4
       }
     }, "🔌 " + idleReminderText(nm, mins)), /*#__PURE__*/React.createElement("button", {

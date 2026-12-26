@@ -184,7 +184,7 @@ function WevoSyncView({
       alignItems: "center",
       gap: 8,
       fontSize: 13,
-      color: "#374151",
+      color: C.headText,
       marginBottom: 14,
       cursor: "pointer"
     }
@@ -197,7 +197,7 @@ function WevoSyncView({
   }, err), info && /*#__PURE__*/React.createElement("div", {
     style: {
       background: C.okSoft,
-      border: "1px solid #bbf7d0",
+      border: "1px solid " + C.okLine,
       borderRadius: 10,
       padding: 10,
       fontSize: 13,
@@ -268,7 +268,7 @@ function WevoSyncView({
   }))), inspectReport && /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 12,
-      background: "#f8fafc",
+      background: C.fillPanel,
       border: "1px solid " + C.line,
       borderRadius: 12,
       padding: 12,

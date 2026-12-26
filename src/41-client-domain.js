@@ -194,9 +194,9 @@ function formatBalanceText(balance, {
 }
 function balanceColor(balance, isSelf) {
   if (isSelf) return C.primary;
-  if (hasDebt(balance)) return "#f59e0b";
-  if (hasCredit(balance)) return "#059669";
-  return "#10b981";
+  if (hasDebt(balance)) return C.amber;
+  if (hasCredit(balance)) return C.emeraldText;
+  return C.emerald;
 }
 function balanceBadgeStyle(balance, isSelf) {
   if (isSelf) {
@@ -205,8 +205,8 @@ function balanceBadgeStyle(balance, isSelf) {
       fontWeight: 700,
       borderRadius: 8,
       padding: "3px 8px",
-      background: "#e0f2fe",
-      color: "#0369a1"
+      background: C.tintSky,
+      color: C.skyInk
     };
   }
   if (hasCredit(balance)) {
@@ -216,8 +216,8 @@ function balanceBadgeStyle(balance, isSelf) {
       borderRadius: 8,
       padding: "3px 8px",
       background: C.okSoft,
-      color: C.ok,
-      border: "1px solid #6ee7b7"
+      color: C.okText,
+      border: "1px solid " + C.tintOkLine2
     };
   }
   return S.balBadge(hasDebt(balance));

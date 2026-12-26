@@ -168,7 +168,7 @@ function StatsView({
       h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "סה״כ קוט״ש (לקוחות)"), h("span", { style: { fontWeight: 700 } }, cur.kwh)),
       cur.count > 0 && h(React.Fragment, null,
         h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "ממוצע קוט״ש לטעינה"), h("span", null, Math.round(cur.kwh / cur.count))),
-        h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "ממוצע רווח לטעינה"), h("span", { style: { color: C.ok } }, ilsFull(cur.profit / cur.count)))
+        h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "ממוצע רווח לטעינה"), h("span", { style: { color: C.okText } }, ilsFull(cur.profit / cur.count)))
       )
     ),
     byClient.length > 0 && h("div", { style: S.statBox },
@@ -187,8 +187,8 @@ function StatsView({
           h("span", { style: { fontWeight: 700, color: c.isSelf ? C.primary : C.primaryStrong } },
             c.isSelf ? `${ilsFull(c.billed)} עלות` : ils(c.billed)
           ),
-          !c.isSelf && h("span", { style: { color: C.ok, fontSize: 13, marginInlineStart: 6 } }, "רווח ", ilsFull(c.profit)),
-          !c.isSelf && shiftByClient[c.id] && h("span", { style: { color: C.ok, fontSize: 13, marginInlineStart: 6 } }, "חיסכון בהסטה ≈ ", ilsFull(shiftByClient[c.id].saving))
+          !c.isSelf && h("span", { style: { color: C.okText, fontSize: 13, marginInlineStart: 6 } }, "רווח ", ilsFull(c.profit)),
+          !c.isSelf && shiftByClient[c.id] && h("span", { style: { color: C.okText, fontSize: 13, marginInlineStart: 6 } }, "חיסכון בהסטה ≈ ", ilsFull(shiftByClient[c.id].saving))
         )
       ))
     ),
@@ -205,7 +205,7 @@ function StatsView({
             fontWeight: gm.y === selYr && gm.m === selMo ? 700 : 400
           }
         }, MONTHS[gm.m].slice(0, 4), " ", String(gm.y).slice(2)),
-        h("div", { style: { flex: 1, background: "#f3f4f6", borderRadius: 6, height: 18 } },
+        h("div", { style: { flex: 1, background: C.fillSoft, borderRadius: 6, height: 18 } },
           h("div", {
             style: {
               width: `${gm.pct}%`,
@@ -221,8 +221,8 @@ function StatsView({
     h("div", { style: { ...S.statBox, borderTop: "3px solid " + C.primaryStrong } },
       h("div", { style: { ...S.statTitle, display: "flex", alignItems: "center", gap: 8 } }, h(Icon, { n: "card", s: 18 }), "סך הכל (לקוחות, כל הזמנים)"),
       h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "הכנסות"), h("span", { style: { fontWeight: 700, color: C.primaryStrong } }, ils(allIncome))),
-      h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13, display: "inline-flex", alignItems: "center", gap: 4 } }, "הוצאות", h(Icon, { n: "plug", s: 13 })), h("span", { style: { fontWeight: 700, color: C.err } }, ilsFull(allExpense))),
-      h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "רווח כולל"), h("span", { style: { fontWeight: 800, color: C.ok, fontSize: 16 } }, ilsFull(allProfit))),
+      h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13, display: "inline-flex", alignItems: "center", gap: 4 } }, "הוצאות", h(Icon, { n: "plug", s: 13 })), h("span", { style: { fontWeight: 700, color: C.errText } }, ilsFull(allExpense))),
+      h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "רווח כולל"), h("span", { style: { fontWeight: 800, color: C.okText, fontSize: 16 } }, ilsFull(allProfit))),
       h("div", { style: S.pRow }, h("span", { style: { color: C.meta, fontSize: 13 } }, "טעינות לקוחות"), h("span", { style: { fontWeight: 700 } }, bizAll.length))
     )
   );

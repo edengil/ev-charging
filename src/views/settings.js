@@ -242,7 +242,7 @@ function SettingsView({
     style: {
       fontSize: 13,
       fontWeight: 700,
-      color: "#1d4ed8"
+      color: C.blueInk
     }
   }, "תעריף Wevo חי (לוח שעות)"), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -256,7 +256,7 @@ function SettingsView({
   }, liveBusy ? "מושך…" : "משוך ועדכן עכשיו")), live && live.ranges.length > 0 && /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#1d4ed8",
+      color: C.blueInk,
       lineHeight: 1.6
     }
   }, live.ranges.map((r, i) => /*#__PURE__*/React.createElement("div", {
@@ -275,13 +275,13 @@ function SettingsView({
     style: {
       fontSize: 13,
       fontWeight: 700,
-      color: "#1d4ed8"
+      color: C.blueInk
     },
     "data-testid": "settings-wevo-tariff-summary"
   }, `עלות בעלים כעת: פיק ${ilsFull(live.ownerPeak)} · רגיל ${ilsFull(live.ownerOff)}`), liveErr && /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: C.err,
+      color: C.errText,
       marginTop: 4
     }
   }, liveErr), /*#__PURE__*/React.createElement("div", {

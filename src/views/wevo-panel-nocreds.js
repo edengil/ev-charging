@@ -10,8 +10,8 @@ function WevoNoCredsPanel({
 }) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      background: "#f0f9ff",
-      border: "1.5px solid #bae6fd",
+      background: C.tintSky2,
+      border: "1.5px solid " + C.skyLine2,
       borderRadius: 14,
       padding: 14,
       marginBottom: 16
@@ -21,7 +21,7 @@ function WevoNoCredsPanel({
     style: {
       fontWeight: 800,
       fontSize: 15,
-      color: "#0369a1",
+      color: C.skyInk,
       marginBottom: 6
     }
   }, /*#__PURE__*/React.createElement("span", {
@@ -36,7 +36,7 @@ function WevoNoCredsPanel({
   }), "מטען Wevo — מצב חי")), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#374151",
+      color: C.headText,
       marginBottom: 10
     }
   }, "כדי לראות חיבור בזמן אמת ולאשר טעינה — התחבר פעם אחת עם סיסמה שמורה."), /*#__PURE__*/React.createElement("button", {

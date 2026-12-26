@@ -197,7 +197,7 @@ function UncataloguedView({
   }, "×")), error && /*#__PURE__*/React.createElement("div", {
     style: {
       background: C.errSoft,
-      border: "1.5px solid #fecaca",
+      border: "1.5px solid " + C.errLine,
       borderRadius: 10,
       padding: "10px 12px",
       marginBottom: 14,
@@ -337,7 +337,7 @@ function UncataloguedView({
     }), " העבר לארכיון")), warn && /*#__PURE__*/React.createElement("div", {
       style: {
         background: C.warnSoft,
-        border: "1.5px solid #fcd34d",
+        border: "1.5px solid " + C.amberLine,
         borderRadius: 10,
         padding: "10px 12px",
         marginTop: 8,

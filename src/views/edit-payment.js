@@ -121,7 +121,7 @@ function EditPayment({
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#374151",
+      color: C.headText,
       marginBottom: 8,
       fontWeight: 600
     }
@@ -151,7 +151,7 @@ function EditPayment({
     style: {
       background: "none",
       border: "none",
-      color: C.err,
+      color: C.errText,
       fontSize: 13,
       cursor: "pointer",
       marginTop: 14,
