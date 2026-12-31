@@ -911,31 +911,8 @@ function App() {
     return /*#__PURE__*/React.createElement(AppLoadingScreen, null);
   }
   const subtitleClient = view === "client" || view === "report" ? (clients.find(c => String(c.id) === String(cid)) || {}).name : null;
-  const pageSubtitle = (() => {
-    switch (view) {
-      case "dash": return "EV Charge";
-      case "stats": return "דוח חודשי";
-      case "debts": return "חובות";
-      case "archive": return "ארכיון";
-      case "uncatalogued": return "טעינות יתומות";
-      case "settings": return "הגדרות";
-      case "client": return subtitleClient || "לקוח";
-      case "report": return subtitleClient ? `דוח · ${subtitleClient}` : "דוח חודשי";
-      case "add-s": return "טעינה חדשה";
-      case "add-open": return "פתיחת טעינה";
-      case "add-p": return "רישום תשלום";
-      case "add-debt": return "חוב ידני";
-      case "add-c": return "לקוח חדש";
-      case "complete": return "השלמת טעינה";
-      case "edit-s": return "עריכת טעינה";
-      case "edit-p": return "עריכת תשלום";
-      case "edit-c": return "עריכת לקוח";
-      case "import": return "גיבוי ושחזור";
-      case "wevo-sync": return "סנכרון Wevo";
-      case "wevo": return "היסטוריית Wevo";
-      default: return null;
-    }
-  })();
+  // הגזירה חיה ב־70-app-helpers.js (פיצול מכני, גל 6 פריט 5)
+  const pageSubtitle = appPageSubtitle(view, subtitleClient);
   const hideAppChrome = view === "wevo" || view === "wevo-bill";
   return /*#__PURE__*/React.createElement("div", {
     style: hideAppChrome ? {
