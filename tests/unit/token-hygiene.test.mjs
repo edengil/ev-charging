@@ -80,6 +80,35 @@ describe("גל היגיינת טוקנים — נעילת ערכים", () => {
   });
 });
 
+describe("גל 6 פריט 6 (סקירת 31.12.2026) — ליטרלים בתוך קובץ הטוקנים עצמו", () => {
+  it("ששת אתרי הלבן־על־צבעוני בתוך S מנותבים ל־C.onColor, ולא נשאר אף ליטרל קצר", () => {
+    assert.equal((stylesSrc.match(/color: "#fff"/g) || []).length, 0,
+      "נשאר ליטרל לבן קצר בתוך S — חייב להיות מנותב ל־C.onColor");
+    assert.equal((stylesSrc.match(/color: C\.onColor/g) || []).length, 6,
+      "actBtn/ava/btnP/toast/hero/heroErr — בדיוק 6 אתרי color: C.onColor בתוך 60-styles");
+  });
+
+  it("מחוץ להגדרות הפלטות אין אף hex בקוד — רק אזכור המותג בהערת הכותרת", () => {
+    const rest = stylesSrc
+      .replace(cutLiteral(stylesSrc, "const C ="), "")
+      .replace(cutLiteral(stylesSrc, "const C_DARK ="), "");
+    assert.deepEqual(rest.match(/#[0-9a-fA-F]{3,8}\b/g) || [], ["#0ea5c6"],
+      "ה־hex היחיד מחוץ לפלטות הוא אזכור משפחת המותג בהערת הכותרת של הקובץ");
+  });
+
+  it("שלושת חריגי ה־rgba נעולים כמות שהם (אלפא שאין לה טוקן מתאים)", () => {
+    // צל כותרת / צל טוסט / מסלול ספינר: ערכי rgba עם אלפא ייחודית; ניתוב
+    // לטוקן אטום (C.primary / C.shadowPop) היה משנה את הערך המחושב.
+    for (const lit of [
+      'boxShadow: "0 2px 12px rgba(14,165,198,0.08)"',
+      'boxShadow: "0 8px 28px rgba(15,23,42,0.28)"',
+      'border: "2.5px solid rgba(14,165,198,0.25)"'
+    ]) {
+      assert.equal(stylesSrc.split(lit).length - 1, 1, `החריג חייב להופיע בדיוק פעם אחת: ${lit}`);
+    }
+  });
+});
+
 // ── סריקת שאריות ──────────────────────────────────────────────────────────
 const HEX_RE = /#[0-9a-fA-F]{3,8}\b/g;
 const hexCount = (s) => (s.match(HEX_RE) || []).length;

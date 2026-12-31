@@ -177,6 +177,14 @@ const TOAST_MS = {
 // ── Styles ─────────────────────────────────────────────────────────────────
 // S נבנה מפונקציה (S_FACTORY) כדי שהחלפת ערכה תוכל לבנות אותו מחדש מול C
 // המעודכן; S עצמו הוא תוצאת הבנייה הנוכחית ומתחלף בשלמותו ב־applyTheme.
+// גל 6 פריט 6 (סקירת 31.12.2026): ששת ליטרלי הלבן הקצר שהיו בתוך S (actBtn/
+// ava/btnP/toast/hero/heroErr — טקסט על משטח רווי) נותבו ל־C.onColor. הקיצור
+// הוא זהה־ערך לצורה המלאה של onColor, ולכן אפס שינוי מראה בשתי הערכות (נעול ב־
+// token-hygiene.test.mjs). חריגים מנומקים שנשארו ליטרליים בקובץ: שלושה ערכי
+// rgba עם אלפא שאין להם טוקן מתאים — צל הכותרת rgba(14,165,198,0.08), צל
+// הטוסט rgba(15,23,42,0.28) ומסלול הספינר rgba(14,165,198,0.25); ניתוב לטוקן
+// אטום (C.primary / C.shadowPop) היה משנה את הערך המחושב, ולכן הם נעולים
+// כחריגים באותו טסט במקום להיות מנותבים.
 const S_FACTORY = () => ({
   app: {
     minHeight: "100vh",
@@ -268,7 +276,7 @@ const S_FACTORY = () => ({
     minHeight: 44,
     border: "none",
     borderRadius: 12,
-    color: "#fff",
+    color: C.onColor,
     fontWeight: 700,
     fontSize: 14,
     padding: "11px 4px",
@@ -336,7 +344,7 @@ const S_FACTORY = () => ({
       height: sz,
       borderRadius: "50%",
       background: `linear-gradient(135deg,${C.primary},${C.primaryBtn})`,
-      color: "#fff",
+      color: C.onColor,
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
@@ -557,7 +565,7 @@ const S_FACTORY = () => ({
     flex: 1,
     minHeight: 48,
     background: C.primaryBtn,
-    color: "#fff",
+    color: C.onColor,
     border: "none",
     borderRadius: 12,
     padding: "13px",
@@ -585,7 +593,7 @@ const S_FACTORY = () => ({
       top: 14,
       left: "50%",
       transform: "translateX(-50%)",
-      color: "#fff",
+      color: C.onColor,
       fontWeight: 700,
       fontSize: 14,
       padding: "13px 22px",
@@ -691,7 +699,7 @@ const S_FACTORY = () => ({
     borderRadius: 16,
     padding: "18px 18px",
     background: `linear-gradient(135deg,${C.heroFrom},${C.heroGradTo})`,
-    color: "#fff",
+    color: C.onColor,
     boxShadow: C.shadowPop,
     marginBottom: 16,
     position: "relative",
@@ -701,7 +709,7 @@ const S_FACTORY = () => ({
     borderRadius: 16,
     padding: "18px 18px",
     background: `linear-gradient(135deg,${C.heroErrFrom},${C.heroErrTo})`,
-    color: "#fff",
+    color: C.onColor,
     boxShadow: C.shadowPop,
     marginBottom: 16,
     position: "relative",
