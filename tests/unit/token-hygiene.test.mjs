@@ -97,7 +97,11 @@ function listJs(dir) {
 // קבצים שהם חריג מתועד במלואם, עם ספירת ה־hex המתועדת שלהם.
 const DOCUMENTED_FILES = new Map([
   ["src/00-brand.js", 5],               // לוגו המותג — נכס עצמאי
-  ["src/views/wevo-history-view.js", 32] // חריג שיבוט Wevo — החלטת עדן 26.12
+  // חריג שיבוט Wevo — החלטת עדן 26.12; הסך נשאר 32, ומאז פיצול גל 6
+  // (31.12.2026) הוא מחולק בין הרכיב הראשי, קובץ הנתונים וקובץ האייקונים.
+  ["src/views/wevo-history-view.js", 17],
+  ["src/views/wevo-history-data.js", 13],
+  ["src/views/wevo-history-icons.js", 2]
 ]);
 
 describe("גל היגיינת טוקנים — סריקת שאריות", () => {

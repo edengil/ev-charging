@@ -51,25 +51,26 @@ function cutLiteralConst(rel, name) {
   return new Function(`return (${src.slice(openIdx, end)});`)();
 }
 
-const HIST = "src/views/wevo-history-view.js";
+const DATA = "src/views/wevo-history-data.js";
+const ICONS = "src/views/wevo-history-icons.js";
 
 // ── אפיון לפני פיצול (גל 6, פריט 1 בסקירת 31.12.2026) ─────────────────────
 // הטסט נכתב כשהכול עוד חי ב־wevo-history-view.js, כדי לנעול את ההתנהגות
-// לפני החילוץ המכני ל־wevo-history-data.js ול־wevo-history-icons.js.
-// נתיבי החיתוך יעודכנו לקבצים החדשים עם החילוץ; הציפיות לא משתנות.
+// לפני החילוץ המכני; נתיבי החיתוך מצביעים כעת על הקבצים החדשים
+// (wevo-history-data.js ו־wevo-history-icons.js), הציפיות לא השתנו.
 
-const WEVO = cutLiteralConst(HIST, "WEVO");
-const MONTH_SHORT = cutLiteralConst(HIST, "MONTH_SHORT");
+const WEVO = cutLiteralConst(DATA, "WEVO");
+const MONTH_SHORT = cutLiteralConst(DATA, "MONTH_SHORT");
 
 // התלות האמיתית מה־lib (חישוב חפיפת פיק של הבעלים, ימי חול בלבד)
 const ownerPeakOverlapMinutes = cutFunction("lib/ev-pricing.mjs", "ownerPeakOverlapMinutes", {}, "ownerPeakOverlapMinutes");
 // חלון פיק קבוע לאפיון: 17:00–23:00 (ברירת המחדל המתועדת)
 const ownerPeakWindowStub = () => ({ startMin: 17 * 60, endMin: 23 * 60 });
-const ownerPremRatio = cutFunction(HIST, "ownerPremRatio", {
+const ownerPremRatio = cutFunction(DATA, "ownerPremRatio", {
   ownerPeakWindow: ownerPeakWindowStub,
   ownerPeakOverlapMinutes
 }, "ownerPremRatio");
-const sessionTypeLabel = cutFunction(HIST, "sessionTypeLabel", {}, "sessionTypeLabel");
+const sessionTypeLabel = cutFunction(DATA, "sessionTypeLabel", {}, "sessionTypeLabel");
 
 // React מזויף: מחזיר עצי {type, props} לבדיקה מבנית בלי DOM.
 const fakeReact = {
@@ -78,11 +79,11 @@ const fakeReact = {
     props: { ...(props || {}), children: children.length <= 1 ? children[0] : children }
   })
 };
-const WevoBoltIcon = cutFunction(HIST, "WevoBoltIcon", { React: fakeReact }, "WevoBoltIcon");
-const WevoSessionMark = cutFunction(HIST, "WevoSessionMark", { React: fakeReact, WEVO, WevoBoltIcon }, "WevoSessionMark");
-const WevoCalIcon = cutFunction(HIST, "WevoCalIcon", { React: fakeReact, WEVO }, "WevoCalIcon");
-const WevoLogoMark = cutFunction(HIST, "WevoLogoMark", { React: fakeReact, WEVO }, "WevoLogoMark");
-const WevoPill = cutFunction(HIST, "WevoPill", { React: fakeReact, WEVO }, "WevoPill");
+const WevoBoltIcon = cutFunction(ICONS, "WevoBoltIcon", { React: fakeReact }, "WevoBoltIcon");
+const WevoSessionMark = cutFunction(ICONS, "WevoSessionMark", { React: fakeReact, WEVO, WevoBoltIcon }, "WevoSessionMark");
+const WevoCalIcon = cutFunction(ICONS, "WevoCalIcon", { React: fakeReact, WEVO }, "WevoCalIcon");
+const WevoLogoMark = cutFunction(ICONS, "WevoLogoMark", { React: fakeReact, WEVO }, "WevoLogoMark");
+const WevoPill = cutFunction(ICONS, "WevoPill", { React: fakeReact, WEVO }, "WevoPill");
 
 describe("אפיון פיצול היסטוריית Wevo — נתונים ועוזרים", () => {
   it("WEVO — פלטת השיבוט נעולה ערך־ערך", () => {

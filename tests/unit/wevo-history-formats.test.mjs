@@ -36,9 +36,9 @@ const ftimeReal = cutArrowConst("src/30-utils.js", "ftime");
 const fdateReal = cutArrowConst("src/30-utils.js", "fdate");
 const formatDurMinsReal = cutFunction("src/30-utils.js", "formatDurMins", {}, "formatDurMins");
 
-const fmtWevoTime = cutFunction("src/views/wevo-history-view.js", "fmtWevoTime", { ftime: ftimeReal }, "fmtWevoTime");
-const fmtWevoDate = cutFunction("src/views/wevo-history-view.js", "fmtWevoDate", { fmtWevoTime, fdate: fdateReal, ftime: ftimeReal }, "fmtWevoDate");
-const fmtDuration = cutFunction("src/views/wevo-history-view.js", "fmtDuration", { formatDurMins: formatDurMinsReal }, "fmtDuration");
+const fmtWevoTime = cutFunction("src/views/wevo-history-data.js", "fmtWevoTime", { ftime: ftimeReal }, "fmtWevoTime");
+const fmtWevoDate = cutFunction("src/views/wevo-history-data.js", "fmtWevoDate", { fmtWevoTime, fdate: fdateReal, ftime: ftimeReal }, "fmtWevoDate");
+const fmtDuration = cutFunction("src/views/wevo-history-data.js", "fmtDuration", { formatDurMins: formatDurMinsReal }, "fmtDuration");
 
 // אפיון פורמטי אי־Wevo (היסטוריה). נכתב בגל UI יחידה 4 (25.12.2026):
 // קודם ננעל הפלט הנוכחי (12 שעות עם לפנה״צ/אחה״צ, תאריך מילולי, "3h 24m"),
