@@ -44,6 +44,7 @@
     "src/views/edit-session.js",
     "src/views/add-open-session.js",
     "src/views/charge-time-window.js",
+    "src/views/complete-session-helpers.js",
     "src/views/complete-session.js",
     "src/views/edit-payment.js",
     "src/views/add-payment.js",
