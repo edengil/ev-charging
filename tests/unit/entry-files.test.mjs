@@ -19,8 +19,11 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const ENTRY_FILES = ["index.html"];
 
 function normalizeBanner(html) {
+  // מאז התיקון השורשי (פריט 2, סקירת 31.12.2026) הבאנר מצורף לפלט אחרי
+  // המזעור ולכן מופיע בצורתו הלא־ממוזערת: window.__APP_VERSION__ = {…};
+  // ה־regex מכסה גם את הצורה הממוזערת הישנה, ליתר ביטחון.
   return html.replace(
-    /window\.__APP_VERSION__=\{[^}]*\}/,
+    /window\.__APP_VERSION__\s*=\s*\{[^}]*\}/,
     "window.__APP_VERSION__=<banner>"
   );
 }

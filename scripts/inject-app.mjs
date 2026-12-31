@@ -354,7 +354,11 @@ function appVersionBanner() {
   const builtAt = new Date().toISOString();
   return `/* === app version (injected) === */\nwindow.__APP_VERSION__ = ${JSON.stringify({ commit, builtAt })};\n`;
 }
-const rawSrc = appVersionBanner() + money + "\n" + idle + "\n" + tariff + "\n" + hb + "\n" + app;
+// הבאנר אינו חלק מקלט המזעור: הוא מצורף לפלט אחרי המזעור (ראו למטה).
+// חותמת הגרסה היא מטא־דאטה משתנה, ואם היא נכנסת לקלט המזעור היא משפיעה על
+// הקצאת שמות המזהים בכל הבאנדל (אלפבית השמות של esbuild ממוין לפי שכיחות
+// תווי הקלט) ומשברת כל השוואת־בתים של הפלט. (תיקון שורשי — פריט 2, סקירת 31.12.2026.)
+const rawSrc = money + "\n" + idle + "\n" + tariff + "\n" + hb + "\n" + app;
 
 // מיניפיקציה של הבאנדל (esbuild): שמות גלובליים נשמרים, רק לוקאליים מתקצרים.
 // target es2018 — לא מכניס תחביר חדש מהקלט (תאימות ספארי ישן).
@@ -368,16 +372,18 @@ if (!transformSync) {
   process.exit(1);
 }
 const minified = transformSync(rawSrc, { minify: true, target: "es2018", loader: "js" }).code;
-// אימות תחביר של הפלט הממונפיק לפני כתיבה לדף
+// הבאנר מצורף כאן — אחרי המזעור, לא־ממוזער, בראש הפלט ובאותו מיקום בדיוק
+// כמו קודם (ראש תגית ה־script, רץ לפני כל קוד האפליקציה).
+const src = appVersionBanner() + minified;
+// אימות תחביר של הפלט המלא (באנר + באנדל ממוזער) לפני כתיבה לדף
 const tmpBundle = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "ev-bundle-")), "bundle.js");
-fs.writeFileSync(tmpBundle, minified);
+fs.writeFileSync(tmpBundle, src);
 const bundleCheck = spawnSync(process.execPath, ["--check", tmpBundle], { encoding: "utf8" });
 if (bundleCheck.status !== 0) {
   console.error("minified bundle syntax check failed:\n" + (bundleCheck.stderr || bundleCheck.stdout));
   process.exit(1);
 }
 console.log(`bundle minified: ${rawSrc.length} -> ${minified.length} bytes`);
-const src = minified;
 
 for (const rel of ["lib/ev-money.mjs", ...MONEY_PARTS]) {
   const checkMoney = spawnSync(process.execPath, ["--check", path.join(root, rel)], { encoding: "utf8" });
